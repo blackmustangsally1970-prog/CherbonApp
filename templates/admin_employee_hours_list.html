@@ -66,7 +66,7 @@
 <h2>Hours for {{ acc.full_name }}</h2>
 
 <!-- Jump to Date -->
-<form method="GET" action="/admin/accounthours/day" style="margin-bottom:25px;">
+<form method="GET" action="/admin/employeehours/day" style="margin-bottom:25px;">
     <input type="hidden" name="acc_id" value="{{ acc.id }}">
 
     <label style="font-size:18px; font-weight:bold;">Jump to Date</label>
@@ -105,7 +105,7 @@
         </div>
 
         <button class="edit-btn"
-                onclick="window.location.href='/admin/accounthours/day/{{ r.date.strftime('%Y-%m-%d') }}/{{ acc.id }}'">
+                onclick="window.location.href='/admin/employeehours/day/{{ r.date.strftime('%Y-%m-%d') }}/{{ acc.id }}'">
             Edit Day
         </button>
     </div>
