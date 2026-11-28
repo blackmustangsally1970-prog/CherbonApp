@@ -10364,7 +10364,7 @@ Cherbon Waters Admin
 
             db.session.commit()
 
-            return redirect(f"/admin/employees/{acc.id}/hours")
+            return redirect(url_for("admin_weekly_summary"))
 
         return render_template(
             "admin_edit_hours.html",
