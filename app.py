@@ -10334,7 +10334,7 @@ Cherbon Waters Admin
         )
 
         return render_template(
-            "admin_employee_hours.html",
+            "admin_employee_hours_list.html",
             acc=acc,
             rows=rows,
             start_of_week=start_of_week,
