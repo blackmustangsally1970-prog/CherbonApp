@@ -10321,6 +10321,7 @@ Cherbon Waters Admin
         today = date.today()
         start_of_week = today - timedelta(days=today.weekday())
         end_of_week = start_of_week + timedelta(days=6)
+        current_week = today.isocalendar().week
 
         rows = (
             EmployeeHours.query
@@ -10338,7 +10339,8 @@ Cherbon Waters Admin
             acc=acc,
             rows=rows,
             start_of_week=start_of_week,
-            end_of_week=end_of_week
+            end_of_week=end_of_week,
+            current_week=current_week
         )
 
 
