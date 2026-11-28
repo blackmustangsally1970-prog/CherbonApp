@@ -59,7 +59,8 @@
 
 <h2>Edit Hours — {{ acc.full_name if acc else 'Account' }}</h2>
 
-<form method="POST">
+<form method="POST"
+      action="{{ url_for('admin_edit_hours_edit', row_id=row.id) }}">
 
     <label>Start Work</label>
     <input type="datetime-local" name="sign_in"
