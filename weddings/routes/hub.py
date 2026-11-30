@@ -1761,9 +1761,8 @@ def incoming_tc_view(submission_id):
 
     terms_template = (
         f"weddings/terms_versions/"
-        f"{submission.terms_version}.html"
+        f"{submission.terms_version}_legal.html"
     )
-
     return render_template(
         'weddings/incoming_tc_view.html',
         submission=submission,
