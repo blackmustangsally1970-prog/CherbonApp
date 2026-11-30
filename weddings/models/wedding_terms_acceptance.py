@@ -96,3 +96,7 @@ class WeddingTermsAcceptance(db.Model):
         db.Integer,
         db.ForeignKey('appointments.id')
     )
+
+    terms_version = db.Column(
+        db.String(50)
+    )

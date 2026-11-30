@@ -1486,6 +1486,8 @@ def terms_and_conditions():
 
         submission = WeddingTermsAcceptance(
 
+            terms_version='2026.11',
+
             event_date=datetime.strptime(
                 request.form['event_date'],
                 '%Y-%m-%d'
