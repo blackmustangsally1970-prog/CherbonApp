@@ -1486,7 +1486,7 @@ def terms_and_conditions():
 
         submission = WeddingTermsAcceptance(
 
-            terms_version='2026.11',
+            terms_version='2026_11',
 
             event_date=datetime.strptime(
                 request.form['event_date'],
@@ -1759,8 +1759,13 @@ def incoming_tc_view(submission_id):
         .get_or_404(submission_id)
     )
 
-    return render_template(
-        'weddings/incoming_tc_view.html',
-        submission=submission
+    terms_template = (
+        f"weddings/terms_versions/"
+        f"{submission.terms_version}.html"
     )
 
+    return render_template(
+        'weddings/incoming_tc_view.html',
+        submission=submission,
+        terms_template=terms_template
+    )
