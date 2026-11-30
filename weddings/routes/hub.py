@@ -274,6 +274,27 @@ def remove_hold(wedding_id):
 # ---------------------------------------------------------
 # INCOMING T&C QUEUE (ADMIN ONLY)
 # ---------------------------------------------------------
+
+@hub_bp.route('/incoming-tc')
+@login_required
+def incoming_tc():
+
+    incoming = (
+        WeddingTermsAcceptance.query
+        .filter_by(status='pending')
+        .order_by(
+            WeddingTermsAcceptance.created_at.desc()
+        )
+        .all()
+    )
+
+    return render_template(
+        'weddings/incoming.html',
+        incoming=incoming
+    )
+
+
+
 @hub_bp.route('/incoming')
 @login_required
 def incoming_queue():
@@ -287,52 +308,6 @@ def incoming_queue():
         'weddings/incoming.html',
         incoming=incoming
     )
-
-# ---------------------------------------------------------
-# APPROVE BOOKING
-# ---------------------------------------------------------
-@hub_bp.route('/incoming/<int:wedding_id>/approve', methods=['POST'])
-@login_required
-def approve_booking(wedding_id):
-
-    w = Wedding.query.get_or_404(wedding_id)
-
-    # Double-booking protection
-    conflict = Wedding.query.filter(
-        Wedding.wedding_date == w.wedding_date,
-        Wedding.id != w.id,
-        (Wedding.booking_status != "cancelled") | (Wedding.is_hold == True)
-    ).first()
-
-    if conflict:
-        flash("Cannot approve — date already booked or on hold.", "danger")
-        return redirect(url_for('hub.incoming_queue'))
-
-    from datetime import datetime
-    w.booking_status = "approved"
-    w.admin_approved_at = datetime.now()
-
-    db.session.commit()
-
-    flash("Booking approved.", "success")
-    return redirect(url_for('hub.weddings_master'))
-
-# ---------------------------------------------------------
-# REJECT BOOKING
-# ---------------------------------------------------------
-@hub_bp.route('/incoming/<int:wedding_id>/reject', methods=['POST'])
-@login_required
-def reject_booking(wedding_id):
-
-    w = Wedding.query.get_or_404(wedding_id)
-    w.booking_status = "cancelled"
-
-    db.session.commit()
-
-    flash("Booking rejected.", "info")
-    return redirect(url_for('hub.incoming_queue'))
-
-
 
 
 # ---------------------------------------------------------

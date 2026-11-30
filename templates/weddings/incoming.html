@@ -45,32 +45,17 @@
             <tbody>
                 {% for w in incoming %}
                 <tr>
-                    <td>{{ w.wedding_date.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ w.event_date.strftime('%d/%m/%Y') }}</td>
                     <td>{{ w.start_time }}</td>
-                    <td>{{ w.bride_name }} & {{ w.groom_name }}</td>
-                    <td>{{ w.est_guests }}</td>
+                    <td>{{ w.partner_one }} & {{ w.partner_two }}</td>
+                    <td>{{ w.guest_count }}</td>
                     <td>{{ w.event_type }}</td>
-                    <td>{{ w.submission_date }}</td>
+                    <td>{{ w.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
 
-                    <td>
-                        <form method="POST"
-                              action="/weddings/incoming/{{ w.id }}/approve"
-                              style="display:inline;">
-                            <button class="btn btn-success btn-sm">Approve</button>
-                        </form>
-
-                        <form method="POST"
-                              action="/weddings/incoming/{{ w.id }}/reject"
-                              style="display:inline;">
-                            <button class="btn btn-danger btn-sm">Reject</button>
-                        </form>
-
-                        <a href="/weddings/{{ w.id }}/hub"
-                           class="btn btn-secondary btn-sm">
-                           Open
-                        </a>
-                    </td>
-                </tr>
+<td>
+    Pending Review
+</td>               
+ </tr>
                 {% endfor %}
             </tbody>
         </table>
