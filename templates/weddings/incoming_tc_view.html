@@ -1,0 +1,35 @@
+<h1>T&C Submission</h1>
+
+<p>
+    <strong>Partner 1:</strong>
+    {{ submission.partner_one }}
+</p>
+
+<p>
+    <strong>Partner 2:</strong>
+    {{ submission.partner_two }}
+</p>
+
+<p>
+    <strong>Event Date:</strong>
+    {{ submission.event_date }}
+</p>
+
+<p>
+    <strong>Guest Count:</strong>
+    {{ submission.guest_count }}
+</p>
+
+<p>
+    <strong>Event Type:</strong>
+    {{ submission.event_type }}
+</p>
+
+<p>
+    <strong>T&C Version:</strong>
+    {{ submission.terms_version }}
+</p>
+
+<img
+    src="{{ submission.signature_data }}"
+    style="max-width:500px;">

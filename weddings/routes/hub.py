@@ -1749,3 +1749,18 @@ def inspirations_dashboard():
     return render_template(
         'weddings/inspirations/dashboard.html'
     )
+
+@hub_bp.route('/incoming-tc/<int:submission_id>')
+@login_required
+def incoming_tc_view(submission_id):
+
+    submission = (
+        WeddingTermsAcceptance.query
+        .get_or_404(submission_id)
+    )
+
+    return render_template(
+        'weddings/incoming_tc_view.html',
+        submission=submission
+    )
+

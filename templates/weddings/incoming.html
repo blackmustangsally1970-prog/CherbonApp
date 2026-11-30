@@ -53,9 +53,22 @@
                     <td>{{ w.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
 
 <td>
-    Pending Review
-</td>               
- </tr>
+
+    <a
+        href="{{ url_for(
+            'hub.incoming_tc_view',
+            submission_id=w.id
+        ) }}"
+        class="btn btn-primary btn-sm">
+
+        Open
+
+    </a>
+
+</td>
+
+
+</tr>
                 {% endfor %}
             </tbody>
         </table>
