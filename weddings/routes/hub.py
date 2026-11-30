@@ -18,6 +18,9 @@ from weddings.models import (
     InspirationPhoto
 )
 
+from weddings.models.wedding_terms_acceptance import (
+    WeddingTermsAcceptance
+)
 from weddings.models.wedding import Wedding
 from weddings.models.staff_assignment import WeddingStaffAssignment
 from weddings.models.job_list_instance import JobListInstance
@@ -1497,14 +1500,24 @@ def appointment_time_blockout_delete(blockout_id):
     )
 
 
-@hub_bp.route('/terms-and-conditions')
+@hub_bp.route(
+    '/terms-and-conditions',
+    methods=['GET', 'POST']
+)
 def terms_and_conditions():
+
+    if request.method == 'POST':
+
+        print("POST RECEIVED")
+
+        return redirect(
+            url_for('hub.terms_and_conditions')
+        )
 
     return render_template(
         'weddings/terms_and_conditions.html',
         today=date.today().isoformat()
     )
-
 
 
 # ---------------------------------------------------------

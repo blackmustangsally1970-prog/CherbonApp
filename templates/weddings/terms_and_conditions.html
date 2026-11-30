@@ -431,6 +431,265 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
     </div> <!-- end spread -->
 
 
+<form method="POST"
+      action="{{ url_for('hub.terms_and_conditions') }}">
+
+
+<div class="section-header">
+    Event Information
+</div>
+
+<div class="section-body">
+
+    <div class="form-group">
+
+        <label for="event_date">
+            Proposed Event Date
+        </label>
+
+        <input
+            type="date"
+            id="event_date"
+            name="event_date"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="signature-row">
+
+        <div class="form-group">
+
+            <label for="partner_one">
+                Partner 1 Full Name
+            </label>
+
+            <input
+                type="text"
+                id="partner_one"
+                name="partner_one"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="partner_two">
+                Partner 2 Full Name
+            </label>
+
+            <input
+                type="text"
+                id="partner_two"
+                name="partner_two"
+                class="form-control">
+
+        </div>
+
+    </div>
+
+    <div class="signature-row">
+
+        <div class="form-group">
+
+            <label for="primary_email">
+                Primary Email
+            </label>
+
+            <input
+                type="email"
+                id="primary_email"
+                name="primary_email"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="secondary_email">
+                Secondary Email
+            </label>
+
+            <input
+                type="email"
+                id="secondary_email"
+                name="secondary_email"
+                class="form-control">
+
+        </div>
+
+    </div>
+
+    <div class="signature-row">
+
+        <div class="form-group">
+
+            <label for="primary_mobile">
+                Primary Mobile
+            </label>
+
+            <input
+                type="tel"
+                id="primary_mobile"
+                name="primary_mobile"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="secondary_mobile">
+                Secondary Mobile
+            </label>
+
+            <input
+                type="tel"
+                id="secondary_mobile"
+                name="secondary_mobile"
+                class="form-control">
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="event_type">
+            Event Type
+        </label>
+
+        <select
+            id="event_type"
+            name="event_type"
+            class="form-control"
+            required>
+
+            <option value="">
+                Select Event Type
+            </option>
+
+            <option>
+                Ceremony & Reception
+            </option>
+
+            <option>
+                Garden Hire & Reception
+            </option>
+
+            <option>
+                Reception Only
+            </option>
+
+            <option>
+                Ceremony Only
+            </option>
+
+            <option>
+                Birthday Party
+            </option>
+
+            <option>
+                Celebration / Event
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="food_service">
+            Preferred Food Service
+        </label>
+
+        <select
+            id="food_service"
+            name="food_service"
+            class="form-control">
+
+            <option value="">
+                Select Catering Style
+            </option>
+
+            <option>
+                Elegant Affair
+            </option>
+
+            <option>
+                Alternate Drop
+            </option>
+
+            <option>
+                Indian
+            </option>
+
+            <option>
+                Indian Fusion
+            </option>
+
+            <option>
+                Chinese
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="guest_count">
+            Estimated Guest Numbers
+        </label>
+
+        <input
+            type="number"
+            min="10"
+            max="500"
+            id="guest_count"
+            name="guest_count"
+            class="form-control">
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="start_time">
+            Requested Start Time
+        </label>
+
+        <input
+            type="time"
+            id="start_time"
+            name="start_time"
+            max="15:00"
+            class="form-control">
+
+        <small>
+            Latest available start time is 3:00pm.
+        </small>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="additional_info">
+            Additional Information
+        </label>
+
+        <textarea
+            id="additional_info"
+            name="additional_info"
+            rows="6"
+            class="form-control"
+            placeholder="Tell us about your event, cultural requirements, suppliers, special requests or anything else we should know."></textarea>
+
+    </div>
+
+</div>
+
 <div class="agreement-card">
 
     <h2>Agreement</h2>
@@ -499,21 +758,41 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
 
     </div>
 
-    <div class="form-group">
-        <label for="electronic_signature">
-            Electronic Signature
-        </label>
+<div class="form-group">
 
-        <input
-            type="text"
-            id="electronic_signature"
-            name="electronic_signature"
-            class="form-control"
-            placeholder="Type your full name"
-            required>
-    </div>
+    <label>
+        Electronic Signature
+    </label>
 
-    <button type="button" class="submit-btn">
+    <canvas
+        id="signature-pad"
+        width="600"
+        height="200"
+        style="
+            width:100%;
+            border:1px solid #ccc;
+            border-radius:8px;
+            background:white;
+            touch-action:none;
+        ">
+    </canvas>
+
+    <input
+        type="hidden"
+        id="signature_data"
+        name="signature_data">
+
+    <button
+        type="button"
+        id="clear-signature">
+
+        Clear Signature
+
+    </button>
+
+</div>
+
+    <button type="submit" class="submit-btn">
 
         Accept Terms & Continue
 
@@ -538,9 +817,157 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
 
 </div> <!-- end container -->
 
+<script>
+
+const canvas = document.getElementById(
+    "signature-pad"
+);
+
+const ctx = canvas.getContext("2d");
+
+const hiddenField = document.getElementById(
+    "signature_data"
+);
+
+let drawing = false;
+
+ctx.strokeStyle = "#000";
+ctx.lineWidth = 2;
+ctx.lineCap = "round";
+
+function getPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    let clientX;
+    let clientY;
+
+    if (event.touches) {
+
+        clientX = event.touches[0].clientX;
+        clientY = event.touches[0].clientY;
+
+    } else {
+
+        clientX = event.clientX;
+        clientY = event.clientY;
+
+    }
+
+    return {
+
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+
+    };
+
+}
+
+function startDrawing(event) {
+
+    drawing = true;
+
+    const pos = getPosition(event);
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        pos.x,
+        pos.y
+    );
+
+}
+
+function draw(event) {
+
+    if (!drawing) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const pos = getPosition(event);
+
+    ctx.lineTo(
+        pos.x,
+        pos.y
+    );
+
+    ctx.stroke();
+
+}
+
+function stopDrawing() {
+
+    if (!drawing) {
+        return;
+    }
+
+    drawing = false;
+
+    hiddenField.value =
+        canvas.toDataURL("image/png");
+
+}
+
+canvas.addEventListener(
+    "mousedown",
+    startDrawing
+);
+
+canvas.addEventListener(
+    "mousemove",
+    draw
+);
+
+canvas.addEventListener(
+    "mouseup",
+    stopDrawing
+);
+
+canvas.addEventListener(
+    "mouseleave",
+    stopDrawing
+);
+
+canvas.addEventListener(
+    "touchstart",
+    startDrawing
+);
+
+canvas.addEventListener(
+    "touchmove",
+    draw,
+    { passive: false }
+);
+
+canvas.addEventListener(
+    "touchend",
+    stopDrawing
+);
+
+document
+.getElementById("clear-signature")
+.addEventListener(
+    "click",
+    function () {
+
+        ctx.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        hiddenField.value = "";
+
+    }
+);
+
+</script>
 
 
-
-
+</form>
 </body>
 </html>
