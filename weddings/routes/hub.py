@@ -1500,6 +1500,7 @@ def appointment_time_blockout_delete(blockout_id):
     )
 
 
+
 @hub_bp.route(
     '/terms-and-conditions',
     methods=['GET', 'POST']
@@ -1508,7 +1509,89 @@ def terms_and_conditions():
 
     if request.method == 'POST':
 
-        print("POST RECEIVED")
+        submission = WeddingTermsAcceptance(
+
+            event_date=datetime.strptime(
+                request.form['event_date'],
+                '%Y-%m-%d'
+            ).date(),
+
+            partner_one=request.form.get(
+                'partner_one'
+            ),
+
+            partner_two=request.form.get(
+                'partner_two'
+            ),
+
+            primary_email=request.form.get(
+                'primary_email'
+            ),
+
+            secondary_email=request.form.get(
+                'secondary_email'
+            ),
+
+            primary_mobile=request.form.get(
+                'primary_mobile'
+            ),
+
+            secondary_mobile=request.form.get(
+                'secondary_mobile'
+            ),
+
+            event_type=request.form.get(
+                'event_type'
+            ),
+
+            food_service=request.form.get(
+                'food_service'
+            ),
+
+            guest_count=request.form.get(
+                'guest_count'
+            ) or None,
+
+            start_time=request.form.get(
+                'start_time'
+            ),
+
+            additional_info=request.form.get(
+                'additional_info'
+            ),
+
+            agree_terms=(
+                'agree_terms' in request.form
+            ),
+
+            authority_confirm=(
+                'authority_confirm' in request.form
+            ),
+
+            acceptance_date=datetime.strptime(
+                request.form['acceptance_date'],
+                '%Y-%m-%d'
+            ).date(),
+
+            full_name=request.form.get(
+                'full_name'
+            ),
+
+            signature_data=request.form.get(
+                'signature_data'
+            ),
+
+            status='pending'
+        )
+
+        db.session.add(submission)
+
+        db.session.commit()
+
+        flash(
+            'Terms submitted successfully.',
+            'success'
+        )
 
         return redirect(
             url_for('hub.terms_and_conditions')
