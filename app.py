@@ -1509,6 +1509,20 @@ def create_app():
     app.config['SECRET_KEY'] = os.getenv("SECRET_KEY", "")
     app.config.from_object(Config())
     app.config['JOTFORM_API_KEY'] = os.getenv("JOTFORM_API_KEY", "")
+    app.config['SMTP_HOST'] = os.getenv(
+        "SMTP_HOST",
+        ""
+    )
+
+    app.config['SMTP_USER'] = os.getenv(
+        "SMTP_USER",
+        ""
+    )
+
+    app.config['SMTP_PASS'] = os.getenv(
+        "SMTP_PASS",
+        ""
+    )
 
     # ⭐ Allow uploads up to 20 MB
     app.config['MAX_CONTENT_LENGTH'] = 20 * 1024 * 1024
