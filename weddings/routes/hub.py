@@ -1612,6 +1612,42 @@ weddings@cherbonwaters.com.au
             email_body
         )
 
+        admin_body = f"""
+        New Terms & Conditions Submission
+
+        Partners:
+        {submission.partner_one}
+        {submission.partner_two}
+
+        Event Date:
+        {submission.event_date}
+
+        Guests:
+        {submission.guest_count}
+
+        Primary Email:
+        {submission.primary_email}
+
+        Primary Mobile:
+        {submission.primary_mobile}
+
+        Event Type:
+        {submission.event_type}
+
+        Submission ID:
+        {submission.id}
+
+        Review:
+        https://cherbonapp.click/weddings/incoming-tc
+
+        """
+        send_email(
+            "weddings@cherbonwaters.com.au",
+            f"T&C Received - {submission.partner_one} & {submission.partner_two}",
+            admin_body
+        )
+
+
         flash(
             'Terms submitted successfully.',
             'success'
