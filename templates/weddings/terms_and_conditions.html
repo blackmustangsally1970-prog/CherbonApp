@@ -1013,6 +1013,45 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+document.querySelector('form').addEventListener(
+    'submit',
+    function (e) {
+
+        const invalidField =
+            document.querySelector(':invalid');
+
+        if (invalidField) {
+
+            e.preventDefault();
+
+            invalidField.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            alert(
+                invalidField.previousElementSibling
+                ? invalidField.previousElementSibling.innerText + ' is required.'
+                : 'Please complete all required fields.'
+            );
+
+            invalidField.focus();
+
+            return;
+        }
+
+        const btn =
+            document.getElementById(
+                'submit-btn'
+            );
+
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+        btn.innerHTML = '✓ Submitting...';
+    }
+);
+</script>
 
 
 </form>
