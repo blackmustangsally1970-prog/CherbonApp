@@ -1849,8 +1849,10 @@ def terms_thank_you():
 @login_required
 def test_email():
 
-    return (
-        f"HOST={current_app.config.get('SMTP_HOST')}<br>"
-        f"USER={current_app.config.get('SMTP_USER')}<br>"
-        f"PASS={'SET' if current_app.config.get('SMTP_PASS') else 'NOT SET'}"
+    send_email(
+        "jandshughes173@outlook.com",
+        "CherbonApp Email Test",
+        "BOOM - CherbonApp has found its voice."
     )
+
+    return "Email sent"
