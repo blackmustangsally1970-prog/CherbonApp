@@ -608,7 +608,8 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
         <select
             id="food_service"
             name="food_service"
-            class="form-control">
+            class="form-control"
+            required>
 
             <option value="">
                 Select Catering Style
@@ -647,31 +648,30 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
         <input
             type="number"
             min="10"
-            max="500"
+            max="300"
             id="guest_count"
             name="guest_count"
             class="form-control">
 
     </div>
 
-    <div class="form-group">
+<div class="form-group">
+    <label for="start_time">
+        Requested Start Time
+    </label>
 
-        <label for="start_time">
-            Requested Start Time
-        </label>
+    <input
+        type="time"
+        id="start_time"
+        name="start_time"
+        value="15:00"
+        max="15:00"
+        class="form-control">
 
-        <input
-            type="time"
-            id="start_time"
-            name="start_time"
-            max="15:00"
-            class="form-control">
-
-        <small>
-            Latest available start time is 3:00pm.
-        </small>
-
-    </div>
+    <small>
+        Latest available start time is 3:00pm.
+    </small>
+</div>
 
     <div class="form-group">
 
@@ -728,18 +728,18 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
 
     <div class="signature-row">
 
-        <div class="form-group">
-            <label for="full_name">
-                Full Name
-            </label>
+<div class="form-group">
+    <label for="full_name">
+        Full Name
+    </label>
 
-            <input
-                type="text"
-                id="full_name"
-                name="full_name"
-                class="form-control"
-                required>
-        </div>
+    <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        class="form-control"
+        required>
+</div>
 
 <div class="form-group">
     <label for="acceptance_date">
@@ -995,6 +995,26 @@ document.querySelector('form').addEventListener(
 );
 
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const partnerOne = document.getElementById('partner_one');
+    const fullName = document.getElementById('full_name');
+
+    partnerOne.addEventListener('input', function () {
+        if (!fullName.dataset.edited) {
+            fullName.value = partnerOne.value;
+        }
+    });
+
+    fullName.addEventListener('input', function () {
+        fullName.dataset.edited = 'true';
+    });
+});
+</script>
+
+
+
 </form>
 </body>
 </html>
