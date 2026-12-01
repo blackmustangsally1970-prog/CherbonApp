@@ -1574,7 +1574,6 @@ Thank you for taking the time to complete and submit your Terms & Conditions.
 
 We have successfully received your booking information and electronic signature, and your details have now been added to our wedding management system.
 
-
 If you have recently made a payment, I will issue a receipt once the funds have arrived and cleared. Depending on your bank, this can sometimes take a little longer.
 
 Please remember that I'm here to help throughout the planning process and to answer any questions you may have along the way. Every wedding is unique, and we're happy to assist in creating a day that reflects your individual vision and requirements.
@@ -1613,40 +1612,39 @@ weddings@cherbonwaters.com.au
         )
 
         admin_body = f"""
-        New Terms & Conditions Submission
+New Terms & Conditions Submission
 
-        Partners:
-        {submission.partner_one}
-        {submission.partner_two}
+Partners:
+{submission.partner_one}
+{submission.partner_two}
 
-        Event Date:
-        {submission.event_date}
+Event Date:
+{submission.event_date}
 
-        Guests:
-        {submission.guest_count}
+Guests:
+{submission.guest_count}
 
-        Primary Email:
-        {submission.primary_email}
+Primary Email:
+{submission.primary_email}
 
-        Primary Mobile:
-        {submission.primary_mobile}
+Primary Mobile:
+{submission.primary_mobile}
 
-        Event Type:
-        {submission.event_type}
+Event Type:
+{submission.event_type}
 
-        Submission ID:
-        {submission.id}
+Submission ID:
+{submission.id}
 
-        Review:
-        https://cherbonapp.click/weddings/incoming-tc
+Review:
+https://cherbonapp.click/weddings/incoming-tc
+"""
 
-        """
         send_email(
             "weddings@cherbonwaters.com.au",
             f"T&C Received - {submission.partner_one} & {submission.partner_two}",
             admin_body
         )
-
 
         flash(
             'Terms submitted successfully.',
