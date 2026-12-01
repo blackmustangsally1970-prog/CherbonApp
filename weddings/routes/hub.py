@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, request, flash, abort
 from flask_login import login_required, current_user
+from flask import current_app
 from datetime import datetime, date, timedelta
 from extensions import db
 from auth.permissions import admin_required, is_coordinator, is_caterer
@@ -1848,10 +1849,8 @@ def terms_thank_you():
 @login_required
 def test_email():
 
-    send_email(
-        "jandshughes173@outlook.com",
-        "CherbonApp Email Test",
-        "If you got this, email works."
+    return (
+        f"HOST={current_app.config.get('SMTP_HOST')}<br>"
+        f"USER={current_app.config.get('SMTP_USER')}<br>"
+        f"PASS={'SET' if current_app.config.get('SMTP_PASS') else 'NOT SET'}"
     )
-
-    return "Email sent"
