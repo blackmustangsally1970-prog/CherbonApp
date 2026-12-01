@@ -1572,7 +1572,7 @@ def terms_and_conditions():
         )
 
         return redirect(
-            url_for('hub.terms_and_conditions')
+            url_for('hub.terms_thank_you')
         )
 
     return render_template(
@@ -1836,3 +1836,22 @@ def approve_tc_submission(submission_id):
     return redirect(
         url_for('hub.incoming_tc')
     )
+
+@hub_bp.route('/terms-and-conditions/thank-you')
+def terms_thank_you():
+
+    return render_template(
+        'weddings/terms_thank_you.html'
+    )
+
+@hub_bp.route('/test-email')
+@login_required
+def test_email():
+
+    send_email(
+        "jandshughes173@outlook.com",
+        "CherbonApp Email Test",
+        "If you got this, email works."
+    )
+
+    return "Email sent"
