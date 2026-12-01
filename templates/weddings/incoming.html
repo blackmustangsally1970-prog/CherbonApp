@@ -38,6 +38,7 @@
                     <th>Guests</th>
                     <th>Event Type</th>
                     <th>Submitted</th>
+                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -51,6 +52,9 @@
                     <td>{{ w.guest_count }}</td>
                     <td>{{ w.event_type }}</td>
                     <td>{{ w.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        {{ w.status|upper }}
+                    </td>
 
 <td>
 
@@ -65,8 +69,28 @@
 
     </a>
 
-</td>
+    {% if w.status == 'pending' %}
 
+    <form
+        method="POST"
+        action="{{ url_for(
+            'hub.approve_tc_submission',
+            submission_id=w.id
+        ) }}"
+        style="display:inline;">
+
+        <button
+            class="btn btn-success btn-sm">
+
+            Approve
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</td>
 
 </tr>
                 {% endfor %}

@@ -1488,6 +1488,8 @@ def terms_and_conditions():
 
             terms_version='2026_11',
 
+            price_version='2026_11',
+
             event_date=datetime.strptime(
                 request.form['event_date'],
                 '%Y-%m-%d'

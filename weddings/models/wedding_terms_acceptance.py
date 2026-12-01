@@ -100,3 +100,11 @@ class WeddingTermsAcceptance(db.Model):
     terms_version = db.Column(
         db.String(50)
     )
+
+    approved_wedding_id = db.Column(
+        db.Integer
+    )
+
+    terms_version = db.Column(
+        db.String(50)
+    )
