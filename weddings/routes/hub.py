@@ -1578,9 +1578,9 @@ If you have recently made a payment, I will issue a receipt once the funds have 
 
 Please remember that I'm here to help throughout the planning process and to answer any questions you may have along the way. Every wedding is unique, and we're happy to assist in creating a day that reflects your individual vision and requirements.
 
-For information regarding setup options, menus, guest numbers, seating plans and other wedding arrangements, please visit:
+For information regarding setup options, menus, guest numbers, seating plans and other wedding arrangements, please visit our:
 
-www.cherbonwaters.com.au/wedding-client-info
+<a href="https://www.cherbonwaters.com.au/wedding-client-info">Wedding Client Information Portal</a>
 
 Feel free to browse through the information at any time, however there is no need to submit any additional details just yet. We will contact you closer to your wedding date when final information is required.
 
