@@ -1770,3 +1770,70 @@ def incoming_tc_view(submission_id):
         submission=submission,
         terms_template=terms_template
     )
+
+@hub_bp.route(
+    '/incoming-tc/<int:submission_id>/approve',
+    methods=['POST']
+)
+@login_required
+def approve_tc_submission(submission_id):
+
+    submission = (
+        WeddingTermsAcceptance.query
+        .get_or_404(submission_id)
+    )
+
+    wedding = Wedding(
+
+        bride_name=submission.partner_one,
+        bride_mobile=submission.primary_mobile,
+        bride_email=submission.primary_email,
+
+        groom_name=submission.partner_two,
+        groom_mobile=submission.secondary_mobile,
+        groom_email=submission.secondary_email,
+
+        client_email=submission.primary_email,
+        client_phone=submission.primary_mobile,
+
+        wedding_date=submission.event_date,
+        start_time=submission.start_time,
+
+        event_type=submission.event_type,
+        service=submission.food_service,
+
+        est_guests=str(
+            submission.guest_count or ''
+        ),
+
+        other_information=submission.additional_info,
+
+        submission_date=submission.created_at,
+
+        booking_status='approved',
+
+        tnc_version=submission.terms_version,
+
+        price_version=submission.price_version
+    )
+
+    db.session.add(wedding)
+
+    db.session.flush()
+
+    submission.status = 'approved'
+
+    submission.approved_wedding_id = (
+        wedding.id
+    )
+
+    db.session.commit()
+
+    flash(
+        'Wedding approved and created.',
+        'success'
+    )
+
+    return redirect(
+        url_for('hub.incoming_tc')
+    )
