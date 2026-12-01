@@ -1567,6 +1567,51 @@ def terms_and_conditions():
 
         db.session.commit()
 
+        email_body = f"""
+Dear {submission.partner_one} and {submission.partner_two},
+
+Thank you for taking the time to complete and submit your Terms & Conditions.
+
+We have successfully received your booking information and electronic signature, and your details have now been added to our wedding management system.
+
+
+If you have recently made a payment, I will issue a receipt once the funds have arrived and cleared. Depending on your bank, this can sometimes take a little longer.
+
+Please remember that I'm here to help throughout the planning process and to answer any questions you may have along the way. Every wedding is unique, and we're happy to assist in creating a day that reflects your individual vision and requirements.
+
+For information regarding setup options, menus, guest numbers, seating plans and other wedding arrangements, please visit:
+
+www.cherbonwaters.com.au/wedding-client-info
+
+Feel free to browse through the information at any time, however there is no need to submit any additional details just yet. We will contact you closer to your wedding date when final information is required.
+
+As a guide:
+
+• Approximately 6 weeks before your wedding, I will resend the Wedding Information Form link for your final selections, setup requirements and event details.
+
+• 4 weeks before your wedding, final guest numbers and wedding information are required.
+
+• 3 weeks before your wedding, final payment is due.
+
+• 1 week before your wedding, seating plans are due.
+
+If you have any questions or concerns at any stage, please don't hesitate to contact us.
+
+My job is to make this process as easy as possible for you.
+
+Warm regards,
+
+Steve
+Cherbon Waters Administration
+weddings@cherbonwaters.com.au
+"""
+
+        send_email(
+            submission.primary_email,
+            "Thank You for Completing Your Terms & Conditions",
+            email_body
+        )
+
         flash(
             'Terms submitted successfully.',
             'success'
@@ -1580,7 +1625,6 @@ def terms_and_conditions():
         'weddings/terms_and_conditions.html',
         today=date.today().isoformat()
     )
-
 
 # ---------------------------------------------------------
 # WEDDING INSPIRATIONS
