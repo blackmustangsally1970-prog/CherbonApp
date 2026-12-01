@@ -792,11 +792,14 @@ Cherbon Waters will not be responsible for any additional costs incurred by you 
 
 </div>
 
-    <button type="submit" class="submit-btn">
+<button
+    type="submit"
+    id="submit-btn"
+    class="submit-btn">
 
-        Accept Terms & Continue
+    Accept Terms & Continue
 
-    </button>
+</button>
 
 </div>
 
@@ -967,7 +970,31 @@ document
 
 </script>
 
+<script>
 
+document.querySelector('form').addEventListener(
+    'submit',
+    function () {
+
+        const btn =
+            document.getElementById(
+                'submit-btn'
+            );
+
+        btn.disabled = true;
+
+        btn.style.opacity = '0.6';
+
+        btn.style.cursor =
+            'not-allowed';
+
+        btn.innerHTML =
+            '✓ Submitting...';
+
+    }
+);
+
+</script>
 </form>
 </body>
 </html>
