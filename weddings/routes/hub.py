@@ -281,7 +281,6 @@ def incoming_tc():
 
     incoming = (
         WeddingTermsAcceptance.query
-        .filter_by(status='pending')
         .order_by(
             WeddingTermsAcceptance.created_at.desc()
         )
