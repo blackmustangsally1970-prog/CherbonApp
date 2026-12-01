@@ -105,6 +105,6 @@ class WeddingTermsAcceptance(db.Model):
         db.Integer
     )
 
-    terms_version = db.Column(
+    price_version = db.Column(
         db.String(50)
     )
