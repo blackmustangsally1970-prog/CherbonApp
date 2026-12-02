@@ -569,6 +569,36 @@ def appointments_admin():
 
     return render_template('weddings/appointments_admin.html', appointments=appts)
 
+@hub_bp.route(
+    '/admin/appointments/<int:appt_id>/cancel',
+    methods=['POST']
+)
+@login_required
+def appointment_cancel(appt_id):
+
+    if current_user.role not in [
+        'admin',
+        'management'
+    ]:
+        abort(403)
+
+    appt = Appointment.query.get_or_404(
+        appt_id
+    )
+
+    appt.status = 'cancelled'
+
+    db.session.commit()
+
+    flash(
+        'Appointment cancelled.',
+        'success'
+    )
+
+    return redirect(
+        url_for('hub.appointments_admin')
+    )
+
 
 # ---------------------------------------------------------
 # ADMIN: MARK VIEWED

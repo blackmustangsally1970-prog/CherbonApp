@@ -243,6 +243,21 @@
                 ✅ Mark Viewed
             </button>
 
+<form method="POST"
+      action="{{ url_for('hub.appointment_cancel',
+                         appt_id=a.id) }}">
+
+    <button
+        type="submit"
+        class="action-btn"
+        style="background:#dc3545;">
+
+        ❌ Cancel Appointment
+
+    </button>
+
+</form>
+
         </form>
 
         {% endif %}
