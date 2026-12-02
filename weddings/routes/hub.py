@@ -586,7 +586,15 @@ def appointment_cancel(appt_id):
         appt_id
     )
 
+    print(
+        f"BEFORE: {appt.status}"
+    )
+
     appt.status = 'cancelled'
+
+    print(
+        f"AFTER: {appt.status}"
+    )
 
     db.session.commit()
 
@@ -598,7 +606,6 @@ def appointment_cancel(appt_id):
     return redirect(
         url_for('hub.appointments_admin')
     )
-
 
 # ---------------------------------------------------------
 # ADMIN: MARK VIEWED
