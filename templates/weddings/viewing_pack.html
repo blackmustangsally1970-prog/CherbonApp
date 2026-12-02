@@ -67,16 +67,10 @@
             background: #08367d;
         }
 
-        .payment-box {
-            background: #eef5ff;
-            border-left: 5px solid #0d47a1;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-
-        ul {
+        ul,
+        ol {
             line-height: 1.8;
+            padding-left: 25px;
         }
 
         .footer {
@@ -102,7 +96,6 @@
 </head>
 
 <body>
-
 
     <div class="container">
 
@@ -131,48 +124,61 @@
 
             <h2>Ready To Secure Your Date?</h2>
 
-
-
-
-
-            <h2>Step 1 - Pay Your Booking Fee</h2>
-
-            <div class="payment-box">
-
-                <strong>Booking Fee:</strong> $2,200<br><br>
-
-                <strong>BSB:</strong> XXXXXX<br>
-                <strong>Account:</strong> XXXXXXXXXX
-
-            </div>
+            <p>
+                Securing your wedding date is simple.
+            </p>
 
             <p>
-                When possible, please use your surnames as the payment
-                reference.
+                Complete our Terms & Conditions and Booking Information
+                Form using the button below.
+            </p>
+
+            <p>
+                Once submitted, you will be taken to a confirmation page
+                containing payment instructions for your booking fee and
+                the next steps in the booking process.
             </p>
 
         </div>
-
 
         <div class="card">
 
-            <h2>Step 2 - Complete Terms & Conditions</h2>
+            <h2>Step 1 - Complete Terms & Conditions</h2>
 
             <p>
-                Once payment has been made, please complete our
-                Terms & Conditions and Booking Information Form.
+                Please complete our Terms & Conditions and Booking
+                Information Form.
             </p>
 
-<a href="{{ url_for('hub.terms_and_conditions') }}"
-   class="cta-button">
+            <p>
+                The form includes your contact details, wedding
+                information and acceptance of our booking terms.
+            </p>
 
-    📋 Complete Terms & Conditions
+            <a href="https://www.cherbonwaters.com.au/terms-and-conditions"
+               class="cta-button">
 
-</a>
+                📋 Complete Terms & Conditions
+
+            </a>
+
         </div>
 
+        <div class="card">
 
+            <h2>What Happens Next?</h2>
 
+            <ol>
+                <li>Complete and submit the Terms & Conditions and Booking Information Form.</li>
+
+                <li>You will be taken to a confirmation page containing payment instructions for your booking fee.</li>
+
+                <li>Make payment of the booking fee using the details provided.</li>
+
+                <li>Once all requirements have been received, Cherbon Waters will confirm your booking and secure your wedding date.</li>
+            </ol>
+
+        </div>
 
         <div class="card">
 
@@ -180,23 +186,34 @@
 
             <p>
                 <strong>How is my date secured?</strong><br>
-                Your date is secured once payment, completed
-                Terms & Conditions and confirmation from
-                Cherbon Waters have been received.
+                Your date is secured once your completed
+                Terms & Conditions, booking fee payment and
+                confirmation from Cherbon Waters have been received.
             </p>
 
+            <p>
+                <strong>When do I receive payment details?</strong><br>
+                Payment instructions will be displayed immediately
+                after submitting the Terms & Conditions and Booking
+                Information Form.
+            </p>
 
+            <p>
+                <strong>What if I have questions before booking?</strong><br>
+                We are always happy to help. Please contact us at any
+                stage if you would like clarification on any aspect of
+                your wedding or the booking process.
+            </p>
 
         </div>
 
-
     </div>
 
-<div class="footer">
+    <div class="footer">
 
-    &copy; 2026 Cherbon Waters<br>
+        &copy; 2026 Cherbon Waters<br>
 
-</div>
+    </div>
 
 </body>
 

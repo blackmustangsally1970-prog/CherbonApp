@@ -591,8 +591,10 @@ def appointment_mark_viewed(appt_id):
 # ADMIN: SEND FOLLOW-UP PDF
 # ---------------------------------------------------------
 
-@hub_bp.route('/admin/appointments/<int:appt_id>/send_followup',
-              methods=['POST'])
+@hub_bp.route(
+    '/admin/appointments/<int:appt_id>/send_followup',
+    methods=['POST']
+)
 @login_required
 def appointment_send_followup(appt_id):
 
@@ -601,20 +603,62 @@ def appointment_send_followup(appt_id):
 
     appt = Appointment.query.get_or_404(appt_id)
 
+    portal_url = "https://www.cherbonwaters.com.au/viewing-pack"
+
+    # Send SMS
+
     send_sms(
         appt.phone,
         f"Hi {appt.name}, thanks for visiting Cherbon Waters.\n\n"
         f"Ready for the next step?\n\n"
-        f"View our Wedding Information Portal, T&Cs and "
-        f"booking information here:\n\n"
-        f"https://cherbonapp.click/weddings/viewing-pack"
+        f"View our Wedding Information Portal, Terms & Conditions "
+        f"and booking information here:\n\n"
+        f"{portal_url}"
     )
+
+    # Send Email
+
+    if appt.email:
+
+        email_body = f"""
+Dear {appt.name},
+
+Thank you for visiting Cherbon Waters.
+
+We hope your viewing gave you a feel for the relaxed atmosphere,
+natural beauty and unique charm that make Cherbon Waters such a
+special wedding destination.
+
+If you are ready to take the next step, you can view our Wedding
+Information Portal, Terms & Conditions and booking information using
+the link below:
+
+{portal_url}
+
+The portal contains everything you need should you wish to proceed
+with securing your wedding date.
+
+If you have any questions at all, please don't hesitate to contact us.
+
+Warm regards,
+
+Steve
+Cherbon Waters Administration
+weddings@cherbonwaters.com.au
+"""
+
+        send_email(
+            appt.email,
+            "Thank You For Visiting Cherbon Waters",
+            email_body
+        )
+
     appt.status = 'quoted'
 
     db.session.commit()
 
     flash(
-        "Follow-up SMS sent.",
+        "Follow-up SMS and email sent.",
         "success"
     )
 
@@ -1923,14 +1967,3 @@ def terms_thank_you():
         'weddings/terms_thank_you.html'
     )
 
-@hub_bp.route('/test-email')
-@login_required
-def test_email():
-
-    send_email(
-        "jandshughes173@outlook.com",
-        "CherbonApp Email Test",
-        "BOOM - CherbonApp has found its voice."
-    )
-
-    return "Email sent"
