@@ -1618,7 +1618,17 @@ Thank you for taking the time to complete and submit your Terms & Conditions.
 
 We have successfully received your booking information and electronic signature, and your details have now been added to our wedding management system.
 
-If you have recently made a payment, I will issue a receipt once the funds have arrived and cleared. Depending on your bank, this can sometimes take a little longer.
+To complete your booking please pay:
+
+All Ceremony/Garden Hire & Reception and other events: $2200 (this will come off your final invoice)
+
+Ceremony only events: $1895 
+
+Account Name: Cherbon Waters Equestrian Centre
+BSB: 633000
+Acc: 133629857
+
+I will issue a receipt once the funds have arrived and cleared. Depending on your bank, this can sometimes take a little longer.
 
 Please remember that I'm here to help throughout the planning process and to answer any questions you may have along the way. Every wedding is unique, and we're happy to assist in creating a day that reflects your individual vision and requirements.
 
