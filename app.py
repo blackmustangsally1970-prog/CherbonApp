@@ -1523,6 +1523,16 @@ def create_app():
         "SMTP_PASS",
         ""
     )
+    
+    app.config['TURNSTILE_SITE_KEY'] = os.getenv(
+        "TURNSTILE_SITE_KEY",
+        ""
+    )
+
+    app.config['TURNSTILE_SECRET_KEY'] = os.getenv(
+        "TURNSTILE_SECRET_KEY",
+        ""
+    )
 
     # ⭐ Allow uploads up to 20 MB
     app.config['MAX_CONTENT_LENGTH'] = 20 * 1024 * 1024

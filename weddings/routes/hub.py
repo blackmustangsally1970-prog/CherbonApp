@@ -33,6 +33,7 @@ from weddings.emailer import send_email
 
 from werkzeug.utils import secure_filename
 import os
+import requests
 
 
 
@@ -1220,6 +1221,7 @@ def appointments_public_v2():
         'weddings/appointments_public_v2.html',
         slots=generated_slots
     )
+
 @hub_bp.route('/appointments/book/<int:slot_id>',
               methods=['GET', 'POST'])
 def book_viewing(slot_id):
@@ -1317,8 +1319,37 @@ def book_viewing_v2():
 
     if request.method == 'POST':
 
+        # Honeypot anti-spam
+
         if request.form.get('website'):
             abort(400)
+
+        # Cloudflare Turnstile verification
+
+        turnstile_token = request.form.get(
+            'cf-turnstile-response'
+        )
+
+        verify = requests.post(
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+            data={
+                'secret': current_app.config[
+                    'TURNSTILE_SECRET_KEY'
+                ],
+                'response': turnstile_token
+            }
+        )
+
+        result = verify.json()
+
+        if not result.get('success'):
+
+            flash(
+                'Security verification failed. Please try again.',
+                'warning'
+            )
+
+            return redirect(request.url)
 
         appt = Appointment(
             name=request.form['name'],
@@ -1329,6 +1360,7 @@ def book_viewing_v2():
         )
 
         db.session.add(appt)
+
         db.session.commit()
 
         try:
@@ -1353,7 +1385,9 @@ def book_viewing_v2():
 
         except Exception as e:
 
-            print(f"SMS FAILED: {e}")
+            print(
+                f"SMS FAILED: {e}"
+            )
 
         return render_template(
             'weddings/appointments_thankyou.html',
@@ -1363,9 +1397,11 @@ def book_viewing_v2():
     return render_template(
         'weddings/book_viewing_v2.html',
         appointment_date=appointment_date,
-        appointment_time=appointment_time
+        appointment_time=appointment_time,
+        turnstile_site_key=current_app.config[
+            'TURNSTILE_SITE_KEY'
+        ]
     )
-
 
 @hub_bp.route('/admin/appointment-exceptions')
 @login_required
