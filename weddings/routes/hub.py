@@ -1620,9 +1620,9 @@ We have successfully received your booking information and electronic signature,
 
 To complete your booking please pay:
 
-All Ceremony/Garden Hire & Reception and other events: $2200 (this will come off your final invoice)
+Ceremony/Garden Hire & Reception/Other events: $2200 (this will come off your final invoice)
 
-Ceremony only events: $1895 
+Ceremony only events: $1895 (full price prior to options)  
 
 Account Name: Cherbon Waters Equestrian Centre
 BSB: 633000
