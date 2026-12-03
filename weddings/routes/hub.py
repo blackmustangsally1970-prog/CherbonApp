@@ -2050,3 +2050,19 @@ def terms_thank_you():
         'weddings/terms_thank_you.html'
     )
 
+@hub_bp.route(
+    '/admin/rehearsals/add',
+    methods=['GET']
+)
+@login_required
+def rehearsal_add():
+
+    if current_user.role not in [
+        'admin',
+        'management'
+    ]:
+        abort(403)
+
+    return render_template(
+        'weddings/rehearsal_add.html'
+    )
