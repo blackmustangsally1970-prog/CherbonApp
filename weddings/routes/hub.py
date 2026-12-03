@@ -2071,7 +2071,10 @@ def rehearsal_add():
 
             email='rehearsal@cherbonwaters.com',
 
-            phone='N/A',
+            phone=request.form.get(
+                'phone',
+                ''
+            ),
 
             day=datetime.strptime(
                 request.form['day'],

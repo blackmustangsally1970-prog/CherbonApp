@@ -161,7 +161,14 @@
 
     <div class="appointment-card">
 
-        <h3>👤 {{ a.name }}</h3>
+<h3>
+{% if a.appointment_type == 'rehearsal' %}
+    🎭 {{ a.name }}
+{% else %}
+    👤 {{ a.name }}
+{% endif %}
+</h3>
+
 
         <p>📅 {{ a.day.strftime('%d/%m/%Y') }}</p>
 
