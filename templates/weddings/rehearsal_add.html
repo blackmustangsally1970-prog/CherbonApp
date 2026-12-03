@@ -1,1 +1,49 @@
-<h1>Add Rehearsal</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Add Rehearsal</title>
+</head>
+
+<body>
+
+<h1>🎭 Add Wedding Rehearsal</h1>
+
+<form method="POST">
+
+    <p>
+        <label>Wedding / Client Name</label><br>
+        <input type="text"
+               name="name"
+               required>
+    </p>
+
+    <p>
+        <label>Date</label><br>
+        <input type="date"
+               name="day"
+               required>
+    </p>
+
+    <p>
+        <label>Time</label><br>
+        <input type="text"
+               name="time"
+               placeholder="2:00 PM"
+               required>
+    </p>
+
+    <p>
+        <label>Notes</label><br>
+        <textarea name="staff_notes"
+                  rows="5"></textarea>
+    </p>
+
+    <button type="submit">
+        Save Rehearsal
+    </button>
+
+</form>
+
+</body>
+</html>

@@ -2052,7 +2052,7 @@ def terms_thank_you():
 
 @hub_bp.route(
     '/admin/rehearsals/add',
-    methods=['GET']
+    methods=['GET', 'POST']
 )
 @login_required
 def rehearsal_add():
@@ -2062,6 +2062,45 @@ def rehearsal_add():
         'management'
     ]:
         abort(403)
+
+    if request.method == 'POST':
+
+        rehearsal = Appointment(
+
+            name=request.form['name'],
+
+            email='rehearsal@cherbonwaters.com',
+
+            phone='N/A',
+
+            day=datetime.strptime(
+                request.form['day'],
+                '%Y-%m-%d'
+            ).date(),
+
+            time_label=request.form['time'],
+
+            appointment_type='rehearsal',
+
+            status='booked',
+
+            staff_notes=request.form.get(
+                'staff_notes',
+                ''
+            )
+        )
+
+        db.session.add(rehearsal)
+        db.session.commit()
+
+        flash(
+            'Rehearsal added successfully.',
+            'success'
+        )
+
+        return redirect(
+            url_for('hub.appointments_admin')
+        )
 
     return render_template(
         'weddings/rehearsal_add.html'
