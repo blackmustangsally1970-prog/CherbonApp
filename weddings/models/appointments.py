@@ -33,3 +33,8 @@ class Appointment(db.Model):
     close_reason = db.Column(
         db.String(100)
     )
+
+    appointment_type = db.Column(
+        db.String(40),
+        default="viewing"
+    )
