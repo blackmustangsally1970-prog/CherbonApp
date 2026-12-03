@@ -240,7 +240,7 @@
 
 </form>
 
-        {% if a.status == 'booked' %}
+{% if a.status == 'booked' and a.appointment_type != 'rehearsal' %}
 
 <form method="POST"
       action="{{ url_for('hub.appointment_mark_viewed',
@@ -251,6 +251,29 @@
     </button>
 
 </form>
+
+{% endif %}
+
+
+{% if a.status == 'booked'
+      and a.appointment_type == 'rehearsal' %}
+
+<form method="POST"
+      action="{{ url_for('hub.rehearsal_complete',
+                         appt_id=a.id) }}">
+
+    <button
+        type="submit"
+        class="action-btn"
+        style="background:#28a745;">
+
+        🎭 Rehearsal Completed
+
+    </button>
+
+</form>
+
+{% endif %}
 
 <form method="POST"
       action="{{ url_for('hub.appointment_cancel',

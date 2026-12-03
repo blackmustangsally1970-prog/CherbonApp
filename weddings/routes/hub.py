@@ -2108,3 +2108,34 @@ def rehearsal_add():
     return render_template(
         'weddings/rehearsal_add.html'
     )
+
+
+@hub_bp.route(
+    '/admin/rehearsals/<int:appt_id>/complete',
+    methods=['POST']
+)
+@login_required
+def rehearsal_complete(appt_id):
+
+    if current_user.role not in [
+        'admin',
+        'management'
+    ]:
+        abort(403)
+
+    appt = Appointment.query.get_or_404(
+        appt_id
+    )
+
+    appt.status = 'closed'
+
+    db.session.commit()
+
+    flash(
+        'Rehearsal completed.',
+        'success'
+    )
+
+    return redirect(
+        url_for('hub.appointments_admin')
+    )
