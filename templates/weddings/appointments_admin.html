@@ -235,18 +235,19 @@
 
         {% if a.status == 'booked' %}
 
-        <form method="POST"
-              action="{{ url_for('hub.appointment_mark_viewed',
-                                 appt_id=a.id) }}">
+<form method="POST"
+      action="{{ url_for('hub.appointment_mark_viewed',
+                         appt_id=a.id) }}">
 
-            <button type="submit" class="action-btn">
-                ✅ Mark Viewed
-            </button>
+    <button type="submit" class="action-btn">
+        ✅ Mark Viewed
+    </button>
+
+</form>
 
 <form method="POST"
       action="{{ url_for('hub.appointment_cancel',
                          appt_id=a.id) }}">
-
     <button
         type="submit"
         class="action-btn"
@@ -257,8 +258,6 @@
     </button>
 
 </form>
-
-        </form>
 
         {% endif %}
 
