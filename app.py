@@ -2522,8 +2522,10 @@ def create_app():
             receipt_id
         )
 
-        return f"Edit receipt {receipt.id}"
-
+        return render_template(
+            "receipt_edit.html",
+            receipt=receipt
+        )
 
     @app.route("/set_receipt_account", methods=["POST"])
     @login_required
