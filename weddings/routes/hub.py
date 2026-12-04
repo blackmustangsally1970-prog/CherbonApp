@@ -1677,6 +1677,18 @@ def terms_and_conditions():
                 'signature_data'
             ),
 
+            photography_package=(
+                'photography_package' in request.form
+            ),
+
+            celebrant_package=(
+                'celebrant_package' in request.form
+            ),
+
+            limousine_package=(
+                'limousine_package' in request.form
+            ),
+
             status='pending'
         )
 

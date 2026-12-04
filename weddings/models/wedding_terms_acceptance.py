@@ -108,3 +108,19 @@ class WeddingTermsAcceptance(db.Model):
     price_version = db.Column(
         db.String(50)
     )
+
+
+    photography_package = db.Column(
+        db.Boolean,
+        default=False
+    )
+
+    celebrant_package = db.Column(
+        db.Boolean,
+        default=False
+    )
+
+    limousine_package = db.Column(
+        db.Boolean,
+        default=False
+    )
