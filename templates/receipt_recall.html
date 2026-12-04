@@ -4,48 +4,102 @@
     <a href="{{ url_for('dashboard') }}" class="menu-btn">← Main Menu</a>
 </div>
 
-<form method="GET" action="/receipt_recall" style="margin-bottom:20px;">
+<form method="GET"
+      action="/receipt_recall"
+      style="margin-bottom:20px;">
 
-    <!-- FY FILTER -->
     <label>Financial Year:</label>
     <select name="fy" onchange="this.form.submit()">
         <option value="">-- all --</option>
         {% for fy in fy_list %}
-            <option value="{{ fy }}" {% if fy == selected_fy %}selected{% endif %}>{{ fy }}</option>
+            <option value="{{ fy }}"
+                    {% if fy == selected_fy %}selected{% endif %}>
+                {{ fy }}
+            </option>
         {% endfor %}
     </select>
 
-    <!-- CATEGORY FILTER -->
     <label style="margin-left:20px;">Category:</label>
-    <select name="category" onchange="this.form.submit()">
+    <select name="category"
+            onchange="this.form.submit()">
         <option value="">-- all --</option>
-        <option value="weddings" {% if selected_category == 'weddings' %}selected{% endif %}>Weddings</option>
-        <option value="equestrian" {% if selected_category == 'equestrian' %}selected{% endif %}>Equestrian</option>
+
+        <option value="weddings"
+                {% if selected_category == 'weddings' %}selected{% endif %}>
+            Weddings
+        </option>
+
+        <option value="equestrian"
+                {% if selected_category == 'equestrian' %}selected{% endif %}>
+            Equestrian
+        </option>
     </select>
 
-    <!-- SUBFOLDER FILTER -->
     <label style="margin-left:20px;">Subfolder:</label>
-    <select name="subfolder" onchange="this.form.submit()">
+    <select name="subfolder"
+            onchange="this.form.submit()">
+
         <option value="">-- all --</option>
 
         {% if selected_category %}
             {% for f in subfolders[selected_category] %}
-                <option value="{{ f }}" {% if f == selected_subfolder %}selected{% endif %}>{{ f }}</option>
+                <option value="{{ f }}"
+                        {% if f == selected_subfolder %}selected{% endif %}>
+                    {{ f }}
+                </option>
             {% endfor %}
         {% endif %}
     </select>
 
-    <!-- ACCOUNT FILTER -->
-    <label style="margin-left:20px;">Account:</label>
-    <select name="account" onchange="this.form.submit()">
+    <br><br>
+
+    <label>Account:</label>
+    <select name="account">
         <option value="">-- all --</option>
 
         {% for acc in account_list %}
-            <option value="{{ acc }}" {% if acc == selected_account %}selected{% endif %}>
+            <option value="{{ acc }}"
+                    {% if acc == selected_account %}selected{% endif %}>
                 {{ acc }}
             </option>
         {% endfor %}
     </select>
+
+    <label style="margin-left:20px;">
+        Date From:
+    </label>
+
+    <input type="date"
+           name="date_from"
+           value="{{ selected_date_from or '' }}">
+
+    <label style="margin-left:20px;">
+        Date To:
+    </label>
+
+    <input type="date"
+           name="date_to"
+           value="{{ selected_date_to or '' }}">
+
+    <br><br>
+
+    <label>Supplier:</label>
+
+    <input type="text"
+           name="company"
+           value="{{ selected_company or '' }}"
+           placeholder="Supplier name">
+
+    <button type="submit"
+            style="margin-left:20px;">
+        🔍 Filter
+    </button>
+
+    <button type="submit"
+            formaction="/receipt_recall_txt"
+            style="margin-left:10px;">
+        📄 Download TXT
+    </button>
 
 </form>
 

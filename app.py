@@ -2377,6 +2377,140 @@ def create_app():
 
         return {"status": "success"}
 
+    @app.route("/receipt_recall_txt")
+    @login_required
+    def receipt_recall_txt():
+
+        fy = request.args.get("fy")
+        category = request.args.get("category")
+        subfolder = request.args.get("subfolder")
+        account = request.args.get("account")
+        company = request.args.get("company")
+        date_from = request.args.get("date_from")
+        date_to = request.args.get("date_to")
+
+        q = Receipt.query.filter(
+            Receipt.reviewed == True,
+            Receipt.fy.isnot(None),
+            Receipt.fy != "",
+            Receipt.paid_date.isnot(None)
+        )
+
+        if fy:
+            q = q.filter(Receipt.fy == fy)
+
+        if category:
+            q = q.filter(Receipt.category == category)
+
+        if subfolder:
+            q = q.filter(Receipt.subfolder == subfolder)
+
+        if account:
+            q = q.filter(Receipt.account == account)
+
+        if company:
+            q = q.filter(
+                Receipt.company.ilike(
+                    f"%{company}%"
+                )
+            )
+
+        if date_from:
+            q = q.filter(
+                Receipt.paid_date >= datetime.strptime(
+                    date_from,
+                    "%Y-%m-%d"
+                ).date()
+            )
+
+        if date_to:
+            q = q.filter(
+                Receipt.paid_date <= datetime.strptime(
+                    date_to,
+                    "%Y-%m-%d"
+                ).date()
+            )
+
+        receipts = q.order_by(
+            Receipt.paid_date.asc()
+        ).all()
+
+        lines = []
+
+        lines.append("CHERBON RECEIPT REPORT")
+        lines.append("")
+
+        if fy:
+            lines.append(f"FY: {fy}")
+
+        if category:
+            lines.append(f"Category: {category}")
+
+        if subfolder:
+            lines.append(f"Subfolder: {subfolder}")
+
+        if account:
+            lines.append(f"Account: {account}")
+
+        if company:
+            lines.append(f"Supplier: {company}")
+
+        if date_from or date_to:
+            lines.append(
+                f"Date Range: {date_from or 'Start'} to {date_to or 'End'}"
+            )
+
+        lines.append("")
+        lines.append(
+            f"{'PAID DATE':<12} {'COMPANY':<35} {'TOTAL':>12} {'ACCOUNT':<25}"
+        )
+
+        lines.append("-" * 90)
+
+        total_value = 0
+
+        for r in receipts:
+
+            try:
+                amount = float(r.total or 0)
+            except:
+                amount = 0
+
+            total_value += amount
+
+            paid_date = (
+                r.paid_date.strftime("%d/%m/%Y")
+                if r.paid_date
+                else ""
+            )
+
+            company_name = (r.company or "")[:35]
+
+            account_name = (r.account or "")[:25]
+
+            lines.append(
+                f"{paid_date:<12} "
+                f"{company_name:<35} "
+                f"{amount:>12.2f} "
+                f"{account_name:<25}"
+            )
+
+        lines.append("")
+        lines.append("-" * 90)
+        lines.append(f"Records: {len(receipts)}")
+        lines.append(f"Total: ${total_value:,.2f}")
+
+        txt_content = "\n".join(lines)
+
+        return Response(
+            txt_content,
+            mimetype="text/plain",
+            headers={
+                "Content-Disposition":
+                "attachment; filename=receipt_report.txt"
+            }
+        )
+
     @app.route("/set_receipt_account", methods=["POST"])
     @login_required
     def set_receipt_account():
