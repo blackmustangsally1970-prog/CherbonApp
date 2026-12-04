@@ -116,7 +116,6 @@
 <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
     <tr>
         <th>Image</th>
-        <th>Staff</th>
         <th>Notes</th>
         <th>Date</th>
         <th>FY</th>
@@ -152,8 +151,7 @@
              onclick="openImagePopup('/static/{{ r.image_path }}')">
     {% endif %}
 </td>
-
-        <td>{{ r.staff.name }}</td>
+      
         <td style="white-space:pre-wrap;">{{ r.notes }}</td>
         <td>{{ r.created_at.strftime("%d %b %Y %I:%M %p") }}</td>
         <td>{{ r.fy }}</td>
