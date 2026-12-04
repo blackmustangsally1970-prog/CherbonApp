@@ -143,6 +143,20 @@
             <div class="form-group">
 
                 <label class="form-label">
+                    Invoice Number
+                </label>
+
+                <input
+                    type="text"
+                    name="invoice_number"
+                    class="form-control"
+                    value="{{ receipt.invoice_number or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
                     Account
                 </label>
 
@@ -179,6 +193,48 @@
                     name="subfolder"
                     class="form-control"
                     value="{{ receipt.subfolder or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Subtotal
+                </label>
+
+                <input
+                    type="text"
+                    name="subtotal"
+                    class="form-control"
+                    value="{{ receipt.subtotal or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    GST
+                </label>
+
+                <input
+                    type="text"
+                    name="gst"
+                    class="form-control"
+                    value="{{ receipt.gst or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Total
+                </label>
+
+                <input
+                    type="text"
+                    name="total"
+                    class="form-control"
+                    value="{{ receipt.total or '' }}">
 
             </div>
 

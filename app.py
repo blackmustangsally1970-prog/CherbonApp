@@ -2596,6 +2596,22 @@ def create_app():
                 "notes"
             )
 
+            receipt.invoice_number = request.form.get(
+                "invoice_number"
+            )
+
+            receipt.subtotal = request.form.get(
+                "subtotal"
+            )
+
+            receipt.gst = request.form.get(
+                "gst"
+            )
+
+            receipt.total = request.form.get(
+                "total"
+            )
+
             db.session.commit()
 
             flash(
