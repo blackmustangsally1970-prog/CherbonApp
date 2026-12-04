@@ -1065,7 +1065,7 @@ def appointment_template_delete(template_id):
 @hub_bp.route('/appointments', methods=['GET'])
 def appointments_public():
 
-    notice_cutoff = datetime.now() + timedelta(hours=15)
+    notice_cutoff = datetime.now() + timedelta(hours=12)
 
     all_slots = AppointmentSlot.query.filter(
         AppointmentSlot.is_available == True
@@ -1106,7 +1106,7 @@ def appointments_public_v2():
 
     end_date = today + timedelta(days=28)
 
-    notice_cutoff = datetime.now() + timedelta(hours=15)
+    notice_cutoff = datetime.now() + timedelta(hours=12)
 
     generated_slots = []
     generated_keys = set()
