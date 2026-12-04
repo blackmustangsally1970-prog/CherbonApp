@@ -1140,9 +1140,10 @@ def appointments_public_v2():
             if slot_blocked:
                 continue
 
-            booking = Appointment.query.filter_by(
-                day=current_day,
-                time_label=template.appointment_time
+            booking = Appointment.query.filter(
+                Appointment.day == current_day,
+                Appointment.time_label == template.appointment_time,
+                Appointment.status != 'cancelled'
             ).first()
 
             if booking:
@@ -1206,9 +1207,10 @@ def appointments_public_v2():
         if slot_blocked:
             continue
 
-        booking = Appointment.query.filter_by(
-            day=slot.appointment_date,
-            time_label=slot.appointment_time
+        booking = Appointment.query.filter(
+            Appointment.day == slot.appointment_date,
+            Appointment.time_label == slot.appointment_time,
+            Appointment.status != 'cancelled'
         ).first()
 
         if booking:
