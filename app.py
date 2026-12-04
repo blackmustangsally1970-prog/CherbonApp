@@ -2511,6 +2511,31 @@ def create_app():
             }
         )
 
+
+    @app.route(
+        "/receipt_delete/<int:receipt_id>",
+        methods=["POST"]
+    )
+    @login_required
+    def receipt_delete(receipt_id):
+
+        receipt = Receipt.query.get_or_404(
+            receipt_id
+        )
+
+        db.session.delete(receipt)
+
+        db.session.commit()
+
+        flash(
+            "Receipt deleted.",
+            "success"
+        )
+
+        return redirect(
+            url_for("receipt_recall")
+        )
+
     @app.route(
         "/receipt_edit/<int:receipt_id>",
         methods=["GET", "POST"]

@@ -195,7 +195,20 @@
         </td>
 
         <td>
-            🗑 Delete
+
+            <form method="POST"
+                  action="{{ url_for('receipt_delete',
+                                     receipt_id=r.id) }}"
+                  onsubmit="return confirm(
+                      'Delete this receipt permanently?'
+                  );">
+
+                <button type="submit">
+                    🗑 Delete
+                </button>
+
+            </form>
+
         </td>
 
     </tr>
