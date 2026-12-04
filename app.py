@@ -2522,6 +2522,39 @@ def create_app():
             receipt_id
         )
 
+        if request.method == "POST":
+
+            receipt.company = request.form.get(
+                "company"
+            )
+
+            receipt.account = request.form.get(
+                "account"
+            )
+
+            receipt.category = request.form.get(
+                "category"
+            )
+
+            receipt.subfolder = request.form.get(
+                "subfolder"
+            )
+
+            receipt.notes = request.form.get(
+                "notes"
+            )
+
+            db.session.commit()
+
+            flash(
+                "Receipt updated.",
+                "success"
+            )
+
+            return redirect(
+                url_for("receipt_recall")
+            )
+
         return render_template(
             "receipt_edit.html",
             receipt=receipt

@@ -1,5 +1,213 @@
-<h2>Edit Receipt</h2>
+<!DOCTYPE html>
+<html>
 
-<p>ID: {{ receipt.id }}</p>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<p>{{ receipt.company }}</p>
+    <title>Edit Receipt</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 18px;
+            background: #dce6ff;
+            border: 2px solid #4a6bff;
+            color: #002060;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #cddcff;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            border-color: #4a6bff;
+            outline: none;
+        }
+
+        .save-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            padding: 18px;
+            background: #28a745;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <a href="{{ url_for('receipt_recall') }}"
+           class="back-btn">
+
+            ← Receipt Recall
+
+        </a>
+
+        <h1>🧾 Edit Receipt</h1>
+
+        <p class="intro">
+
+            Receipt ID: {{ receipt.id }}
+
+        </p>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Company
+                </label>
+
+                <input
+                    type="text"
+                    name="company"
+                    class="form-control"
+                    value="{{ receipt.company or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Account
+                </label>
+
+                <input
+                    type="text"
+                    name="account"
+                    class="form-control"
+                    value="{{ receipt.account or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Category
+                </label>
+
+                <input
+                    type="text"
+                    name="category"
+                    class="form-control"
+                    value="{{ receipt.category or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Subfolder
+                </label>
+
+                <input
+                    type="text"
+                    name="subfolder"
+                    class="form-control"
+                    value="{{ receipt.subfolder or '' }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Notes
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="6"
+                    class="form-control">{{ receipt.notes or '' }}</textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                💾 Save Changes
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
