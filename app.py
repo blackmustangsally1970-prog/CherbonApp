@@ -2511,6 +2511,20 @@ def create_app():
             }
         )
 
+    @app.route(
+        "/receipt_edit/<int:receipt_id>",
+        methods=["GET", "POST"]
+    )
+    @login_required
+    def receipt_edit(receipt_id):
+
+        receipt = Receipt.query.get_or_404(
+            receipt_id
+        )
+
+        return f"Edit receipt {receipt.id}"
+
+
     @app.route("/set_receipt_account", methods=["POST"])
     @login_required
     def set_receipt_account():

@@ -184,9 +184,14 @@
                 —
             {% endif %}
         </td>
+
         <td>{{ r.invoice_date }}</td>
+
         <td>
-            ✏ Edit
+            <a href="{{ url_for('receipt_edit',
+                                receipt_id=r.id) }}">
+                ✏ Edit
+            </a>
         </td>
 
         <td>
