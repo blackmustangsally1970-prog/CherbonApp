@@ -1,8 +1,73 @@
-<h2>Receipt Recall</h2>
+<style>
 
-<div style="margin-bottom: 20px; display:flex; gap:12px;">
-    <a href="{{ url_for('dashboard') }}" class="menu-btn">← Main Menu</a>
+
+.ocr-box div {
+    margin-bottom: 4px;
+}
+.ocr-box strong {
+    display: inline-block;
+    width: 100px;
+}
+
+.header-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.filter-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.header-title {
+    text-align: center;
+    color: #0d47a1;
+    margin: 0;
+}
+
+.header-subtitle {
+    text-align: center;
+    color: #666;
+    margin-top: 10px;
+}
+
+.filter-row {
+    margin-bottom: 12px;
+}
+
+.filter-row label {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+</style>
+
+<div class="header-card">
+
+    <h2 class="header-title">
+        🧾 Receipt Recall
+    </h2>
+
+    <p class="header-subtitle">
+        Search, review, edit, delete and export processed receipts.
+    </p>
+
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('dashboard') }}"
+           class="menu-btn">
+            ← Main Menu
+        </a>
+    </div>
+
 </div>
+
+<div class="filter-card">
 
 <form method="GET"
       action="/receipt_recall"
@@ -102,20 +167,12 @@
     </button>
 
 </form>
+</div>
 
-<style>
-    .ocr-box div {
-        margin-bottom: 4px;
-    }
-    .ocr-box strong {
-        display: inline-block;
-        width: 100px;
-    }
-</style>
 
 <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
     <tr>
-        <th>Image</th>
+        <th>View</th>
         <th>Notes</th>
         <th>FY</th>
         <th>Category</th>
@@ -140,17 +197,29 @@
 
         <!-- POPUP -->
 <td>
+
     {% if r.image_path.lower().endswith('.pdf') %}
-        <img src="/static/{{ r.thumbnail_path }}"
-             style="width:80px; cursor:pointer; border:1px solid #ccc;"
-             onclick="window.open('/static/{{ r.image_path }}', '_blank')">
+
+        <a href="/static/{{ r.image_path }}"
+           target="_blank">
+
+            📄 View PDF
+
+        </a>
+
     {% else %}
-        <img src="/static/{{ r.thumbnail_path or r.image_path }}"
-             style="width:80px; cursor:pointer; border:1px solid #ccc;"
-             onclick="openImagePopup('/static/{{ r.image_path }}')">
+
+        <a href="javascript:void(0)"
+           onclick="openImagePopup('/static/{{ r.image_path }}')">
+
+            🖼 View Image
+
+        </a>
+
     {% endif %}
-</td>
-      
+
+</td>      
+
         <td style="white-space:pre-wrap;">{{ r.notes }}</td>
         <td>{{ r.fy }}</td>
         <td>{{ r.category }}</td>
