@@ -140,7 +140,7 @@
 
         <!-- POPUP -->
 <td>
-    {% if r.image_path.endswith('.pdf') %}
+    {% if r.image_path.lower().endswith('.pdf') %}
         <img src="/static/{{ r.thumbnail_path }}"
              style="width:80px; cursor:pointer; border:1px solid #ccc;"
              onclick="window.open('/static/{{ r.image_path }}', '_blank')">
