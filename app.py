@@ -2472,7 +2472,7 @@ def create_app():
             f"{'ACCOUNT':<25}"
         )
 
-        lines.append("-" * 90)
+        lines.append("-" * 132)
 
         total_value = 0
 
@@ -2523,7 +2523,7 @@ def create_app():
             )
 
         lines.append("")
-        lines.append("-" * 90)
+        lines.append("-" * 132)
         lines.append(f"Records: {len(receipts)}")
         lines.append(f"Total: ${total_value:,.2f}")
 
