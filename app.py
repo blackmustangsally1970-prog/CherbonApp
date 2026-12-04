@@ -2462,7 +2462,14 @@ def create_app():
 
         lines.append("")
         lines.append(
-            f"{'PAID DATE':<12} {'COMPANY':<35} {'TOTAL':>12} {'ACCOUNT':<25}"
+            f"{'PAID DATE':<12} "
+            f"{'COMPANY':<30} "
+            f"{'NOTES':<25} "
+            f"{'INV#':<15} "
+            f"{'SUBTOTAL':>12} "
+            f"{'GST':>12} "
+            f"{'TOTAL':>12} "
+            f"{'ACCOUNT':<25}"
         )
 
         lines.append("-" * 90)
@@ -2488,9 +2495,29 @@ def create_app():
 
             account_name = (r.account or "")[:25]
 
+            notes = (r.notes or "")[:25]
+
+            invoice_number = (
+                r.invoice_number or ""
+            )[:15]
+
+            try:
+                subtotal = float(r.subtotal or 0)
+            except:
+                subtotal = 0
+
+            try:
+                gst = float(r.gst or 0)
+            except:
+                gst = 0
+
             lines.append(
                 f"{paid_date:<12} "
-                f"{company_name:<35} "
+                f"{company_name:<30} "
+                f"{notes:<25} "
+                f"{invoice_number:<15} "
+                f"{subtotal:>12.2f} "
+                f"{gst:>12.2f} "
                 f"{amount:>12.2f} "
                 f"{account_name:<25}"
             )
