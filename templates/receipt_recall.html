@@ -132,6 +132,9 @@
         <th>GST</th>
         <th>Total</th>
         <th>Inv Date</th>
+        <th>Edit</th>
+        <th>Delete</th>
+
     </tr>
 
     {% for r in receipts %}
@@ -184,6 +187,13 @@
             {% endif %}
         </td>
         <td>{{ r.invoice_date }}</td>
+        <td>
+            ✏ Edit
+        </td>
+
+        <td>
+            🗑 Delete
+        </td>
 
     </tr>
     {% endfor %}
