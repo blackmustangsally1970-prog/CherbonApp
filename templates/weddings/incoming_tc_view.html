@@ -26,6 +26,36 @@
 </p>
 
 <p>
+    <strong>Photography Package:</strong>
+
+    {% if submission.photography_package %}
+        ✅ Yes
+    {% else %}
+        ❌ No
+    {% endif %}
+</p>
+
+<p>
+    <strong>Celebrant Package:</strong>
+
+    {% if submission.celebrant_package %}
+        ✅ Yes
+    {% else %}
+        ❌ No
+    {% endif %}
+</p>
+
+<p>
+    <strong>Limousine Package:</strong>
+
+    {% if submission.limousine_package %}
+        ✅ Yes
+    {% else %}
+        ❌ No
+    {% endif %}
+</p>
+
+<p>
     <strong>T&C Version:</strong>
     {{ submission.terms_version }}
 </p>
