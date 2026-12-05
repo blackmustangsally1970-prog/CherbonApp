@@ -2697,6 +2697,12 @@ def create_app():
         return "OK"
 
 
+    @app.route("/receipts_home")
+    @login_required
+    def receipts_home():
+        return render_template("receipts_home.html")
+
+
     @app.route("/set_receipt_category", methods=["POST"])
     @login_required
     def set_receipt_category():

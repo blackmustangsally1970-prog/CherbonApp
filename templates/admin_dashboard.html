@@ -145,37 +145,11 @@
         </a>
     </li>
 
-    <li>
-        <a href="#" class="menu-btn submenu-toggle">
-            🧾 Receipts
-        </a>
-
-        <ul class="submenu">
-            <li>
-                <a href="{{ url_for('upload_receipt') }}" class="submenu-btn">
-                    📸 Take Picture
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ url_for('upload_receipt_file') }}" class="submenu-btn">
-                    📁 Upload File
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ url_for('receipt_review') }}" class="submenu-btn">
-                    👀 Review Receipts
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ url_for('receipt_recall') }}" class="submenu-btn">
-                    📂 Recall / Archive
-                </a>
-            </li>
-        </ul>
-    </li>
+<li>
+    <a href="{{ url_for('receipts_home') }}" class="menu-btn">
+        🧾 Receipts
+    </a>
+</li>
 
 </ul>
 
