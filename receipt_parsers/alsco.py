@@ -47,7 +47,11 @@ def parse_alsco(text):
                 if m:
                     amounts.append(m.group(1))
 
-            if amounts:
+            if len(amounts) >= 2:
+                data["gst"] = amounts[-2]
                 data["total"] = amounts[-1]
+
+            elif len(amounts) == 1:
+                data["total"] = amounts[0]
 
     return data
