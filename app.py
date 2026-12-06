@@ -2949,6 +2949,8 @@ def create_app():
 
             print("PARSED DATA:", parsed)
 
+            paid = parse_any_date(parsed.get("paid_date"))
+
             r = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",
@@ -2965,8 +2967,10 @@ def create_app():
                 gst=parsed.get("gst"),
                 subtotal=parsed.get("subtotal"),
 
+
                 invoice_date=parse_any_date(parsed.get("date")),
-                paid_date=parse_any_date(parsed.get("paid_date"))
+                paid_date=paid,
+                fy=calculate_fy(paid) if paid else None
             )
 
             db.session.add(r)
