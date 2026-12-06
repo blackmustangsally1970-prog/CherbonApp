@@ -18,4 +18,36 @@ def parse_alsco(text):
     if inv_match:
         data["invoice_number"] = inv_match.group(1)
 
+    for i, line in enumerate(lines):
+
+        low = line.lower()
+
+        if "sub total" in low:
+
+            amounts = []
+
+            for j in range(i, min(i + 10, len(lines))):
+
+                m = re.search(r"(\d+\.\d{2})", lines[j])
+
+                if m:
+                    amounts.append(m.group(1))
+
+            if amounts:
+                data["subtotal"] = amounts[0]
+
+        elif "invoice total" in low:
+
+            amounts = []
+
+            for j in range(i, min(i + 10, len(lines))):
+
+                m = re.search(r"(\d+\.\d{2})", lines[j])
+
+                if m:
+                    amounts.append(m.group(1))
+
+            if amounts:
+                data["total"] = amounts[-1]
+
     return data
