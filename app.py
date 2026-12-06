@@ -2719,7 +2719,11 @@ def create_app():
 
         # Move file
         new_path = os.path.join(new_dir, os.path.basename(r.image_path))
-        shutil.move(old_path, new_path)
+        if os.path.exists(old_path):
+            shutil.move(old_path, new_path)
+        else:
+            flash(f"File not found: {old_path}", "danger")
+            return redirect(url_for("receipt_review"))
 
         # Update DB path
         r.image_path = os.path.relpath(new_path, "static")
