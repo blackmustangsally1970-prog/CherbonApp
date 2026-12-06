@@ -19,6 +19,7 @@ from services.disclaimers.name_tools import (
     log_disclaimer_processed
 )
 from receipt_parsers.generic import parse_receipt
+from receipt_parsers.dispatcher import parse_by_vendor
 
 from pdfminer.high_level import extract_text as pdf_extract_text
 from collections import defaultdict
