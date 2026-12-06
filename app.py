@@ -360,7 +360,9 @@ def parse_receipt(text):
     data = {}
 
     # Work line-by-line instead of smashing everything together
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    for i, line in enumerate(lines):
+        if "total" in line.lower():
+            print(i, line)
 
     subtotal = None
     gst = None
