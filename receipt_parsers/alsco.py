@@ -54,4 +54,13 @@ def parse_alsco(text):
             elif len(amounts) == 1:
                 data["total"] = amounts[0]
 
+            date_match = re.search(
+                r"Invoice Date:\s*([0-9]{1,2}\s+[A-Za-z]{3}\s+[0-9]{4})",
+                text,
+                re.I
+            )
+
+            if date_match:
+                data["date"] = date_match.group(1)
+
     return data
