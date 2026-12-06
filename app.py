@@ -3034,6 +3034,9 @@ def create_app():
                 print("VENDOR NOT FOUND")
 
             parsed = parse_receipt(text)
+
+            print("PARSED DATA:", parsed)
+
             r = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",
