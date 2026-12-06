@@ -19,6 +19,7 @@ from services.disclaimers.name_tools import (
     log_disclaimer_processed
 )
 
+from pdfminer.high_level import extract_text as pdf_extract_text
 from collections import defaultdict
 from collections import Counter
 from config import Config
@@ -251,18 +252,32 @@ def extract_text(path):
     poppler_path = "/usr/bin"
 
     if path.lower().endswith(".pdf"):
+
+        try:
+            # Try direct PDF text extraction first
+            text = pdf_extract_text(path)
+
+            if text and len(text.strip()) > 50:
+
+                with open("/home/ec2-user/ocr_dump.txt", "w") as f:
+                    f.write(text)
+
+                return text
+
+        except Exception as e:
+            print(f"PDF extraction failed: {e}")
+
+        # Fallback to OCR if PDF text extraction fails
         pages = convert_from_path(path, poppler_path=poppler_path)
         img = pages[0]
+
     else:
         img = Image.open(path)
 
     text = pytesseract.image_to_string(img)
 
-    # DEBUG PRINT
-    print("\n\n===== OCR RAW TEXT =====\n")
     with open("/home/ec2-user/ocr_dump.txt", "w") as f:
         f.write(text)
-    print("\n===== END OCR RAW TEXT =====\n")
 
     return text
 
