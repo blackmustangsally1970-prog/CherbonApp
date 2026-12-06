@@ -76,4 +76,12 @@ def parse_alsco(text):
             elif len(amounts) == 1:
                 data["total"] = amounts[0]
 
+    # Cherbon defaults for ALSCO
+    data["category"] = "weddings"
+    data["subfolder"] = "Marq Setup"
+    data["notes"] = "Linen Hire"
+
+    if "date" in data:
+        data["paid_date"] = data["date"]
+
     return data
