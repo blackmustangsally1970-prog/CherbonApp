@@ -2952,14 +2952,21 @@ def create_app():
             r = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",
-                notes=notes,
+
+                notes=parsed.get("notes", notes),
+                category=parsed.get("category"),
+                subfolder=parsed.get("subfolder"),
+
                 company=parsed.get("company"),
                 invoice_number=parsed.get("invoice_number"),
                 abn=parsed.get("abn"),
+
                 total=parsed.get("total"),
                 gst=parsed.get("gst"),
                 subtotal=parsed.get("subtotal"),
-                invoice_date=parse_any_date(parsed.get("date"))
+
+                invoice_date=parse_any_date(parsed.get("date")),
+                paid_date=parse_any_date(parsed.get("paid_date"))
             )
 
             db.session.add(r)
