@@ -1470,6 +1470,7 @@ def send_sms_clicksend(to_number, message, sender_number):
             timeout=10
         )
 
+        print("ClickSend status code:", response.status_code)
         print("ClickSend REST response:", response.text)
 
         data = response.json()
