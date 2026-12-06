@@ -1474,9 +1474,8 @@ def send_sms_clicksend(to_number, message, sender_number):
         print("ClickSend REST response:", response.text)
 
         data = response.json()
-        status = data.get("data", {}).get("_status")
 
-        if status == "SUCCESS":
+        if data.get("response_code") == "SUCCESS":
             return True
 
         print("ClickSend returned non-success:", data)
