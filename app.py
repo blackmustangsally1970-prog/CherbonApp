@@ -366,26 +366,38 @@ def parse_receipt(text):
     gst = None
     total = None
 
-    for line in lines:
+    for i, line in enumerate(lines):
+
         low = line.lower()
 
-        # SUBTOTAL / SUB TOTAL / SUB TOTAL $
+        # SUBTOTAL
         if "sub total" in low or "subtotal" in low:
-            m = re.search(r"\$?\s*(\d+\.\d{2})", line)
-            if m:
-                subtotal = m.group(1)
 
-        # GST / GST TOTAL / TAX
-        elif "gst" in low or "tax" in low:
-            m = re.search(r"\$?\s*(\d+\.\d{2})", line)
-            if m:
-                gst = m.group(1)
+            for j in range(i, min(i + 5, len(lines))):
+                m = re.search(r"(\d+\.\d{2})", lines[j])
+                if m:
+                    subtotal = m.group(1)
+                    break
 
-        # INVOICE TOTAL / AMOUNT DUE / TOTAL (but NOT subtotal/gst total)
-        elif ("invoice total" in low or "amount due" in low or low.startswith("total")):
-            m = re.search(r"\$?\s*(\d+\.\d{2})", line)
-            if m:
-                total = m.group(1)
+        # GST
+        elif "gst" in low:
+
+            for j in range(i, min(i + 5, len(lines))):
+                m = re.search(r"(\d+\.\d{2})", lines[j])
+                if m:
+                    gst = m.group(1)
+                    break
+
+        # TOTAL
+        elif ("invoice total" in low or
+              "amount due" in low or
+              low.startswith("total")):
+
+            for j in range(i, min(i + 5, len(lines))):
+                m = re.search(r"(\d+\.\d{2})", lines[j])
+                if m:
+                    total = m.group(1)
+                    break
 
     if subtotal:
         data["subtotal"] = subtotal
