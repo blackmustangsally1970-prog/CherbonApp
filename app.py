@@ -2941,7 +2941,7 @@ def create_app():
             else:
                 print("VENDOR NOT FOUND")
 
-            parsed = parse_receipt(text)
+            parsed = parse_by_vendor(vendor, text)
 
             print("PARSED DATA:", parsed)
 
