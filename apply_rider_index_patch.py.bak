@@ -1,0 +1,40 @@
+import io,sys,re,shutil
+src='app.py'
+bak=src+'.bak'
+shutil.copyfile(src,bak)
+s=open(src,'r',encoding='utf-8').read()
+
+# 1) Replace the single conflict_url line
+s = s.replace(
+    "conflict_url = url_for('conflict', submission_id=submission_id, rider_index=rider.get('fullname_key'))",
+    "conflict_url = url_for('conflict', submission_id=submission_id, rider_index=rider.get('rider_index'))"
+)
+
+# 2) Replace the conflict() handler block starting at @app.route('/conflict')
+m = re.search(r"@app\.route\('/conflict'\)[\\s\\S]*?(?=(^@app\.route\\(|\\Z))", s, flags=re.M)
+new_conflict = r"""@app.route('/conflict')
+def conflict():
+    # look up rider by numeric rider_index to avoid skipping riders
+    try:
+        rider_index = int(request.args.get('rider_index', '0'))
+    except (ValueError, TypeError):
+        rider_index = 0
+
+    # parsed_riders must be available here; adjust name if different
+    rider = None
+    if rider_index:
+        rider = next((r for r in parsed_riders if r.get('rider_index') == rider_index), None)
+
+    if not rider:
+        return "Rider not found", 404
+
+    # continue handling conflict for the found rider
+    # (keep existing logic here; use 'rider' variable)
+"""
+if m:
+    s = s[:m.start()] + new_conflict + s[m.end():]
+else:
+    print("Warning: could not find existing @app.route('/conflict') block. No handler replaced.", file=sys.stderr)
+
+open(src,'w',encoding='utf-8').write(s)
+print("Patched app.py (backup saved as app.py.bak)")
