@@ -359,6 +359,7 @@ def parse_any_date(d):
 def parse_receipt(text):
     data = {}
 
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
     # Work line-by-line instead of smashing everything together
     for i, line in enumerate(lines):
         if "total" in line.lower():
