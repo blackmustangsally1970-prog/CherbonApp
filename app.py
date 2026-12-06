@@ -65,10 +65,10 @@ from models import (
     WeddingExpensesTemplate,
     FixedExpenses, 
     FormulaExpenses,  
-    WaitStaffPricing, 
+    WaitStaffPricing,
+    VendorProfile,
     EmployeeHours
 )
-
 
 
 
@@ -265,6 +265,39 @@ def extract_text(path):
     print("\n===== END OCR RAW TEXT =====\n")
 
     return text
+
+def identify_vendor(text):
+    """
+    Attempt to match OCR text to a known vendor.
+    Returns VendorProfile or None.
+    """
+
+    if not text:
+        return None
+
+    text_lower = text.lower()
+
+    vendors = VendorProfile.query.filter_by(active=True).all()
+
+    for vendor in vendors:
+
+        score = 0
+
+        keywords = [
+            vendor.keyword1,
+            vendor.keyword2,
+            vendor.keyword3
+        ]
+
+        for keyword in keywords:
+            if keyword and keyword.lower() in text_lower:
+                score += 1
+
+        if score >= 2:
+            return vendor
+
+    return None
+
 
 def generate_unique_client_name(base_name):
     counter = 2
@@ -2895,7 +2928,16 @@ def create_app():
 
             # --- OCR PROCESSING ---
             text = extract_text(save_path)
+
+            vendor = identify_vendor(text)
+
+            if vendor:
+                print(f"VENDOR FOUND: {vendor.name}")
+            else:
+                print("VENDOR NOT FOUND")
+
             parsed = parse_receipt(text)
+
             # -----------------------
 
             receipt = Receipt(
@@ -2953,8 +2995,15 @@ def create_app():
             file.save(save_path)
 
             text = extract_text(save_path)
-            parsed = parse_receipt(text)
 
+            vendor = identify_vendor(text)
+
+            if vendor:
+                print(f"VENDOR FOUND: {vendor.name}")
+            else:
+                print("VENDOR NOT FOUND")
+
+            parsed = parse_receipt(text)
             r = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",

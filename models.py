@@ -100,7 +100,27 @@ class FixedExpenses(db.Model):
     wedding_coordinator = db.Column(db.Numeric(10,2))
     wedding_coordinator_gst = db.Column(db.Boolean)
 
+class VendorProfile(db.Model):
+    __tablename__ = "vendor_profiles"
 
+    id = db.Column(db.Integer, primary_key=True)
+
+    name = db.Column(db.String(200), nullable=False)
+
+    # Optional but very valuable later
+    abn = db.Column(db.String(20))
+
+    # Recognition keywords
+    keyword1 = db.Column(db.String(100))
+    keyword2 = db.Column(db.String(100))
+    keyword3 = db.Column(db.String(100))
+
+    active = db.Column(db.Boolean, default=True)
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
 
 class FormulaExpenses(db.Model):
     __tablename__ = "formula_expenses"
