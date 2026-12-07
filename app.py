@@ -5735,19 +5735,26 @@ def create_app():
         )
         db.session.add(log)
 
-        if (
-            field == "payment" and
-            float(new_value or 0) > 0 and
-            float(old_value or 0) != float(new_value or 0)
-        ):
-            log_payment_received(
-                lesson.client,
-                float(new_value)
-            )
+        # Disabled 2026-12-07
+        # This route is called by AJAX while editing lesson fields.
+        # It was generating multiple payment log entries such as:
+        # 1 -> 12 -> 125
+        # while users were typing payment amounts.
+        #
+        # if (
+        #     field == "payment" and
+        #     float(new_value or 0) > 0 and
+        #     float(old_value or 0) != float(new_value or 0)
+        # ):
+        #     log_payment_received(
+        #         lesson.client,
+        #         float(new_value)
+        #     )
 
         db.session.commit()
 
         return "ok"
+
 
 
     @app.route('/update_client_notes/<int:client_id>', methods=['POST'])

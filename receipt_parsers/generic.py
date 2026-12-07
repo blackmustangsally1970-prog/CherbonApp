@@ -1,3 +1,5 @@
+import re
+
 def parse_receipt(text):
     data = {}
 
