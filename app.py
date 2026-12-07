@@ -2739,6 +2739,7 @@ def create_app():
         category = request.args.get("category")
         subfolder = request.args.get("subfolder")
         account = request.args.get("account")
+        company = request.args.get("company")
 
         # Base query: only show receipts that are fully processed
         q = Receipt.query.filter(
@@ -2764,6 +2765,11 @@ def create_app():
 
         if account:
             q = q.filter(Receipt.account == account)
+
+        if company:
+            q = q.filter(
+                Receipt.company.ilike(f"%{company}%")
+            )
 
         # Order by PAID DATE (correct for accounting)
         receipts = q.order_by(Receipt.paid_date.desc()).all()
@@ -2800,7 +2806,8 @@ def create_app():
             selected_fy=fy,
             selected_category=category,
             selected_subfolder=subfolder,
-            selected_account=account
+            selected_account=account,
+            selected_company=company
         )
 
     @app.route("/set_receipt_invoice_date", methods=["POST"])
