@@ -2785,6 +2785,11 @@ def create_app():
                 Receipt.company.ilike(f"%{company}%")
             )
 
+        if selected_notes:
+            query = query.filter(
+                Receipt.notes.ilike(f"%{selected_notes}%")
+            )
+
         # Order by PAID DATE (correct for accounting)
         receipts = q.order_by(Receipt.paid_date.desc()).all()
 
@@ -2821,7 +2826,8 @@ def create_app():
             selected_category=category,
             selected_subfolder=subfolder,
             selected_account=account,
-            selected_company=company
+            selected_company=company,
+            selected_notes=selected_notes,
         )
 
     @app.route("/set_receipt_invoice_date", methods=["POST"])
