@@ -57,9 +57,9 @@ def parse_bernies_produce(text):
 
     # Cherbon defaults
 
-    result["account"] = "Amex Platinum"
+    result["account"] = "amex"
     result["category"] = "equestrian"
     result["subfolder"] = "feed"
-
+    result["notes"] = "feed"
 
     return result
