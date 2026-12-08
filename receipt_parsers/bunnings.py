@@ -20,6 +20,16 @@ def parse_bunnings(text):
     if abn_match:
         data["abn"] = abn_match.group(1).replace(" ", "")
 
+    # Invoice Number
+    inv_match = re.search(
+        r"Invoice Number Details:\s*([0-9/]+)",
+        text,
+        re.I
+    )
+
+    if inv_match:
+        data["invoice_number"] = inv_match.group(1)
+
     # Date
     date_match = re.search(
         r"(\d{1,2}/\d{1,2}/\d{4})",
@@ -62,7 +72,7 @@ def parse_bunnings(text):
     # Cherbon defaults
     data["account"] = "Bendigo"
     data["category"] = "equestrian"
-    data["subfolder"] = "Gen maintenance"
+    data["subfolder"] = "Gen Maintenance"
 
     if "date" in data:
         data["paid_date"] = data["date"]
