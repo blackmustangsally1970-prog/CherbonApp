@@ -1,14 +1,24 @@
 import re
 
+
 def parse_bernies_produce(text):
 
     result = {
         "company": "Bernies Produce"
     }
 
-    m = re.search(r'Invoice\s*#:\s*(\d+)', text, re.I)
+    invoice_patterns = [
+        r'Invoice\s*#:\s*(\d+)',
+        r'Invoice\s*#\s*(\d+)',
+        r'Invoice\s*No\.?\s*(\d+)',
+        r'Invoice\s*Number\s*:?\s*(\d+)'
+    ]
 
-    if m:
-        result["invoice_number"] = m.group(1)
+    for pattern in invoice_patterns:
+        m = re.search(pattern, text, re.I)
+
+        if m:
+            result["invoice_number"] = m.group(1)
+            break
 
     return result
