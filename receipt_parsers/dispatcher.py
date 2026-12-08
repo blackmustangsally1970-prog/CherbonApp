@@ -10,7 +10,9 @@ def parse_by_vendor(vendor, text):
 
     handlers = {
         "ALSCO": parse_alsco,
+        "BUNNINGS": parse_bunnings,
     }
+
 
     parser = handlers.get(vendor.name.upper())
 
