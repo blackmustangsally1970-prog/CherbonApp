@@ -47,5 +47,19 @@ def parse_bernies_produce(text):
         result["gst"] = f"{gst:.2f}"
         result["total"] = f"{total:.2f}"
 
+    # Date
+
+    m = re.search(r'(\d{1,2}/\d{1,2}/\d{4})', text)
+
+    if m:
+        result["date"] = m.group(1)
+        result["paid_date"] = m.group(1)
+
+    # Cherbon defaults
+
+    result["account"] = "Amex Platinum"
+    result["category"] = "equestrian"
+    result["subfolder"] = "feed"
+
 
     return result
