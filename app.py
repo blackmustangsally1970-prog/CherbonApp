@@ -2975,6 +2975,8 @@ def create_app():
             r = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",
+                
+                account=parsed.get("account"),
 
                 notes=parsed.get("notes", notes),
                 category=parsed.get("category"),
