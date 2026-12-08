@@ -70,7 +70,7 @@ def parse_bunnings(text):
         )
 
     # Cherbon defaults
-    data["account"] = "Bendigo"
+    data["account"] = "Bendigo MC"
     data["category"] = "equestrian"
     data["subfolder"] = "Gen Maintenance"
 
