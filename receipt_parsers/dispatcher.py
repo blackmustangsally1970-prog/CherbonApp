@@ -1,5 +1,6 @@
 from receipt_parsers.generic import parse_receipt
 from receipt_parsers.alsco import parse_alsco
+from receipt_parsers.bunnings import parse_bunnings
 
 
 def parse_by_vendor(vendor, text):
