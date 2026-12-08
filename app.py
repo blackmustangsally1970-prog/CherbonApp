@@ -2997,17 +2997,8 @@ def create_app():
             db.session.add(r)
             db.session.commit()
 
-            thumb_dir = os.path.join("static/receipts/thumbnails")
-            os.makedirs(thumb_dir, exist_ok=True)
-
-            thumb_path = os.path.join(thumb_dir, f"{r.id}.jpg")
-            create_thumbnail(save_path, thumb_path)
-
-            r.thumbnail_path = f"receipts/thumbnails/{r.id}.jpg"
-            db.session.commit()
-
-            flash("File uploaded, OCR processed, thumbnail created.", "success")
-            return redirect(url_for("upload_receipt_file"))
+            flash("File uploaded and OCR processed.", "success")
+            return redirect(url_for("receipt_review"))
 
         return render_template("upload_receipt_file.html")
 
@@ -3017,22 +3008,26 @@ def create_app():
     @app.route("/receipt_review")
     @login_required
     def receipt_review():
-        # Only show receipts that still need action
         receipts = Receipt.query.filter(
             (Receipt.reviewed == False) |
             (Receipt.category == None) |
             (Receipt.subfolder == None) |
-            (Receipt.paid_date == None)  # Must have paid date before leaving review
+            (Receipt.paid_date == None)
         ).order_by(Receipt.created_at.desc()).all()
 
-        # Convert timestamps to Brisbane time
+        # Nothing left to review
+        if not receipts:
+            flash("All receipts reviewed.", "success")
+            return redirect(url_for("upload_receipt_file"))
+
         bris = pytz.timezone("Australia/Brisbane")
+
         for r in receipts:
             if r.created_at:
                 r.local_created = r.created_at.astimezone(bris)
 
-        # Dynamic subfolder loading
         BASE = "static/receipts"
+
         SUBFOLDERS = {
             "weddings": sorted(os.listdir(os.path.join(BASE, "weddings"))),
             "equestrian": sorted(os.listdir(os.path.join(BASE, "equestrian")))
@@ -3043,9 +3038,6 @@ def create_app():
             receipts=receipts,
             subfolders=SUBFOLDERS
         )
-
-
-
 
     @app.route("/gift_voucher_edit/<int:id>", methods=["GET", "POST"])
     def gift_voucher_edit(id):
