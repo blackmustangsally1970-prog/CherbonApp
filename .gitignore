@@ -41,3 +41,7 @@ lesson_logs/
 sms_logs/
 *.log
 *.txt
+
+static/receipts/
+missing_receipts.txt
+*.zip
