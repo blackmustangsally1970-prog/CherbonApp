@@ -2,6 +2,7 @@ import re
 
 
 def parse_bunnings(text):
+    print("***** BUNNINGS PARSER CALLED *****")
     data = {}
 
     lines = [l.strip() for l in text.splitlines() if l.strip()]
