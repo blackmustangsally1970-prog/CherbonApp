@@ -3,6 +3,10 @@ import re
 
 def parse_bernies_produce(text):
 
+    print("=== BERNIES OCR START ===")
+    print(text)
+    print("=== BERNIES OCR END ===")
+
     result = {
         "company": "Bernies Produce"
     }
