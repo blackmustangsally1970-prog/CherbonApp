@@ -11,14 +11,14 @@ def parse_bernies_produce(text):
 
     for i, line in enumerate(lines):
 
-        if "invoice #:" in line.lower():
+        if line.lower() == "invoice #:":
 
-            for next_line in lines[i:i+5]:
+            for candidate in lines[i:i+10]:
 
-                m = re.fullmatch(r'\d{7}', next_line)
+                if re.fullmatch(r"\d{7}", candidate):
+                    result["invoice_number"] = candidate
+                    break
 
-                if m:
-                    result["invoice_number"] = m.group(0)
-                    return result
+            break
 
     return result
