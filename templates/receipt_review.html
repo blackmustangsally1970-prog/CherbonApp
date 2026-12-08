@@ -96,10 +96,14 @@
             </select>
         </td>
 
-        <!-- NOTES -->
-        <td style="white-space:pre-wrap;">
-            {{ r.notes }}
-        </td>
+<!-- NOTES -->
+<td>
+    <textarea
+        rows="3"
+        style="width:220px;"
+        onchange="setNotes({{ r.id }}, this.value)"
+    >{{ r.notes or '' }}</textarea>
+</td>
 
         <!-- OCR FIELDS -->
 <td>
@@ -424,5 +428,17 @@ function setCompany(id, value) {
     });
 }
 
+function setNotes(id, value) {
+
+    fetch("/set_receipt_notes", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body:
+            "receipt_id=" + id +
+            "&notes=" + encodeURIComponent(value)
+    });
+}
 
 </script>

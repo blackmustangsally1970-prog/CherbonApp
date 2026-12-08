@@ -2348,6 +2348,20 @@ def create_app():
 
         return {"status": "success"}
 
+    @app.route("/set_receipt_notes", methods=["POST"])
+    @login_required
+    def set_receipt_notes():
+        receipt_id = request.form.get("receipt_id")
+        notes = request.form.get("notes")
+
+        receipt = Receipt.query.get(receipt_id)
+
+        if receipt:
+            receipt.notes = notes
+            db.session.commit()
+
+        return "OK"
+
     @app.route("/receipt_recall_txt")
     @login_required
     def receipt_recall_txt():
