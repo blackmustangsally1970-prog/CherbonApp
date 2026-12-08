@@ -2970,6 +2970,10 @@ def create_app():
 
             print("PARSED DATA:", parsed)
 
+            print("ACCOUNT:", parsed.get("account"))
+            print("CATEGORY:", parsed.get("category"))
+            print("SUBFOLDER:", parsed.get("subfolder"))
+
             paid = parse_any_date(parsed.get("paid_date"))
 
             r = Receipt(
