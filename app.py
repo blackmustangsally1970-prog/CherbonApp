@@ -2754,6 +2754,7 @@ def create_app():
         subfolder = request.args.get("subfolder")
         account = request.args.get("account")
         company = request.args.get("company")
+        notes = request.args.get("notes")
 
         # Base query: only show receipts that are fully processed
         q = Receipt.query.filter(
@@ -2785,11 +2786,11 @@ def create_app():
                 Receipt.company.ilike(f"%{company}%")
             )
 
-        if selected_notes:
-            query = query.filter(
-                Receipt.notes.ilike(f"%{selected_notes}%")
+        if notes:
+            q = q.filter(
+                Receipt.notes.ilike(f"%{notes}%")
             )
-
+     
         # Order by PAID DATE (correct for accounting)
         receipts = q.order_by(Receipt.paid_date.desc()).all()
 
@@ -2827,7 +2828,7 @@ def create_app():
             selected_subfolder=subfolder,
             selected_account=account,
             selected_company=company,
-            selected_notes=selected_notes,
+            selected_notes=notes,
         )
 
     @app.route("/set_receipt_invoice_date", methods=["POST"])
