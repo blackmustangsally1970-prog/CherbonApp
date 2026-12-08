@@ -80,12 +80,22 @@
     <tr>
 
         <!-- IMAGE -->
-        <td>
-            <img src="/static/{{ r.thumbnail_path }}"
-                 onclick="openViewer('/static/{{ r.image_path }}')"
-                 style="width:120px; border:1px solid #ccc; cursor:pointer;">
-        </td>
+<td>
+    {% if r.image_path.lower().endswith('.pdf') %}
 
+        <a href="/static/{{ r.image_path }}"
+           target="_blank">
+            📄 View PDF
+        </a>
+
+    {% else %}
+
+        <img src="/static/{{ r.image_path }}"
+             onclick="openViewer('/static/{{ r.image_path }}')"
+             style="width:120px; border:1px solid #ccc; cursor:pointer;">
+
+    {% endif %}
+</td>
         <!-- ACCOUNT -->
         <td>
             <select onchange="setAccount({{ r.id }}, this.value)">
