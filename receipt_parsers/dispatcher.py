@@ -1,6 +1,7 @@
 from receipt_parsers.generic import parse_receipt
 from receipt_parsers.alsco import parse_alsco
 from receipt_parsers.bunnings import parse_bunnings
+from receipt_parsers.bernies_produce import parse_bernies_produce
 
 
 def parse_by_vendor(vendor, text):
@@ -11,6 +12,7 @@ def parse_by_vendor(vendor, text):
     handlers = {
         "ALSCO": parse_alsco,
         "BUNNINGS": parse_bunnings,
+        "BERNIES PRODUCE": parse_bernies_produce,
     }
 
 
