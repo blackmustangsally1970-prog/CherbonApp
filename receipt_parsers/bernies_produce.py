@@ -1,3 +1,5 @@
+import re
+
 def parse_bernies_produce(text):
 
     result = {
