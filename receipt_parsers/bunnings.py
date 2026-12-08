@@ -61,7 +61,7 @@ def parse_bunnings(text):
     # Cherbon defaults
     data["account"] = "Bendigo"
     data["category"] = "equestrian"
-    data["subfolder"] = "Maintenance"
+    data["subfolder"] = "Gen maintenance"
 
     if "date" in data:
         data["paid_date"] = data["date"]
