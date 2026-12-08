@@ -2373,6 +2373,7 @@ def create_app():
         company = request.args.get("company")
         date_from = request.args.get("date_from")
         date_to = request.args.get("date_to")
+        notes = request.args.get("notes")
 
         q = Receipt.query.filter(
             Receipt.reviewed == True,
@@ -2398,6 +2399,11 @@ def create_app():
                 Receipt.company.ilike(
                     f"%{company}%"
                 )
+            )
+
+        if notes:
+            q = q.filter(
+                Receipt.notes.ilike(f"%{notes}%")
             )
 
         if date_from:
@@ -2439,6 +2445,9 @@ def create_app():
 
         if company:
             lines.append(f"Supplier: {company}")
+
+        if notes:
+            lines.append(f"Notes Search: {notes}")
 
         if date_from or date_to:
             lines.append(
