@@ -59,7 +59,7 @@ def parse_bernies_produce(text):
 
     result["account"] = "amex"
     result["category"] = "equestrian"
-    result["subfolder"] = "feed"
+    result["subfolder"] = "Feed"
     result["notes"] = "feed"
 
     return result
