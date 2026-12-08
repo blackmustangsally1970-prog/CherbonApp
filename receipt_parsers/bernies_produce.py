@@ -32,4 +32,20 @@ def parse_bernies_produce(text):
     if m:
         result["abn"] = m.group(1)
 
+    # Totals section
+
+    amounts = re.findall(r'\$([\d,]+\.\d{2})', text)
+
+    if len(amounts) >= 6:
+
+        invoice_subtotal = float(amounts[-6].replace(",", ""))
+        delivery = float(amounts[-5].replace(",", ""))
+        gst = float(amounts[-4].replace(",", ""))
+        total = float(amounts[-3].replace(",", ""))
+
+        result["subtotal"] = f"{invoice_subtotal + delivery:.2f}"
+        result["gst"] = f"{gst:.2f}"
+        result["total"] = f"{total:.2f}"
+
+
     return result
