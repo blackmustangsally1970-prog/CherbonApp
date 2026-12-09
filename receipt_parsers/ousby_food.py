@@ -34,4 +34,13 @@ def parse_ousby_food(text):
 
             break
 
+    m = re.search(
+        r'ABN:\s*(\d{11})',
+        text,
+        re.I
+    )
+
+    if m:
+        result["abn"] = m.group(1)
+
     return result
