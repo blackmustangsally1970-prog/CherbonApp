@@ -6,16 +6,32 @@ def parse_ousby_food(text):
     print("OUSBY PARSER HIT")
 
     result = {
-        "company": "Ousby Food"
+        "company": "Ousby Food Pty Ltd"
     }
 
-    m = re.search(
-        r'Invoice number\s*([A-Z]+-\d+)',
-        text,
-        re.I
-    )
+    lines = [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip()
+    ]
 
-    if m:
-        result["invoice_number"] = m.group(1)
+    # Invoice Number
+
+    for i, line in enumerate(lines):
+
+        if line.lower() == "invoice number":
+
+            for candidate in lines[i:i + 5]:
+
+                m = re.fullmatch(
+                    r"INV-\d+",
+                    candidate
+                )
+
+                if m:
+                    result["invoice_number"] = candidate
+                    break
+
+            break
 
     return result
