@@ -63,4 +63,17 @@ def parse_ousby_food(text):
     if m:
         result["total"] = m.group(1).replace(",", "")
 
+    if "total" in result and "gst" in result:
+
+        total = float(result["total"])
+        gst = float(result["gst"])
+
+        result["subtotal"] = f"{total - gst:.2f}"
+
+    # Cherbon defaults
+
+    result["category"] = "weddings"
+    result["subfolder"] = "Caterer"
+    result["notes"] = "caterer"
+
     return result
