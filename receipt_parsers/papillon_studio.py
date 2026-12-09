@@ -26,19 +26,22 @@ def parse_papillon_studio(text):
 
             for candidate in lines[i:i + 5]:
 
-                m = re.fullmatch(
-                    r"INV-\d+",
-                    candidate
+                m = re.search(
+                    r'INV[^\d]*(\d+)',
+                    candidate,
+                    re.I
                 )
 
                 if m:
-                    result["invoice_number"] = candidate
+                    result["invoice_number"] = (
+                        f"INV-{m.group(1)}"
+                    )
                     break
 
             break
 
     m = re.search(
-        r'ABN:\s*(\d{11})',
+        r'ABN[^\d]*(\d{11})',
         text,
         re.I
     )
