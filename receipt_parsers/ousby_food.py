@@ -17,6 +17,9 @@ def parse_ousby_food(text):
         if line.strip()
     ]
 
+    for line in lines:
+        print("LINE:", repr(line))
+
     # Invoice Number
 
     for i, line in enumerate(lines):
