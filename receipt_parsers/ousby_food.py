@@ -70,10 +70,22 @@ def parse_ousby_food(text):
 
         result["subtotal"] = f"{total - gst:.2f}"
 
+    # Issue Date
+
+    m = re.search(
+        r'Issue date\s*([0-9]{1,2}\s+[A-Za-z]{3,9}\s+[0-9]{4})',
+        text,
+        re.I
+    )
+
+    if m:
+        result["date"] = m.group(1)
+        result["paid_date"] = m.group(1)
+
     # Cherbon defaults
 
     result["category"] = "weddings"
-    result["subfolder"] = "Caterer"
+    result["subfolder"] = "Caterers"
     result["notes"] = "caterer"
 
     return result
