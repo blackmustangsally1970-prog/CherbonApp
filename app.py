@@ -2993,6 +2993,7 @@ def create_app():
             file.save(save_path)
 
             text = extract_text(save_path)
+            print(text[:2000])
 
             vendor = identify_vendor(text)
 
