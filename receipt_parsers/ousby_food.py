@@ -3,6 +3,8 @@ import re
 
 def parse_ousby_food(text):
 
+    print("OUSBY PARSER HIT")
+
     result = {
         "company": "Ousby Food"
     }
