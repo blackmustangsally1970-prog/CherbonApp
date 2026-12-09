@@ -4,6 +4,8 @@ import re
 def parse_ousby_food(text):
 
     print("OUSBY PARSER HIT")
+    
+    print(text)
 
     result = {
         "company": "Ousby Food Pty Ltd"
