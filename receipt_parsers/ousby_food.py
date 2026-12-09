@@ -72,15 +72,23 @@ def parse_ousby_food(text):
 
     # Issue Date
 
-    m = re.search(
-        r'Issue date\s*([0-9]{1,2}\s+[A-Za-z]{3,9}\s+[0-9]{4})',
-        text,
-        re.I
-    )
+    for i, line in enumerate(lines):
 
-    if m:
-        result["date"] = m.group(1)
-        result["paid_date"] = m.group(1)
+        if line.lower() == "issue date":
+
+            for candidate in lines[i:i + 5]:
+
+                m = re.fullmatch(
+                    r"\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}",
+                    candidate
+                )
+
+                if m:
+                    result["date"] = candidate
+                    result["paid_date"] = candidate
+                    break
+
+            break
 
     # Cherbon defaults
 
