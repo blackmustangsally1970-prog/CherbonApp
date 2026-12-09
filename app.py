@@ -2894,18 +2894,27 @@ def create_app():
     def upload_receipt():
 
         allowed_roles = ["admin", "management", "maintenance"]
+
         if current_user.role not in allowed_roles:
             return "Access denied", 403
 
         if request.method == "POST":
-            file = request.files["photo"]
+
+            file = request.files.get("photo")
+            notes = request.form.get("notes", "")
+
+            if not file:
+                return "No file", 400
+
             filename = secure_filename(file.filename)
 
-            # Save uploaded image/PDF
-            save_path = os.path.join("static/receipts/raw", filename)
+            save_path = os.path.join(
+                "static/receipts/raw",
+                filename
+            )
+
             file.save(save_path)
 
-            # --- OCR PROCESSING ---
             text = extract_text(save_path)
 
             vendor = identify_vendor(text)
@@ -2915,45 +2924,55 @@ def create_app():
             else:
                 print("VENDOR NOT FOUND")
 
-            parsed = parse_receipt(text)
+            parsed = parse_by_vendor(vendor, text)
 
-            # -----------------------
+            print("PARSED DATA:", parsed)
+
+            paid = parse_any_date(
+                parsed.get("paid_date")
+            )
 
             receipt = Receipt(
                 staff_id=current_user.id,
                 image_path=f"receipts/raw/{filename}",
-                notes=request.form.get("notes", ""),
-                category=request.form.get("category"),
-                account=request.form.get("account"),
 
-                # Auto‑filled OCR fields
+                account=parsed.get("account"),
+
+                notes=parsed.get("notes", notes),
+                category=parsed.get("category"),
+                subfolder=parsed.get("subfolder"),
+
                 company=parsed.get("company"),
                 invoice_number=parsed.get("invoice_number"),
                 abn=parsed.get("abn"),
+
                 total=parsed.get("total"),
                 gst=parsed.get("gst"),
                 subtotal=parsed.get("subtotal"),
-                invoice_date=parse_any_date(parsed.get("date"))
+
+                invoice_date=parse_any_date(
+                    parsed.get("date")
+                ),
+                paid_date=paid,
+                fy=calculate_fy(paid)
+                if paid else None
             )
 
             db.session.add(receipt)
             db.session.commit()
 
-            # --- THUMBNAIL GENERATION ---
-            thumb_dir = os.path.join("static/receipts/thumbnails")
-            os.makedirs(thumb_dir, exist_ok=True)
+            flash(
+                "Receipt uploaded and OCR processed.",
+                "success"
+            )
 
-            thumb_path = os.path.join(thumb_dir, f"{receipt.id}.jpg")
-            create_thumbnail(save_path, thumb_path)
+            return redirect(
+                url_for("receipt_review")
+            )
 
-            receipt.thumbnail_path = f"receipts/thumbnails/{receipt.id}.jpg"
-            db.session.commit()
-            # ----------------------------
-
-            flash("Receipt uploaded, OCR processed, thumbnail created.", "success")
-            return redirect(url_for("upload_receipt"))
-
-        return render_template("upload_receipt.html")
+        return render_template(
+            "upload_receipt.html"
+        )
 
     @app.route("/upload_receipt_file", methods=["GET", "POST"])
     def upload_receipt_file():
