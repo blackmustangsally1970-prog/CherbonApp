@@ -331,6 +331,7 @@ def parse_any_date(d):
         return None
 
     d = d.strip()
+    d = d.replace("Sept", "Sep")
 
     # All formats we want to support
     formats = [
