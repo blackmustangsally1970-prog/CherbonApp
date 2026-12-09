@@ -54,4 +54,13 @@ def parse_ousby_food(text):
     if m:
         result["gst"] = m.group(1).replace(",", "")
 
+    m = re.search(
+        r'Amount due\s*\$?\s*([\d,]+\.\d{2})',
+        text,
+        re.I
+    )
+
+    if m:
+        result["total"] = m.group(1).replace(",", "")
+
     return result
