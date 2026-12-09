@@ -45,4 +45,13 @@ def parse_ousby_food(text):
     if m:
         result["abn"] = m.group(1)
 
+    m = re.search(
+        r'Includes GST 10% of\s+([\d,]+\.\d{2})',
+        text,
+        re.I
+    )
+
+    if m:
+        result["gst"] = m.group(1).replace(",", "")
+
     return result
