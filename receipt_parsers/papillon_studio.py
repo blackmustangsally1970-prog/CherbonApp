@@ -94,7 +94,7 @@ def parse_papillon_studio(text):
     # Cherbon defaults
 
     result["category"] = "weddings"
-    result["subfolder"] = "All inclusive - Papillon"
+    result["subfolder"] = "All Inclusive - Papillon"
     result["notes"] = "photographer"
 
     return result
