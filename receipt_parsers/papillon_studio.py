@@ -1,14 +1,12 @@
 import re
 
 
-def parse_ousby_food(text):
-
-    print("OUSBY PARSER HIT")
+def parse_papillon_studio(text):
     
     print(text)
 
     result = {
-        "company": "Ousby Food Pty Ltd"
+        "company": "Papillon Studio Photography"
     }
 
     lines = [
