@@ -3020,8 +3020,10 @@ def create_app():
             file.save(save_path)
 
             text = extract_text(save_path)
+            print("===== OCR TEXT START =====")
+            print(text)
+            print("===== OCR TEXT END =====")
             
-
             vendor = identify_vendor(text)
 
             if vendor:
