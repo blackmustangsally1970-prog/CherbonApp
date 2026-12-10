@@ -81,7 +81,7 @@
 
 {% if item.photos %}
 
-    {% for photo in item.photos %}
+    {% for photo in item.photos|sort(attribute='display_order') %}
 
     <div style="
         border:1px solid #ddd;
