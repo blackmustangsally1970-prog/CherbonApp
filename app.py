@@ -284,6 +284,7 @@ def extract_text(path):
     return text
 
 def identify_vendor(text):
+    print("***** IDENTIFY_VENDOR DEBUG ACTIVE *****")
     """
     Attempt to match OCR text to a known vendor.
     Returns VendorProfile or None.
