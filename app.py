@@ -294,7 +294,9 @@ def identify_vendor(text):
 
     text_lower = text.lower()
 
-    vendors = VendorProfile.query.filter_by(active=True).all()
+    vendors = VendorProfile.query.filter_by(
+        active=True
+    ).all()
 
     for vendor in vendors:
 
@@ -306,15 +308,45 @@ def identify_vendor(text):
             vendor.keyword3
         ]
 
+        print(f"\nCHECKING: {vendor.name}")
+
         for keyword in keywords:
-            if keyword and keyword.lower() in text_lower:
+
+            if not keyword:
+                continue
+
+            if keyword.lower() in text_lower:
+
                 score += 1
 
+                print(
+                    f"MATCH: {keyword} "
+                    f"(score={score})"
+                )
+
+            else:
+
+                print(
+                    f"MISS: {keyword}"
+                )
+
+        print(
+            f"FINAL SCORE FOR "
+            f"{vendor.name}: {score}"
+        )
+
         if score >= 2:
+
+            print(
+                f"VENDOR FOUND: "
+                f"{vendor.name}"
+            )
+
             return vendor
 
-    return None
+    print("VENDOR NOT FOUND")
 
+    return None
 
 def generate_unique_client_name(base_name):
     counter = 2
