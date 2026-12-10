@@ -1,3 +1,70 @@
 <h1>Add New Inspiration</h1>
 
-<p>Coming soon...</p>
+<form method="POST">
+
+    <p>
+        <label>Category</label><br>
+
+        <select name="category_id" required>
+            {% for category in categories %}
+                <option value="{{ category.id }}">
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Title</label><br>
+        <input
+            type="text"
+            name="title"
+            required
+            style="width:400px;"
+        >
+    </p>
+
+    <p>
+        <label>Description</label><br>
+        <textarea
+            name="short_description"
+            rows="5"
+            style="width:600px;"
+        ></textarea>
+    </p>
+
+    <p>
+        <label>Price From</label><br>
+        <input
+            type="number"
+            step="0.01"
+            name="price_from"
+        >
+    </p>
+
+    <p>
+        <label>
+            <input
+                type="checkbox"
+                name="featured"
+            >
+            Featured
+        </label>
+    </p>
+
+    <p>
+        <label>
+            <input
+                type="checkbox"
+                name="active"
+                checked
+            >
+            Active
+        </label>
+    </p>
+
+    <button type="submit">
+        Save Inspiration
+    </button>
+
+</form>

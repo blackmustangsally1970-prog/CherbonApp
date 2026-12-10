@@ -1805,7 +1805,10 @@ https://cherbonapp.click/weddings/incoming-tc
 # WEDDING INSPIRATIONS
 # ---------------------------------------------------------
 
-@hub_bp.route('/inspirations/new')
+@hub_bp.route(
+    '/inspirations/new',
+    methods=['GET', 'POST']
+)
 @login_required
 def inspiration_new():
 
@@ -1817,6 +1820,36 @@ def inspiration_new():
         )
         .all()
     )
+
+    if request.method == 'POST':
+
+        item = InspirationItem(
+            category_id=request.form['category_id'],
+            title=request.form['title'],
+            short_description=request.form.get(
+                'short_description'
+            ),
+            price_from=request.form.get(
+                'price_from'
+            ) or None,
+            featured='featured' in request.form,
+            active='active' in request.form
+        )
+
+        db.session.add(item)
+        db.session.commit()
+
+        flash(
+            'Inspiration created.',
+            'success'
+        )
+
+        return redirect(
+            url_for(
+                'hub.inspiration_edit',
+                item_id=item.id
+            )
+        )
 
     return render_template(
         'weddings/inspirations/new.html',
