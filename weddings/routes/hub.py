@@ -1805,6 +1805,25 @@ https://cherbonapp.click/weddings/incoming-tc
 # WEDDING INSPIRATIONS
 # ---------------------------------------------------------
 
+@hub_bp.route('/inspirations/new')
+@login_required
+def inspiration_new():
+
+    categories = (
+        InspirationCategory.query
+        .filter_by(active=True)
+        .order_by(
+            InspirationCategory.display_order
+        )
+        .all()
+    )
+
+    return render_template(
+        'weddings/inspirations/new.html',
+        categories=categories
+    )
+
+
 @hub_bp.route('/inspirations')
 @login_required
 def inspirations():
