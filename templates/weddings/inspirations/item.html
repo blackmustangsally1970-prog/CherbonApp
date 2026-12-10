@@ -11,7 +11,7 @@
 
 <h2>Photos</h2>
 
-{% for photo in item.photos %}
+{% for photo in item.photos|sort(attribute='display_order') %}
 
 <div style="margin-bottom:20px;">
 
