@@ -34,28 +34,44 @@
 
     {% for item in category.items %}
 
-        <li style="margin-bottom:8px;">
+<li style="margin-bottom:8px;">
 
-            <a href="/weddings/inspirations/item/{{ item.id }}/edit">
-                <strong>{{ item.title }}</strong>
-            </a>
+    <a href="/weddings/inspirations/item/{{ item.id }}/edit">
+        <strong>{{ item.title }}</strong>
+    </a>
 
-            {% if item.photos %}
-                ({{ item.photos|length }} photo(s))
-            {% else %}
-                (No photos)
-            {% endif %}
+    {% if item.photos %}
+        ({{ item.photos|length }} photo(s))
+    {% else %}
+        (No photos)
+    {% endif %}
 
-            {% if item.featured %}
-                ⭐ Featured
-            {% endif %}
+    {% if item.featured %}
+        ⭐ Featured
+    {% endif %}
 
-            {% if not item.active %}
-                ❌ Inactive
-            {% endif %}
+    {% if not item.active %}
+        ❌ Inactive
+    {% endif %}
 
-        </li>
+    <form
+        method="POST"
+        action="/weddings/inspirations/item/{{ item.id }}/delete"
+        style="display:inline;"
+    >
 
+        <button
+            type="submit"
+            onclick="return confirm(
+                'Delete this inspiration?'
+            );"
+        >
+            Delete
+        </button>
+
+    </form>
+
+</li>
     {% endfor %}
 
     </ul>

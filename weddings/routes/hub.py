@@ -1806,6 +1806,32 @@ https://cherbonapp.click/weddings/incoming-tc
 # ---------------------------------------------------------
 
 @hub_bp.route(
+    '/inspirations/item/<int:item_id>/delete',
+    methods=['POST']
+)
+@login_required
+def inspiration_delete(item_id):
+
+    item = InspirationItem.query.get_or_404(
+        item_id
+    )
+
+    db.session.delete(item)
+
+    db.session.commit()
+
+    flash(
+        'Inspiration deleted.',
+        'success'
+    )
+
+    return redirect(
+        url_for(
+            'hub.inspirations_admin'
+        )
+    )
+
+@hub_bp.route(
     '/inspirations/new',
     methods=['GET', 'POST']
 )
