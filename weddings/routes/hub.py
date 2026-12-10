@@ -1920,7 +1920,8 @@ def inspirations_admin():
     )
 
 @hub_bp.route(
-    '/inspirations/item/<int:item_id>/edit'
+    '/inspirations/item/<int:item_id>/edit',
+    methods=['GET', 'POST']
 )
 @login_required
 def inspiration_edit(item_id):
@@ -1928,6 +1929,41 @@ def inspiration_edit(item_id):
     item = InspirationItem.query.get_or_404(
         item_id
     )
+
+    if request.method == 'POST':
+
+        item.title = request.form['title']
+
+        item.short_description = request.form.get(
+            'short_description'
+        )
+
+        item.price_from = (
+            request.form.get('price_from')
+            or None
+        )
+
+        item.featured = (
+            'featured' in request.form
+        )
+
+        item.active = (
+            'active' in request.form
+        )
+
+        db.session.commit()
+
+        flash(
+            'Inspiration updated.',
+            'success'
+        )
+
+        return redirect(
+            url_for(
+                'hub.inspiration_edit',
+                item_id=item.id
+            )
+        )
 
     return render_template(
         'weddings/inspirations/edit_item.html',
