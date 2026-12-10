@@ -108,10 +108,29 @@
             {{ photo.filename }}
         </p>
 
-        <p>
-            <strong>Caption:</strong>
-            {{ photo.caption or 'No caption' }}
-        </p>
+<form
+    method="POST"
+    action="/weddings/inspirations/photo/{{ photo.id }}/update"
+>
+
+    <p>
+
+        <strong>Caption:</strong>
+
+        <input
+            type="text"
+            name="caption"
+            value="{{ photo.caption or '' }}"
+            style="width:400px;"
+        >
+
+    </p>
+
+    <button type="submit">
+        Save Caption
+    </button>
+
+</form>
 
         <p>
             <strong>Display Order:</strong>

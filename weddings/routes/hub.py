@@ -1920,6 +1920,35 @@ def inspirations_admin():
     )
 
 @hub_bp.route(
+    '/inspirations/photo/<int:photo_id>/update',
+    methods=['POST']
+)
+@login_required
+def inspiration_photo_update(photo_id):
+
+    photo = InspirationPhoto.query.get_or_404(
+        photo_id
+    )
+
+    photo.caption = request.form.get(
+        'caption'
+    )
+
+    db.session.commit()
+
+    flash(
+        'Photo updated.',
+        'success'
+    )
+
+    return redirect(
+        url_for(
+            'hub.inspiration_edit',
+            item_id=photo.inspiration_id
+        )
+    )
+
+@hub_bp.route(
     '/inspirations/item/<int:item_id>/edit',
     methods=['GET', 'POST']
 )
