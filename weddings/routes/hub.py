@@ -1934,6 +1934,13 @@ def inspiration_photo_update(photo_id):
         'caption'
     )
 
+    photo.display_order = int(
+        request.form.get(
+            'display_order',
+            0
+        ) or 0
+    )
+
     db.session.commit()
 
     flash(

@@ -126,16 +126,24 @@
 
     </p>
 
+    <p>
+
+        <strong>Display Order:</strong>
+
+        <input
+            type="number"
+            name="display_order"
+            value="{{ photo.display_order }}"
+            style="width:80px;"
+        >
+
+    </p>
+
     <button type="submit">
-        Save Caption
+        Save Photo
     </button>
 
 </form>
-
-        <p>
-            <strong>Display Order:</strong>
-            {{ photo.display_order }}
-        </p>
 
         <p>
             <strong>Featured:</strong>
