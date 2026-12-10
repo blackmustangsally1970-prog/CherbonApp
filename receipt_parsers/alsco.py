@@ -43,7 +43,7 @@ def parse_alsco(text):
         low = line.lower()
 
         # GST and Invoice Total
-        elif "invoice total" in low:
+        if "invoice total" in low:
 
             amounts = []
 
