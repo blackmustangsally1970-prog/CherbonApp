@@ -42,21 +42,6 @@ def parse_alsco(text):
 
         low = line.lower()
 
-        # Subtotal
-        if "sub total" in low:
-
-            amounts = []
-
-            for j in range(i, min(i + 10, len(lines))):
-
-                m = re.search(r"(\d+\.\d{2})", lines[j])
-
-                if m:
-                    amounts.append(m.group(1))
-
-            if amounts:
-                data["subtotal"] = amounts[0]
-
         # GST and Invoice Total
         elif "invoice total" in low:
 

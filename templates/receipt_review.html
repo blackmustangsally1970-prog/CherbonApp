@@ -154,12 +154,6 @@
                    style="width:70px;">
         </div>
 
-        <div>
-            <strong>Subtotal:</strong>
-            <input type="text" value="{{ r.subtotal or '' }}"
-                   onchange="setSubtotal({{ r.id }}, this.value)"
-                   style="width:70px;">
-        </div>
 
     </div>
 </td>
@@ -404,13 +398,6 @@ function setGst(id, value) {
     });
 }
 
-function setSubtotal(id, value) {
-    fetch("/set_receipt_subtotal", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: id, subtotal: value })
-    });
-}
 
 function setInvoiceNumber(id, value) {
     fetch("/set_receipt_invoice_number", {

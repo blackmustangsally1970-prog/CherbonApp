@@ -59,15 +59,6 @@ def parse_bunnings(text):
     if total_match:
         data["total"] = float(total_match.group(1))
 
-    # Calculate subtotal
-    if (
-        isinstance(data.get("total"), (int, float))
-        and isinstance(data.get("gst"), (int, float))
-    ):
-        data["subtotal"] = round(
-            data["total"] - data["gst"],
-            2
-        )
 
     # Cherbon defaults
     data["account"] = "bendigo"

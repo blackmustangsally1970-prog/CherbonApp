@@ -3,8 +3,6 @@ import re
 
 def parse_papillon_studio(text):
     
-    print(text)
-
     result = {
         "company": "Papillon Studio Photography"
     }
@@ -14,9 +12,6 @@ def parse_papillon_studio(text):
         for line in text.splitlines()
         if line.strip()
     ]
-
-    for line in lines:
-        print("LINE:", repr(line))
 
     # Invoice Number
 
@@ -67,12 +62,6 @@ def parse_papillon_studio(text):
     if m:
         result["total"] = m.group(1).replace(",", "")
 
-    if "total" in result and "gst" in result:
-
-        total = float(result["total"])
-        gst = float(result["gst"])
-
-        result["subtotal"] = f"{total - gst:.2f}"
 
     # Issue Date
 

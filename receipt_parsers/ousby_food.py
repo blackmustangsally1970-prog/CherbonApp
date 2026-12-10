@@ -3,10 +3,6 @@ import re
 
 def parse_ousby_food(text):
 
-    print("OUSBY PARSER HIT")
-    
-    print(text)
-
     result = {
         "company": "Ousby Food Pty Ltd"
     }
@@ -16,9 +12,6 @@ def parse_ousby_food(text):
         for line in text.splitlines()
         if line.strip()
     ]
-
-    for line in lines:
-        print("LINE:", repr(line))
 
     # Invoice Number
 
@@ -66,12 +59,6 @@ def parse_ousby_food(text):
     if m:
         result["total"] = m.group(1).replace(",", "")
 
-    if "total" in result and "gst" in result:
-
-        total = float(result["total"])
-        gst = float(result["gst"])
-
-        result["subtotal"] = f"{total - gst:.2f}"
 
     # Issue Date
 

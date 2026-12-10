@@ -200,7 +200,6 @@
         <th>Company</th>
         <th>Inv #</th>
         <th>ABN</th>
-        <th>Subtotal</th>
         <th>GST</th>
         <th>Total</th>
         <th>Inv Date</th>
@@ -247,13 +246,7 @@
         <td>{{ r.company }}</td>
         <td>{{ r.invoice_number }}</td>
         <td>{{ r.abn }}</td>
-        <td>
-            {% if r.subtotal %}
-                ${{ "%.2f"|format(r.subtotal|float) }}
-            {% else %}
-                —
-            {% endif %}
-        </td>
+
         <td>
             {% if r.gst %}
                 ${{ "%.2f"|format(r.gst|float) }}

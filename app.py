@@ -2460,8 +2460,7 @@ def create_app():
             f"{'PAID DATE':<12} "
             f"{'COMPANY':<30} "
             f"{'NOTES':<25} "
-            f"{'INV#':<15} "
-            f"{'SUBTOTAL':>12} "
+            f"{'INV#':<15} "            
             f"{'GST':>12} "
             f"{'TOTAL':>12} "
             f"{'ACCOUNT':<25}"
@@ -2497,11 +2496,6 @@ def create_app():
             )[:15]
 
             try:
-                subtotal = float(r.subtotal or 0)
-            except:
-                subtotal = 0
-
-            try:
                 gst = float(r.gst or 0)
             except:
                 gst = 0
@@ -2510,15 +2504,14 @@ def create_app():
                 f"{paid_date:<12} "
                 f"{company_name:<30} "
                 f"{notes:<25} "
-                f"{invoice_number:<15} "
-                f"{subtotal:>12.2f} "
+                f"{invoice_number:<15} "                
                 f"{gst:>12.2f} "
                 f"{amount:>12.2f} "
                 f"{account_name:<25}"
             )
 
         lines.append("")
-        lines.append("-" * 132)
+        lines.append("-" * 118)
         lines.append(f"Records: {len(receipts)}")
         lines.append(f"Total: ${total_value:,.2f}")
 
@@ -2949,7 +2942,7 @@ def create_app():
 
                 total=parsed.get("total"),
                 gst=parsed.get("gst"),
-                subtotal=parsed.get("subtotal"),
+                
 
                 invoice_date=parse_any_date(
                     parsed.get("date")
@@ -2994,7 +2987,7 @@ def create_app():
             file.save(save_path)
 
             text = extract_text(save_path)
-            print(text[:2000])
+            
 
             vendor = identify_vendor(text)
 
@@ -3006,10 +2999,6 @@ def create_app():
             parsed = parse_by_vendor(vendor, text)
 
             print("PARSED DATA:", parsed)
-
-            print("ACCOUNT:", parsed.get("account"))
-            print("CATEGORY:", parsed.get("category"))
-            print("SUBFOLDER:", parsed.get("subfolder"))
 
             paid = parse_any_date(parsed.get("paid_date"))
 
@@ -3029,8 +3018,7 @@ def create_app():
 
                 total=parsed.get("total"),
                 gst=parsed.get("gst"),
-                subtotal=parsed.get("subtotal"),
-
+                
 
                 invoice_date=parse_any_date(parsed.get("date")),
                 paid_date=paid,
