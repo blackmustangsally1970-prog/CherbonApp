@@ -11,18 +11,57 @@ ${{ item.price_from }}
 
 <h2>Current Photos</h2>
 
-<ul>
+{% if item.photos %}
 
-{% for photo in item.photos %}
+    {% for photo in item.photos %}
 
-    <li>
+    <div style="
+        border:1px solid #ddd;
+        padding:15px;
+        margin-bottom:15px;
+        border-radius:8px;
+    ">
 
-        {{ photo.filename }}
+        <img
+            src="{{ url_for(
+                'static',
+                filename='uploads/inspirations/' + photo.filename
+            ) }}"
+            style="
+                max-width:250px;
+                max-height:180px;
+                display:block;
+                margin-bottom:10px;
+            "
+        >
+
+        <p>
+            <strong>Filename:</strong>
+            {{ photo.filename }}
+        </p>
+
+        <p>
+            <strong>Caption:</strong>
+            {{ photo.caption or 'No caption' }}
+        </p>
+
+        <p>
+            <strong>Display Order:</strong>
+            {{ photo.display_order }}
+        </p>
+
+        <p>
+            <strong>Featured:</strong>
+            {% if photo.featured %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </p>
 
         <form
             method="POST"
             action="/weddings/inspirations/photo/{{ photo.id }}/delete"
-            style="display:inline;"
         >
 
             <button
@@ -31,17 +70,20 @@ ${{ item.price_from }}
                     'Delete this photo?'
                 );"
             >
-                Delete
+                Delete Photo
             </button>
 
         </form>
 
-    </li>
+    </div>
 
-{% endfor %}
+    {% endfor %}
 
+{% else %}
 
-</ul>
+    <p>No photos uploaded yet.</p>
+
+{% endif %}
 
 <hr>
 
