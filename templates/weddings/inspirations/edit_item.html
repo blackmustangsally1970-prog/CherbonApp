@@ -1,215 +1,368 @@
-<h1>Edit Inspiration</h1>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<form method="POST">
+    <title>Edit Inspiration</title>
 
-    <p>
-        <label>Title</label><br>
-        <input
-            type="text"
-            name="title"
-            value="{{ item.title }}"
-            style="width:500px;"
-            required
-        >
-    </p>
+    <style>
 
-    <p>
-        <label>Description</label><br>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 15px;
+        }
 
-        <textarea
-            name="short_description"
-            rows="5"
-            style="width:700px;"
-        >{{ item.short_description }}</textarea>
-    </p>
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
-    <p>
-        <label>Price From</label><br>
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 25px;
+        }
 
-        <input
-            type="number"
-            step="0.01"
-            name="price_from"
-            value="{{ item.price_from }}"
-        >
-    </p>
+        h2 {
+            color: #0d47a1;
+        }
 
-    <p>
+        .card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
 
-        <label>
+        label {
+            font-weight: bold;
+            color: #333;
+        }
 
-            <input
-                type="checkbox"
-                name="featured"
-                {% if item.featured %}
-                checked
-                {% endif %}
-            >
+        input[type=text],
+        input[type=number],
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 6px;
+            border: 2px solid #dce6ff;
+            border-radius: 10px;
+            font-size: 16px;
+        }
 
-            Featured
+        textarea {
+            resize: vertical;
+        }
 
-        </label>
+        .save-btn {
+            background: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
 
-    </p>
+        .save-btn:hover {
+            background: #3557f5;
+        }
 
-    <p>
+        .delete-btn {
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
 
-        <label>
+        .delete-btn:hover {
+            background: #a31515;
+        }
 
-            <input
-                type="checkbox"
-                name="active"
-                {% if item.active %}
-                checked
-                {% endif %}
-            >
+        .photo-card {
+            background: #fff;
+            border: 2px solid #dce6ff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
 
-            Active
+        .photo-card img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
 
-        </label>
+        .photo-info {
+            color: #666;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
 
-    </p>
+        .button-row {
+            margin-top: 12px;
+        }
 
-    <button type="submit">
-        Save Changes
-    </button>
+        .button-row button {
+            margin-right: 8px;
+        }
 
-</form>
+        .upload-box {
+            border: 2px dashed #4a6bff;
+            border-radius: 12px;
+            padding: 20px;
+            background: #f8faff;
+        }
 
-<hr>
-<h2>Current Photos</h2>
+    </style>
 
-{% if item.photos %}
+</head>
 
-    {% for photo in item.photos|sort(attribute='display_order') %}
+<body>
 
-    <div style="
-        border:1px solid #ddd;
-        padding:15px;
-        margin-bottom:15px;
-        border-radius:8px;
-    ">
+<div class="container">
 
-        <img
-            src="{{ url_for(
-                'static',
-                filename='uploads/inspirations/' + photo.filename
-            ) }}"
-            style="
-                max-width:250px;
-                max-height:180px;
-                display:block;
-                margin-bottom:10px;
-            "
-        >
+    <h1>💒 Edit Inspiration</h1>
 
-        <p>
-            <strong>Filename:</strong>
-            {{ photo.filename }}
-        </p>
+    <div class="card">
 
-<form
-    method="POST"
-    action="/weddings/inspirations/photo/{{ photo.id }}/update"
->
+        <form method="POST">
 
-    <p>
+            <p>
+                <label>Title</label>
 
-        <strong>Caption:</strong>
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ item.title }}"
+                    required
+                >
+            </p>
 
-        <input
-            type="text"
-            name="caption"
-            value="{{ photo.caption or '' }}"
-            style="width:400px;"
-        >
+            <p>
+                <label>Description</label>
 
-    </p>
+                <textarea
+                    name="short_description"
+                    rows="5"
+                >{{ item.short_description }}</textarea>
+            </p>
 
-    <p>
+            <p>
+                <label>Price From</label>
 
-        <strong>Display Order:</strong>
+                <input
+                    type="number"
+                    step="0.01"
+                    name="price_from"
+                    value="{{ item.price_from }}"
+                >
+            </p>
 
-        <input
-            type="number"
-            name="display_order"
-            value="{{ photo.display_order }}"
-            style="width:80px;"
-        >
+            <p>
 
-    </p>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="featured"
+                        {% if item.featured %}
+                        checked
+                        {% endif %}
+                    >
+                    Featured
+                </label>
 
-    <button type="submit">
-        Save Photo
-    </button>
+            </p>
 
-</form>
+            <p>
 
-        <p>
-            <strong>Featured:</strong>
-            {% if photo.featured %}
-                Yes
-            {% else %}
-                No
-            {% endif %}
-        </p>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="active"
+                        {% if item.active %}
+                        checked
+                        {% endif %}
+                    >
+                    Active
+                </label>
 
-        <form
-            method="POST"
-            action="/weddings/inspirations/photo/{{ photo.id }}/delete"
-        >
+            </p>
 
             <button
                 type="submit"
-                onclick="return confirm(
-                    'Delete this photo?'
-                );"
+                class="save-btn"
             >
-                Delete Photo
+                💾 Save Changes
             </button>
 
         </form>
 
     </div>
 
-    {% endfor %}
+    <div class="card">
 
-{% else %}
+        <h2>📷 Current Photos</h2>
 
-    <p>No photos uploaded yet.</p>
+        {% if item.photos %}
 
-{% endif %}
+            {% for photo in item.photos|sort(attribute='display_order') %}
 
-<hr>
+            <div class="photo-card">
 
-<h2>Upload New Photo</h2>
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='uploads/inspirations/' + photo.filename
+                    ) }}"
+                >
 
-<form
-    method="POST"
-    enctype="multipart/form-data"
-    action="/weddings/inspirations/item/{{ item.id }}/upload"
->
+                <div class="photo-info">
 
-    <input
-        type="file"
-        name="photo"
-        required
-    >
+                    <strong>Filename:</strong>
+                    {{ photo.filename }}
 
-    <br><br>
+                </div>
 
-    <input
-        type="text"
-        name="caption"
-        placeholder="Photo caption"
-    >
+                <form
+                    method="POST"
+                    action="/weddings/inspirations/photo/{{ photo.id }}/update"
+                >
 
-    <br><br>
+                    <p>
 
-    <button type="submit">
+                        <label>Caption</label>
 
-        Upload Photo
+                        <input
+                            type="text"
+                            name="caption"
+                            value="{{ photo.caption or '' }}"
+                        >
 
-    </button>
+                    </p>
 
-</form>
+                    <p>
+
+                        <label>Display Order</label>
+
+                        <input
+                            type="number"
+                            name="display_order"
+                            value="{{ photo.display_order }}"
+                        >
+
+                    </p>
+
+                    <div class="button-row">
+
+                        <button
+                            type="submit"
+                            class="save-btn"
+                        >
+                            Save Photo
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p>
+
+                    <strong>Featured:</strong>
+
+                    {% if photo.featured %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+
+                </p>
+
+                <form
+                    method="POST"
+                    action="/weddings/inspirations/photo/{{ photo.id }}/delete"
+                >
+
+                    <button
+                        type="submit"
+                        class="delete-btn"
+                        onclick="return confirm(
+                            'Delete this photo?'
+                        );"
+                    >
+                        Delete Photo
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No photos uploaded yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="card">
+
+        <h2>⬆️ Upload New Photo</h2>
+
+        <div class="upload-box">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                action="/weddings/inspirations/item/{{ item.id }}/upload"
+            >
+
+                <p>
+
+                    <input
+                        type="file"
+                        name="photo"
+                        required
+                    >
+
+                </p>
+
+                <p>
+
+                    <input
+                        type="text"
+                        name="caption"
+                        placeholder="Photo caption"
+                    >
+
+                </p>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Upload Photo
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

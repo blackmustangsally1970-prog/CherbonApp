@@ -1,70 +1,221 @@
-<h1>Add New Inspiration</h1>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<form method="POST">
+    <title>Add New Inspiration</title>
 
-    <p>
-        <label>Category</label><br>
+    <style>
 
-        <select name="category_id" required>
-            {% for category in categories %}
-                <option value="{{ category.id }}">
-                    {{ category.name }}
-                </option>
-            {% endfor %}
-        </select>
-    </p>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 15px;
+        }
 
-    <p>
-        <label>Title</label><br>
-        <input
-            type="text"
-            name="title"
-            required
-            style="width:400px;"
-        >
-    </p>
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
 
-    <p>
-        <label>Description</label><br>
-        <textarea
-            name="short_description"
-            rows="5"
-            style="width:600px;"
-        ></textarea>
-    </p>
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 25px;
+        }
 
-    <p>
-        <label>Price From</label><br>
-        <input
-            type="number"
-            step="0.01"
-            name="price_from"
-        >
-    </p>
+        .card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
 
-    <p>
-        <label>
-            <input
-                type="checkbox"
-                name="featured"
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 2px solid #dce6ff;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .checkbox-row {
+            margin-top: 15px;
+        }
+
+        .checkbox-row label {
+            display: inline;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.15s ease;
+        }
+
+        .save-btn:hover {
+            background: #3557f5;
+        }
+
+        .info-card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>➕ Add New Inspiration</h1>
+
+    <div class="info-card">
+
+        Create a new inspiration gallery item and
+        then upload photos once it has been created.
+
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <p>
+
+                <label>Category</label>
+
+                <select
+                    name="category_id"
+                    required
+                >
+
+                    {% for category in categories %}
+
+                    <option value="{{ category.id }}">
+                        {{ category.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </p>
+
+            <p>
+
+                <label>Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    required
+                >
+
+            </p>
+
+            <p>
+
+                <label>Description</label>
+
+                <textarea
+                    name="short_description"
+                    rows="6"
+                ></textarea>
+
+            </p>
+
+            <p>
+
+                <label>Price From</label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    name="price_from"
+                >
+
+            </p>
+
+            <div class="checkbox-row">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="featured"
+                    >
+
+                    Featured Inspiration
+
+                </label>
+
+            </div>
+
+            <div class="checkbox-row">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="active"
+                        checked
+                    >
+
+                    Active
+
+                </label>
+
+            </div>
+
+            <button
+                type="submit"
+                class="save-btn"
             >
-            Featured
-        </label>
-    </p>
+                💾 Save Inspiration
+            </button>
 
-    <p>
-        <label>
-            <input
-                type="checkbox"
-                name="active"
-                checked
-            >
-            Active
-        </label>
-    </p>
+        </form>
 
-    <button type="submit">
-        Save Inspiration
-    </button>
+    </div>
 
-</form>
+</div>
+
+</body>
+</html>

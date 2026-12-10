@@ -1,17 +1,102 @@
-<h1>Wedding Inspirations</h1>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<ul>
+    <title>Wedding Inspirations</title>
 
-    <li>
-        <a href="/weddings/inspirations">
-            View Inspirations
-        </a>
-    </li>
+    <style>
 
-    <li>
-        <a href="/weddings/inspirations/admin">
-            Manage Inspirations
-        </a>
-    </li>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 15px;
+        }
 
-</ul>
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 30px;
+        }
+
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #dce6ff;
+            border: 3px solid #4a6bff;
+            border-radius: 16px;
+            text-decoration: none;
+            text-align: center;
+            color: #002060;
+            font-size: 22px;
+            font-weight: bold;
+            box-sizing: border-box;
+            transition: all 0.15s ease;
+        }
+
+        .menu-btn:hover {
+            background: #cddcff;
+            transform: translateY(-2px);
+        }
+
+        .intro-card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .intro-card p {
+            margin: 0;
+            color: #555;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💒 Wedding Inspirations</h1>
+
+    <div class="intro-card">
+
+        <p>
+            Browse wedding inspiration galleries or
+            manage inspiration content.
+        </p>
+
+    </div>
+
+    <a
+        href="/weddings/inspirations"
+        class="menu-btn"
+    >
+        📷 View Inspirations
+    </a>
+
+    <a
+        href="/weddings/inspirations/admin"
+        class="menu-btn"
+    >
+        ⚙️ Manage Inspirations
+    </a>
+
+</div>
+
+</body>
+</html>

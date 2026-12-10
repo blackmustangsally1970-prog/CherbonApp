@@ -1,21 +1,107 @@
-<h1>Wedding Inspirations</h1>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<ul>
+    <title>Wedding Inspirations</title>
 
-{% for category in categories %}
+    <style>
 
-    {% if category.items|length > 0 %}
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 15px;
+        }
 
-    <li>
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
 
-        <a href="/weddings/inspirations/category/{{ category.id }}">
-            {{ category.name }}
-        </a>
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 30px;
+        }
 
-    </li>
+        .intro-card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
 
-    {% endif %}
+        .category-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #dce6ff;
+            border: 3px solid #4a6bff;
+            border-radius: 16px;
+            text-decoration: none;
+            text-align: center;
+            color: #002060;
+            font-size: 22px;
+            font-weight: bold;
+            box-sizing: border-box;
+            transition: all 0.15s ease;
+        }
 
-{% endfor %}
+        .category-btn:hover {
+            background: #cddcff;
+            transform: translateY(-2px);
+        }
 
-</ul>
+        @media (max-width: 768px) {
+
+            .category-btn {
+                font-size: 24px;
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💒 Wedding Inspirations</h1>
+
+    <div class="intro-card">
+
+        <p>
+            Browse inspiration galleries to help create
+            your perfect wedding day.
+        </p>
+
+    </div>
+
+    {% for category in categories %}
+
+        {% if category.items|length > 0 %}
+
+            <a
+                href="/weddings/inspirations/category/{{ category.id }}"
+                class="category-btn"
+            >
+                {{ category.name }}
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
