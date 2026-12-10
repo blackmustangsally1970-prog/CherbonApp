@@ -1,22 +1,59 @@
 <h1>Wedding Inspirations Admin</h1>
 
+<p>
+    Select an inspiration item to edit photos,
+    descriptions and settings.
+</p>
+
 {% for category in categories %}
 
+<div style="
+    border:1px solid #ddd;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:8px;
+">
+
     <h2>{{ category.name }}</h2>
+
+    {% if category.description %}
+        <p>{{ category.description }}</p>
+    {% endif %}
+
+    <p>
+        {{ category.items|length }} inspiration item(s)
+    </p>
 
     <ul>
 
     {% for item in category.items %}
 
-        <li>
+        <li style="margin-bottom:8px;">
 
-<a href="/weddings/inspirations/item/{{ item.id }}/edit">
-    {{ item.title }}
-</a>
+            <a href="/weddings/inspirations/item/{{ item.id }}/edit">
+                <strong>{{ item.title }}</strong>
+            </a>
+
+            {% if item.photos %}
+                ({{ item.photos|length }} photo(s))
+            {% else %}
+                (No photos)
+            {% endif %}
+
+            {% if item.featured %}
+                ⭐ Featured
+            {% endif %}
+
+            {% if not item.active %}
+                ❌ Inactive
+            {% endif %}
+
         </li>
 
     {% endfor %}
 
     </ul>
+
+</div>
 
 {% endfor %}
