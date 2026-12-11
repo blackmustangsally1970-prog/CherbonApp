@@ -181,21 +181,60 @@
 
         {% for category in categories %}
 
-        <div class="category-row">
+<div class="category-row">
 
-            <div class="category-name">
-                {{ category.name }}
-            </div>
+    <div class="category-name">
+        {{ category.name }}
+    </div>
 
-            {% if category.description %}
+    {% if category.description %}
 
-            <div class="category-description">
-                {{ category.description }}
-            </div>
+    <div class="category-description">
+        {{ category.description }}
+    </div>
 
-            {% endif %}
+    {% endif %}
 
-        </div>
+    <div style="margin-top:10px;">
+
+        {% if category.items|length == 0 %}
+
+        <form
+            method="POST"
+            action="/weddings/inspirations/category/{{ category.id }}/delete"
+        >
+
+            <button
+                type="submit"
+                onclick="return confirm(
+                    'Delete this category?'
+                );"
+                style="
+                    background:#c62828;
+                    color:white;
+                    border:none;
+                    padding:10px 16px;
+                    border-radius:8px;
+                    cursor:pointer;
+                "
+            >
+                Delete Category
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <span style="color:#666;">
+            Contains {{ category.items|length }}
+            inspiration item(s)
+        </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
         {% endfor %}
 

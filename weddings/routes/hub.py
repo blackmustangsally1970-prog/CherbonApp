@@ -1807,6 +1807,46 @@ https://cherbonapp.click/weddings/incoming-tc
 
 
 @hub_bp.route(
+    '/inspirations/category/<int:category_id>/delete',
+    methods=['POST']
+)
+@login_required
+def inspiration_category_delete(category_id):
+
+    category = (
+        InspirationCategory.query
+        .get_or_404(category_id)
+    )
+
+    if category.items:
+
+        flash(
+            'Category cannot be deleted because it contains inspiration items.',
+            'warning'
+        )
+
+        return redirect(
+            url_for(
+                'hub.inspiration_categories_manage'
+            )
+        )
+
+    db.session.delete(category)
+
+    db.session.commit()
+
+    flash(
+        'Category deleted.',
+        'success'
+    )
+
+    return redirect(
+        url_for(
+            'hub.inspiration_categories_manage'
+        )
+    )
+
+@hub_bp.route(
     '/inspirations/categories',
     methods=['GET', 'POST']
 )
