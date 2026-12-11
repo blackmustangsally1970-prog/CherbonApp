@@ -1847,6 +1847,11 @@ def inspiration_new():
         .all()
     )
 
+    selected_category = request.args.get(
+        'category_id',
+        type=int
+    )
+
     if request.method == 'POST':
 
         item = InspirationItem(
@@ -1879,9 +1884,9 @@ def inspiration_new():
 
     return render_template(
         'weddings/inspirations/new.html',
-        categories=categories
+        categories=categories,
+        selected_category=selected_category
     )
-
 
 @hub_bp.route('/inspirations')
 @login_required

@@ -128,6 +128,14 @@
 
     <h1>💒 {{ category.name }}</h1>
 
+<a
+    href="/weddings/inspirations/new?category_id={{ category.id }}"
+    class="nav-btn"
+>
+    ➕ Add Inspiration
+</a>
+
+
     {% for item in category.items %}
 
     <div class="item-card">
