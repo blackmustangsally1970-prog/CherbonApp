@@ -1805,6 +1805,53 @@ https://cherbonapp.click/weddings/incoming-tc
 # WEDDING INSPIRATIONS
 # ---------------------------------------------------------
 
+
+@hub_bp.route(
+    '/inspirations/categories',
+    methods=['GET', 'POST']
+)
+@login_required
+def inspiration_categories_manage():
+
+    if request.method == 'POST':
+
+        category = InspirationCategory(
+            name=request.form['name'],
+            description=request.form.get(
+                'description'
+            ),
+            active=True
+        )
+
+        db.session.add(category)
+        db.session.commit()
+
+        flash(
+            'Category created.',
+            'success'
+        )
+
+        return redirect(
+            url_for(
+                'hub.inspiration_categories_manage'
+            )
+        )
+
+    categories = (
+        InspirationCategory.query
+        .order_by(
+            InspirationCategory.display_order,
+            InspirationCategory.name
+        )
+        .all()
+    )
+
+    return render_template(
+        'weddings/inspirations/categories.html',
+        categories=categories
+    )
+
+
 @hub_bp.route(
     '/inspirations/item/<int:item_id>/delete',
     methods=['POST']
