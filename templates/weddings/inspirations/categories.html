@@ -1,50 +1,207 @@
-<h1>Manage Categories</h1>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<form method="POST">
+    <title>Manage Categories</title>
 
-    <p>
-        <label>Category Name</label><br>
-        <input
-            type="text"
-            name="name"
-            required
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            margin-bottom: 25px;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 12px;
+            background: #dce6ff;
+            border: 3px solid #4a6bff;
+            border-radius: 16px;
+            text-decoration: none;
+            text-align: center;
+            color: #002060;
+            font-size: 20px;
+            font-weight: 700;
+            box-sizing: border-box;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            background: #cddcff;
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #dce6ff;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type=text],
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px solid #dce6ff;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            background: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #3557f5;
+        }
+
+        .category-row {
+            background: #f8faff;
+            border: 1px solid #dce6ff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .category-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        .category-description {
+            color: #666;
+            margin-top: 6px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-nav">
+
+        <a
+            href="/weddings/inspirations/dashboard"
+            class="nav-btn"
         >
-    </p>
+            ← Inspirations Menu
+        </a>
 
-    <p>
-        <label>Description</label><br>
+    </div>
 
-        <textarea
-            name="description"
-            rows="4"
-        ></textarea>
-    </p>
+    <h1>📁 Manage Categories</h1>
 
-    <button type="submit">
-        Add Category
-    </button>
+    <div class="card">
 
-</form>
+        <form method="POST">
 
-<hr>
+            <p>
 
-<h2>Current Categories</h2>
+                <label>Category Name</label>
 
-<ul>
+                <input
+                    type="text"
+                    name="name"
+                    required
+                >
 
-{% for category in categories %}
+            </p>
 
-    <li>
+            <p>
 
-        {{ category.name }}
+                <label>Description</label>
 
-        {% if category.description %}
-            -
-            {{ category.description }}
-        {% endif %}
+                <textarea
+                    name="description"
+                    rows="4"
+                ></textarea>
 
-    </li>
+            </p>
 
-{% endfor %}
+            <button
+                type="submit"
+                class="save-btn"
+            >
+                ➕ Add Category
+            </button>
 
-</ul>
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Current Categories</h2>
+
+        {% for category in categories %}
+
+        <div class="category-row">
+
+            <div class="category-name">
+                {{ category.name }}
+            </div>
+
+            {% if category.description %}
+
+            <div class="category-description">
+                {{ category.description }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
