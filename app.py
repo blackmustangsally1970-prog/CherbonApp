@@ -2926,7 +2926,7 @@ def create_app():
             return "Access denied", 403
 
         if request.method == "POST":
-        print("***** PHOTO ROUTE HIT *****")
+            print("***** PHOTO ROUTE HIT *****")
 
             file = request.files.get("photo")
             notes = request.form.get("notes", "")
