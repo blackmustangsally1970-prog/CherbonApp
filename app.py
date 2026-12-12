@@ -7825,20 +7825,44 @@ def create_app():
     )
     def save_farrier_visit():
 
-        print(request.form)
+        from datetime import datetime
+
+        farrier_id = int(
+            request.form.get("farrier_id")
+        )
+
+        visit_date = datetime.strptime(
+            request.form.get("visit_date"),
+            "%Y-%m-%d"
+        ).date()
 
         horse_ids = request.form.getlist(
             "horse_ids"
         )
 
-        print(horse_ids)
+        for horse_id in horse_ids:
+
+            horse_id = int(horse_id)
+
+            db.session.add(
+                FarrierService(
+                    horse_id=horse_id,
+                    farrier_id=farrier_id,
+                    service_date=visit_date
+                )
+            )
+
+            horse = Horse.query.get(horse_id)
+
+            if horse:
+                horse.last_farrier_visit = visit_date
+
+        db.session.commit()
 
         return redirect(
             url_for(
                 "farrier_visit",
-                farrier_id=request.form.get(
-                    "farrier_id"
-                )
+                farrier_id=farrier_id
             )
         )
 

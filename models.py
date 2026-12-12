@@ -837,6 +837,10 @@ class Horse(db.Model):
         default=42
     )
 
+    last_farrier_visit = db.Column(
+        db.Date
+    )
+
 class Farrier(db.Model):
     __tablename__ = 'farriers'
 
