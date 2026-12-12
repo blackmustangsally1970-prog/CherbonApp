@@ -7787,7 +7787,37 @@ def create_app():
         
         return render_template("minus_balances.html", rows=final_output, date=date)
 
+    @app.route("/farrier_visit")
+    def farrier_visit():
 
+        farriers = Farrier.query.order_by(
+            Farrier.name
+        ).all()
+
+        farrier_id = request.args.get(
+            "farrier_id",
+            type=int
+        )
+
+        horses = []
+
+        if farrier_id:
+            horses = (
+                Horse.query
+                .filter_by(
+                    farrier_id=farrier_id
+                )
+                .order_by(Horse.horse)
+                .all()
+            )
+
+        return render_template(
+            "farrier_visit.html",
+            farriers=farriers,
+            horses=horses,
+            selected_farrier_id=farrier_id,
+            visit_date=date.today()
+        )
 
     @app.route("/manage_teachers")
     def manage_teachers_page():
