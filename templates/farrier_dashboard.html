@@ -111,6 +111,22 @@ h1 {
     font-weight: bold;
 }
 
+.small-btn {
+    padding: 10px 16px;
+    margin-right: 8px;
+    border-radius: 8px;
+    border: 2px solid #4a6bff;
+    background: #dce6ff;
+    color: #002060;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.small-btn:hover {
+    background: #cddcff;
+}
+
+
 select {
     padding: 12px;
     width: 350px;
@@ -134,15 +150,20 @@ select {
 
 <script>
 
-function toggleHistory(id) {
+function toggleHistory(id, btn) {
 
     const row = document.getElementById(id);
 
     if (row.style.display === "table-row") {
+
         row.style.display = "none";
-    }
-    else {
+        btn.innerHTML = "+";
+
+    } else {
+
         row.style.display = "table-row";
+        btn.innerHTML = "-";
+
     }
 }
 
@@ -195,29 +216,68 @@ function toggleHistory(id) {
 
     <div class="section-box">
 
+<form id="farrier-form">
+
+    <div style="margin-bottom:15px;">
+
+        <button type="button"
+                class="small-btn"
+                onclick="
+                    document
+                    .querySelectorAll('.horse-select')
+                    .forEach(cb => cb.checked = true);">
+            Select All
+        </button>
+
+        <button type="button"
+                class="small-btn"
+                onclick="
+                    document
+                    .querySelectorAll('.horse-select')
+                    .forEach(cb => cb.checked = false);">
+            Clear All
+        </button>
+
+        <button type="button"
+                class="small-btn">
+            Send To Farrier
+        </button>
+
+    </div>
+
         <table class="dashboard-table">
 
-            <tr>
-                <th></th>
-                <th>Horse</th>
-                <th>Type</th>
-                <th>Days</th>
-            </tr>
+<tr>
+    <th width="40">✓</th>
+    <th width="50"></th>
+    <th>Horse</th>
+    <th>Type</th>
+    <th>Days</th>
+</tr>
 
             {% for h in horses %}
 
-            <tr>
+<tr>
 
-                <td width="50">
+    <td>
 
-                    <button
-                        type="button"
-                        class="expand-btn"
-                        onclick="toggleHistory('history-{{ h.horse_id }}')">
-                        +
-                    </button>
+        <input type="checkbox"
+               class="horse-select"
+               name="horse_ids"
+               value="{{ h.horse_id }}">
 
-                </td>
+    </td>
+
+    <td>
+
+        <button
+            type="button"
+            class="expand-btn"
+            onclick="toggleHistory('history-{{ h.horse_id }}', this)">
+            +
+        </button>
+
+    </td>
 
                 <td>
                     {{ h.horse }}
@@ -262,7 +322,7 @@ function toggleHistory(id) {
             <tr id="history-{{ h.horse_id }}"
                 class="history-row">
 
-                <td colspan="4"
+                <td colspan="5"
                     class="history-cell">
 
                     {% for visit in h.history %}
@@ -280,6 +340,7 @@ function toggleHistory(id) {
             {% endfor %}
 
         </table>
+        </form>
 
     </div>
 
