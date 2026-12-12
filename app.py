@@ -7819,6 +7819,18 @@ def create_app():
             visit_date=date.today()
         )
 
+    @app.route(
+        "/save_farrier_visit",
+        methods=["POST"]
+    )
+    def save_farrier_visit():
+
+        print(request.form)
+
+        return redirect(
+            url_for("farrier_visit")
+        )
+
     @app.route("/manage_teachers")
     def manage_teachers_page():
         rows = db.session.query(Teacher).order_by(Teacher.teacher).all()

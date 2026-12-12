@@ -190,10 +190,64 @@ input[type="date"] {
 
         {% for h in horses %}
 
-            <div class="horse-row">
-                🐴 {{ h.horse }}
-            </div>
+<form method="POST"
+      action="{{ url_for('save_farrier_visit') }}">
 
+    <input type="hidden"
+           name="farrier_id"
+           value="{{ selected_farrier_id }}">
+
+    <input type="hidden"
+           name="visit_date"
+           value="{{ visit_date }}">
+
+    <div style="margin-bottom:15px;">
+
+        <button type="button"
+                onclick="
+                    document
+                    .querySelectorAll('.horse-check')
+                    .forEach(cb => cb.checked = true);">
+            Select All
+        </button>
+
+        <button type="button"
+                onclick="
+                    document
+                    .querySelectorAll('.horse-check')
+                    .forEach(cb => cb.checked = false);">
+            Clear All
+        </button>
+
+    </div>
+
+    {% for h in horses %}
+
+    <div class="horse-row">
+
+        <label style="font-size:18px;">
+
+            <input type="checkbox"
+                   class="horse-check"
+                   name="horse_ids"
+                   value="{{ h.horse_id }}">
+
+            🐴 {{ h.horse }}
+
+        </label>
+
+    </div>
+
+    {% endfor %}
+
+    <br>
+
+    <button class="nav-btn"
+            type="submit">
+        ✅ Save Visit
+    </button>
+
+</form>
         {% endfor %}
 
     </div>
