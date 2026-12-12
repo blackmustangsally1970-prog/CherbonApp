@@ -41,6 +41,8 @@ from models import (
     CourseFormSubmission,
     DisclaimerState,
     DailyEvent,
+    Farrier,
+    FarrierService,
     GeneralEnquirySubmission,
     GroupPricing,
     Horse,

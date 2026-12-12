@@ -787,10 +787,73 @@ class TeacherTime(db.Model):
 
 class Horse(db.Model):
     __tablename__ = 'horses'
-    horse_id = db.Column(db.Integer, primary_key=True)
-    horse = db.Column(db.Text)
-    orderpdk = db.Column(db.Integer)   # ⭐ ADD THIS
 
+    horse_id = db.Column(db.Integer, primary_key=True)
+
+    horse = db.Column(db.Text, nullable=False)
+    orderpdk = db.Column(db.Integer)
+
+    # Farrier
+    shoeing_type = db.Column(db.String(100))
+
+    farrier_id = db.Column(
+        db.Integer,
+        db.ForeignKey('farriers.farrier_id')
+    )
+
+    farrier_interval_days = db.Column(
+        db.Integer,
+        default=42,
+        nullable=False
+    )
+
+    active = db.Column(
+        db.Boolean,
+        default=True,
+        nullable=False
+    )
+
+    sms_last_sent = db.Column(db.Date)
+
+    notes = db.Column(db.Text)
+
+    farrier = db.relationship(
+        'Farrier',
+        backref='horses'
+    )
+
+class Farrier(db.Model):
+    __tablename__ = 'farriers'
+
+    farrier_id = db.Column(db.Integer, primary_key=True)
+
+    name = db.Column(db.String(100))
+    mobile = db.Column(db.String(50))
+
+    active = db.Column(db.Boolean, default=True)
+
+class FarrierService(db.Model):
+    __tablename__ = 'farrier_services'
+
+    service_id = db.Column(db.Integer, primary_key=True)
+
+    horse_id = db.Column(
+        db.Integer,
+        db.ForeignKey('horses.horse_id'),
+        nullable=False
+    )
+
+    farrier_id = db.Column(
+        db.Integer,
+        db.ForeignKey('farriers.farrier_id')
+    )
+
+    service_date = db.Column(db.Date, nullable=False)
+
+    shoeing_type = db.Column(db.String(100))
+
+    invoice_no = db.Column(db.String(50))
+    notes = db.Column(db.Text)
 
 class Teacher(db.Model):
     __tablename__ = 'teachers'
