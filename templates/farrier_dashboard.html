@@ -1,39 +1,291 @@
-<h1>Farrier Dashboard</h1>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<form method="GET">
+<title>Farrier Dashboard</title>
 
-    <select name="farrier_id"
-            onchange="this.form.submit()">
+<style>
 
-        <option value="">
-            -- Select Farrier --
-        </option>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 15px;
+}
 
-        {% for f in farriers %}
-        <option value="{{ f.farrier_id }}"
-            {% if selected_farrier_id == f.farrier_id %}
-            selected
-            {% endif %}>
-            {{ f.name }}
-        </option>
-        {% endfor %}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
 
-    </select>
+h1 {
+    color: #0d47a1;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-</form>
+.section-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 2px solid #dce6ff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
 
-<table border="1">
+.section-title {
+    color: #0d47a1;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
 
-    <tr>
-        <th>Horse</th>
-        <th>Last Visit</th>
-    </tr>
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #dce6ff;
+    border: 3px solid #4a6bff;
+    border-radius: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: #002060;
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
 
-    {% for h in horses %}
-    <tr>
-        <td>{{ h.horse }}</td>
-        <td>{{ h.last_farrier_visit }}</td>
-    </tr>
-    {% endfor %}
+.nav-btn:hover {
+    background: #cddcff;
+}
 
-</table>
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-table th {
+    background: #dce6ff;
+    color: #002060;
+    padding: 12px;
+    text-align: left;
+}
+
+.dashboard-table td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.expand-btn {
+    cursor: pointer;
+    font-weight: bold;
+    color: #0d47a1;
+    font-size: 20px;
+    border: none;
+    background: none;
+}
+
+.history-row {
+    display: none;
+    background: #f9fbff;
+}
+
+.history-cell {
+    padding: 15px 30px;
+}
+
+.green {
+    color: green;
+    font-weight: bold;
+}
+
+.orange {
+    color: darkorange;
+    font-weight: bold;
+}
+
+.red {
+    color: red;
+    font-weight: bold;
+}
+
+select {
+    padding: 12px;
+    width: 350px;
+    max-width: 100%;
+    font-size: 16px;
+}
+
+@media (max-width:768px){
+
+    .dashboard-table {
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+<script>
+
+function toggleHistory(id) {
+
+    const row = document.getElementById(id);
+
+    if (row.style.display === "table-row") {
+        row.style.display = "none";
+    }
+    else {
+        row.style.display = "table-row";
+    }
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐴 Farrier Dashboard</h1>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-btn">
+        🏠 Main Menu
+    </a>
+
+    <div class="section-box">
+
+        <h2 class="section-title">
+            Select Farrier
+        </h2>
+
+        <form method="GET">
+
+            <select name="farrier_id"
+                    onchange="this.form.submit()">
+
+                <option value="">
+                    -- Select Farrier --
+                </option>
+
+                {% for f in farriers %}
+                <option value="{{ f.farrier_id }}"
+                    {% if selected_farrier_id == f.farrier_id %}
+                    selected
+                    {% endif %}>
+                    {{ f.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+    </div>
+
+    {% if horses %}
+
+    <div class="section-box">
+
+        <table class="dashboard-table">
+
+            <tr>
+                <th></th>
+                <th>Horse</th>
+                <th>Type</th>
+                <th>Days</th>
+            </tr>
+
+            {% for h in horses %}
+
+            <tr>
+
+                <td width="50">
+
+                    <button
+                        type="button"
+                        class="expand-btn"
+                        onclick="toggleHistory('history-{{ h.horse_id }}')">
+                        +
+                    </button>
+
+                </td>
+
+                <td>
+                    {{ h.horse }}
+                </td>
+
+                <td>
+                    {% if h.shoeing_type %}
+                        {{ h.shoeing_type.description }}
+                    {% endif %}
+                </td>
+
+                <td>
+
+                    {% if h.days_since is none %}
+
+                        -
+
+                    {% elif h.days_since < h.farrier_interval_days %}
+
+                        <span class="green">
+                            {{ h.days_since }}
+                        </span>
+
+                    {% elif h.days_since <= h.farrier_interval_days + 7 %}
+
+                        <span class="orange">
+                            {{ h.days_since }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="red">
+                            {{ h.days_since }}
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr id="history-{{ h.horse_id }}"
+                class="history-row">
+
+                <td colspan="4"
+                    class="history-cell">
+
+                    {% for visit in h.history %}
+
+                        <div>
+                            {{ visit.service_date.strftime("%d-%b-%Y") }}
+                        </div>
+
+                    {% endfor %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
