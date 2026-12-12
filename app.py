@@ -7821,19 +7821,26 @@ def create_app():
             farriers=farriers
         )
 
+
     @app.route("/horses", methods=["POST"])
     def add_horse():
         horse = request.form.get("horse", "").strip()
         orderpdk = request.form.get("orderpdk", "").strip()
         age = request.form.get("age")
         sex = request.form.get("sex", "").strip()
-        horse.farrier_id = request.form.get("farrier_id") or None
 
-        db.session.add(Horse(horse=horse, orderpdk=orderpdk, age=age, sex=sex))
+        db.session.add(
+            Horse(
+                horse=horse,
+                orderpdk=orderpdk,
+                age=age,
+                sex=sex
+            )
+        )
+
         db.session.commit()
+
         return redirect(url_for("manage_horses_page"))
-
-
 
     @app.route('/course_reference')
     def course_reference():

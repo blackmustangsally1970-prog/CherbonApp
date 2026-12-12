@@ -5,7 +5,12 @@
     <title>Edit Horse</title>
 
     <style>
-        body { font-family: sans-serif; margin: 20px; }
+
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            max-width: 800px;
+        }
 
         .menu-btn-small {
             display: inline-block;
@@ -18,45 +23,134 @@
             text-decoration: none;
             margin-right: 12px;
         }
+
         .menu-btn-small:hover {
             background: #ddd;
         }
 
-        input[type="text"], input[type="number"] { width: 200px; }
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 320px;
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 80px;
+        }
+
+        .save-btn {
+            padding: 10px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
     </style>
 </head>
 
 <body>
 
 <div style="margin-bottom:12px;">
-    <a href="{{ url_for('manage_horses_page') }}" class="menu-btn-small">← Back to Horses</a>
+    <a href="{{ url_for('manage_horses_page') }}"
+       class="menu-btn-small">
+        ← Back to Horses
+    </a>
 </div>
 
 <h1>Edit Horse: {{ horse.horse }}</h1>
 
-<form method="POST" action="{{ url_for('edit_horse_save', hid=horse.horse_id) }}">
+<form method="POST"
+      action="{{ url_for('edit_horse_save',
+                         hid=horse.horse_id) }}">
 
     <p>
-        <label>Name:</label><br>
-        <input type="text" name="horse" value="{{ horse.horse }}" required>
+        <label>Name</label><br>
+        <input type="text"
+               name="horse"
+               value="{{ horse.horse }}"
+               required>
     </p>
 
     <p>
-        <label>OrderPDK:</label><br>
-        <input type="text" name="orderpdk" value="{{ horse.orderpdk }}">
+        <label>Order PDK</label><br>
+        <input type="text"
+               name="orderpdk"
+               value="{{ horse.orderpdk or '' }}">
     </p>
 
     <p>
-        <label>Age:</label><br>
-        <input type="number" name="age" value="{{ horse.age }}">
+        <label>Age</label><br>
+        <input type="number"
+               name="age"
+               value="{{ horse.age or '' }}">
     </p>
 
     <p>
-        <label>Sex:</label><br>
-        <input type="text" name="sex" value="{{ horse.sex }}">
+        <label>Sex</label><br>
+        <input type="text"
+               name="sex"
+               value="{{ horse.sex or '' }}">
     </p>
 
-    <button type="submit">Save Changes</button>
+    <hr>
+
+    <h2>Farrier Details</h2>
+
+    <p>
+        <label>Farrier</label><br>
+
+        <select name="farrier_id">
+
+            <option value="">
+                -- Select Farrier --
+            </option>
+
+            {% for f in farriers %}
+            <option value="{{ f.farrier_id }}"
+                {% if horse.farrier_id == f.farrier_id %}
+                    selected
+                {% endif %}>
+                {{ f.name }}
+            </option>
+            {% endfor %}
+
+        </select>
+    </p>
+
+    <p>
+        <label>Shoeing Type</label><br>
+
+        <input type="text"
+               name="shoeing_type"
+               value="{{ horse.shoeing_type or '' }}"
+               placeholder="Full, Half, Trim, NB etc">
+    </p>
+
+    <p>
+        <label>Farrier Interval (Days)</label><br>
+
+        <input type="number"
+               name="farrier_interval_days"
+               value="{{ horse.farrier_interval_days or 42 }}">
+    </p>
+
+    <p>
+        <label>Notes</label><br>
+
+        <textarea name="notes">{{ horse.notes or '' }}</textarea>
+    </p>
+
+    <button type="submit"
+            class="save-btn">
+        Save Changes
+    </button>
 
 </form>
 

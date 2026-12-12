@@ -796,6 +796,8 @@ class Horse(db.Model):
     # Farrier
     shoeing_type = db.Column(db.String(100))
 
+    last_farrier_visit = db.Column(db.Date)
+
     farrier_id = db.Column(
         db.Integer,
         db.ForeignKey('farriers.farrier_id')
