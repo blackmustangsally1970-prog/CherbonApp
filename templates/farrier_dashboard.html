@@ -1,0 +1,39 @@
+<h1>Farrier Dashboard</h1>
+
+<form method="GET">
+
+    <select name="farrier_id"
+            onchange="this.form.submit()">
+
+        <option value="">
+            -- Select Farrier --
+        </option>
+
+        {% for f in farriers %}
+        <option value="{{ f.farrier_id }}"
+            {% if selected_farrier_id == f.farrier_id %}
+            selected
+            {% endif %}>
+            {{ f.name }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+</form>
+
+<table border="1">
+
+    <tr>
+        <th>Horse</th>
+        <th>Last Visit</th>
+    </tr>
+
+    {% for h in horses %}
+    <tr>
+        <td>{{ h.horse }}</td>
+        <td>{{ h.last_farrier_visit }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
