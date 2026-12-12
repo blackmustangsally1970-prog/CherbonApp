@@ -7813,7 +7813,13 @@ def create_app():
     @app.route("/manage_horses")
     def manage_horses_page():
         rows = db.session.query(Horse).order_by(Horse.orderpdk).all()
-        return render_template("manage_horses.html", horses=rows)
+        farriers = Farrier.query.order_by(Farrier.name).all()
+
+        return render_template(
+            "manage_horses.html",
+            horses=rows,
+            farriers=farriers
+        )
 
     @app.route("/horses", methods=["POST"])
     def add_horse():
@@ -7821,6 +7827,7 @@ def create_app():
         orderpdk = request.form.get("orderpdk", "").strip()
         age = request.form.get("age")
         sex = request.form.get("sex", "").strip()
+        horse.farrier_id = request.form.get("farrier_id") or None
 
         db.session.add(Horse(horse=horse, orderpdk=orderpdk, age=age, sex=sex))
         db.session.commit()

@@ -68,6 +68,7 @@
         <th>OrderPDK</th>
         <th>Age</th>
         <th>Sex</th>
+        <th>Farrier</th>
         <th>Save</th>
         <th>Edit</th>
         <th>Delete</th>
@@ -82,6 +83,19 @@
             <td><input type="text" name="sex" value="{{ h.sex }}"></td>
             <td><button type="submit">Save</button></td>
         </form>
+
+<td>
+    <select name="farrier_id">
+        <option value="">-- Select --</option>
+
+        {% for f in farriers %}
+        <option value="{{ f.farrier_id }}"
+            {% if h.farrier_id == f.farrier_id %}selected{% endif %}>
+            {{ f.name }}
+        </option>
+        {% endfor %}
+    </select>
+</td>
 
         <td>
             <a href="{{ url_for('edit_horse_page', hid=h.horse_id) }}">Edit</a>
