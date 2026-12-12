@@ -877,7 +877,7 @@ class FarrierService(db.Model):
 
     shoeing_type = db.Column(db.String(100))
 
-    invoice_no = db.Column(db.String(50))
+    invoice_number = db.Column(db.String(50))
     notes = db.Column(db.Text)
 
 class Teacher(db.Model):
