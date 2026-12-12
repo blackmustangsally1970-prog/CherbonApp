@@ -7811,6 +7811,26 @@ def create_app():
         return redirect(url_for("manage_teachers_page"))
 
 
+    @app.route(
+        "/shoeing_types/update/<int:sid>",
+        methods=["POST"]
+    )
+    def update_shoeing_type(sid):
+
+        row = ShoeingType.query.get_or_404(sid)
+
+        row.description = request.form.get(
+            "description"
+        )
+
+        row.active = "active" in request.form
+
+        db.session.commit()
+
+        return redirect(
+            url_for("manage_shoeing_types")
+        )
+
     @app.route("/manage_shoeing_types")
     def manage_shoeing_types():
         shoeing_types = ShoeingType.query.order_by(
