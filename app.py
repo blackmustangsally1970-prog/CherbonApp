@@ -7813,6 +7813,28 @@ def create_app():
                 .all()
             )
 
+            for horse in horses:
+
+                if horse.last_farrier_visit:
+                    horse.days_since = (
+                        date.today()
+                        - horse.last_farrier_visit
+                    ).days
+                else:
+                    horse.days_since = None
+
+                horse.history = (
+                    FarrierService.query
+                    .filter_by(
+                        horse_id=horse.horse_id
+                    )
+                    .order_by(
+                        FarrierService.service_date.desc()
+                    )
+                    .limit(6)
+                    .all()
+                )
+
         return render_template(
             "farrier_dashboard.html",
             farriers=farriers,
