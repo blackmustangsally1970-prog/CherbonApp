@@ -785,43 +785,56 @@ class TeacherTime(db.Model):
     weekday = db.Column(db.Integer, nullable=False, index=True)         # 0=Mon … 6=Sun
     time = db.Column(db.String(16), nullable=False)                     # "08:00"
 
+
+class ShoeingType(db.Model):
+    __tablename__ = "shoeing_types"
+
+    shoeing_type_id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    description = db.Column(
+        db.String(100),
+        nullable=False,
+        unique=True
+    )
+
+    active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    horses = db.relationship(
+        "Horse",
+        backref="shoeing_type",
+        lazy=True
+    )
+
 class Horse(db.Model):
     __tablename__ = 'horses'
 
     horse_id = db.Column(db.Integer, primary_key=True)
 
-    horse = db.Column(db.Text, nullable=False)
+    horse = db.Column(db.Text)
     orderpdk = db.Column(db.Integer)
 
-    # Farrier
-    shoeing_type = db.Column(db.String(100))
-
-    last_farrier_visit = db.Column(db.Date)
+    age = db.Column(db.Integer)
+    sex = db.Column(db.String(20))
 
     farrier_id = db.Column(
         db.Integer,
         db.ForeignKey('farriers.farrier_id')
     )
 
+    shoeing_type_id = db.Column(
+        db.Integer,
+        db.ForeignKey('shoeing_types.shoeing_type_id')
+    )
+
     farrier_interval_days = db.Column(
         db.Integer,
-        default=42,
-        nullable=False
-    )
-
-    active = db.Column(
-        db.Boolean,
-        default=True,
-        nullable=False
-    )
-
-    sms_last_sent = db.Column(db.Date)
-
-    notes = db.Column(db.Text)
-
-    farrier = db.relationship(
-        'Farrier',
-        backref='horses'
+        default=42
     )
 
 class Farrier(db.Model):
@@ -833,6 +846,12 @@ class Farrier(db.Model):
     mobile = db.Column(db.String(50))
 
     active = db.Column(db.Boolean, default=True)
+
+    horses = db.relationship(
+        "Horse",
+        backref="farrier",
+        lazy=True
+    )
 
 class FarrierService(db.Model):
     __tablename__ = 'farrier_services'

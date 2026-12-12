@@ -155,56 +155,22 @@
 
             <td>
                 <select class="shoeing-col"
-                        name="shoeing_type">
+                        name="shoeing_type_id">
 
                     <option value="">-- Select --</option>
 
-                    <option value="Trim"
-                        {% if h.shoeing_type == 'Trim' %}selected{% endif %}>
-                        Trim
-                    </option>
 
-                    <option value="Half"
-                        {% if h.shoeing_type == 'Half' %}selected{% endif %}>
-                        Half
-                    </option>
+{% for st in shoeing_types %}
+<option value="{{ st.shoeing_type_id }}"
+    {% if h.shoeing_type_id == st.shoeing_type_id %}
+    selected
+    {% endif %}>
+    {{ st.description }}
+</option>
 
-                    <option value="Full"
-                        {% if h.shoeing_type == 'Full' %}selected{% endif %}>
-                        Full
-                    </option>
+{% endfor %}               
+</select>
 
-                    <option value="Half Big Shoes"
-                        {% if h.shoeing_type == 'Half Big Shoes' %}selected{% endif %}>
-                        Half Big Shoes
-                    </option>
-
-                    <option value="Half NB"
-                        {% if h.shoeing_type == 'Half NB' %}selected{% endif %}>
-                        Half NB
-                    </option>
-
-                    <option value="Full NB"
-                        {% if h.shoeing_type == 'Full NB' %}selected{% endif %}>
-                        Full NB
-                    </option>
-
-                    <option value="NB 0.5"
-                        {% if h.shoeing_type == 'NB 0.5' %}selected{% endif %}>
-                        NB 0.5
-                    </option>
-
-                    <option value="NB & Pads"
-                        {% if h.shoeing_type == 'NB & Pads' %}selected{% endif %}>
-                        NB & Pads
-                    </option>
-
-                    <option value="Egg Bars & Roll Toe"
-                        {% if h.shoeing_type == 'Egg Bars & Roll Toe' %}selected{% endif %}>
-                        Egg Bars & Roll Toe
-                    </option>
-
-                </select>
             </td>
 
             <td>

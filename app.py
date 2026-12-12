@@ -54,6 +54,7 @@ from models import (
     LessonInvite,
     LessonTeacherTag,
     Receipt,
+    ShoeingType
     SmsLog,
     Teacher,
     TeacherBlock,
@@ -7813,12 +7814,20 @@ def create_app():
     @app.route("/manage_horses")
     def manage_horses_page():
         rows = db.session.query(Horse).order_by(Horse.orderpdk).all()
-        farriers = Farrier.query.order_by(Farrier.name).all()
+
+        farriers = Farrier.query.order_by(
+            Farrier.name
+        ).all()
+
+        shoeing_types = ShoeingType.query.order_by(
+            ShoeingType.description
+        ).all()
 
         return render_template(
             "manage_horses.html",
             horses=rows,
-            farriers=farriers
+            farriers=farriers,
+            shoeing_types=shoeing_types
         )
 
 
