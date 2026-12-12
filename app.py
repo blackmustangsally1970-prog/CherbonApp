@@ -7822,6 +7822,27 @@ def create_app():
             shoeing_types=shoeing_types
         )
 
+    @app.route("/shoeing_types/add", methods=["POST"])
+    def add_shoeing_type():
+        description = request.form.get(
+            "description",
+            ""
+        ).strip()
+
+        if description:
+            db.session.add(
+                ShoeingType(
+                    description=description
+                )
+            )
+
+            db.session.commit()
+
+        return redirect(
+            url_for("manage_shoeing_types")
+        )
+
+
     @app.route("/manage_horses")
     def manage_horses_page():
         rows = db.session.query(Horse).order_by(Horse.orderpdk).all()
