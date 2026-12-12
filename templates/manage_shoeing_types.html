@@ -1,0 +1,17 @@
+<h1>Manage Shoeing Types</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Active</th>
+    </tr>
+
+    {% for st in shoeing_types %}
+    <tr>
+        <td>{{ st.shoeing_type_id }}</td>
+        <td>{{ st.description }}</td>
+        <td>{{ st.active }}</td>
+    </tr>
+    {% endfor %}
+</table>

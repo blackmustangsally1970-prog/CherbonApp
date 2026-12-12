@@ -7811,6 +7811,17 @@ def create_app():
         return redirect(url_for("manage_teachers_page"))
 
 
+    @app.route("/manage_shoeing_types")
+    def manage_shoeing_types():
+        shoeing_types = ShoeingType.query.order_by(
+            ShoeingType.description
+        ).all()
+
+        return render_template(
+            "manage_shoeing_types.html",
+            shoeing_types=shoeing_types
+        )
+
     @app.route("/manage_horses")
     def manage_horses_page():
         rows = db.session.query(Horse).order_by(Horse.orderpdk).all()
