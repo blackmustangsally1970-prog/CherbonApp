@@ -54,7 +54,7 @@ from models import (
     LessonInvite,
     LessonTeacherTag,
     Receipt,
-    ShoeingType
+    ShoeingType,
     SmsLog,
     Teacher,
     TeacherBlock,
