@@ -5,35 +5,70 @@
     <title>Manage Horses</title>
 
     <style>
-        body { font-family: sans-serif; margin: 20px; }
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
 
-.action-btn {
-    display: inline-block;
-    padding: 12px 20px;
-    margin: 0 8px 12px 0;
-    background: linear-gradient(135deg, #2a7ae2, #1f5fc4);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: 700;
-    border: none;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-    transition: all 0.15s ease;
-}
+        .action-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 0 8px 12px 0;
+            background: linear-gradient(135deg, #2a7ae2, #1f5fc4);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            transition: all 0.15s ease;
+        }
 
-.action-btn:hover {
-    background: linear-gradient(135deg, #3a89ef, #2a7ae2);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(0,0,0,0.20);
-    color: #fff;
-    text-decoration: none;
-}
-        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
-        th, td { border: 1px solid #ccc; padding: 8px; font-size: 14px; }
-        th { background: #f2f2f2; }
-        input[type="text"], input[type="number"] { width: 120px; }
-        form { margin: 0; }
+        .action-btn:hover {
+            background: linear-gradient(135deg, #3a89ef, #2a7ae2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.20);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .name-col {
+            width: 180px;
+        }
+
+        .tiny-col {
+            width: 60px;
+        }
+
+        .farrier-col {
+            width: 100px;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        button {
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -51,21 +86,21 @@
     📅 View Lessons by Date
 </a>
 
-
 <h1>Manage Horses</h1>
 
 <form method="POST" action="{{ url_for('add_horse') }}">
     <input type="text" name="horse" placeholder="Horse name" required>
-    <input type="text" name="orderpdk" placeholder="Order PDK">
-    <input type="number" name="age" placeholder="Age">
-    <input type="text" name="sex" placeholder="Sex">
+    <input class="tiny-col" type="text" name="orderpdk" placeholder="PDK">
+    <input class="tiny-col" type="number" name="age" placeholder="Age">
+    <input class="tiny-col" type="text" name="sex" placeholder="Sex">
     <button type="submit">Add Horse</button>
 </form>
 
 <table>
+
     <tr>
         <th>Name</th>
-        <th>OrderPDK</th>
+        <th>PDK</th>
         <th>Age</th>
         <th>Sex</th>
         <th>Farrier</th>
@@ -75,39 +110,93 @@
     </tr>
 
     {% for h in horses %}
+
     <tr>
-        <form method="POST" action="{{ url_for('update_horse_inline', hid=h.horse_id) }}">
-            <td><input type="text" name="horse" value="{{ h.horse }}"></td>
-            <td><input type="text" name="orderpdk" value="{{ h.orderpdk }}"></td>
-            <td><input type="number" name="age" value="{{ h.age }}"></td>
-            <td><input type="text" name="sex" value="{{ h.sex }}"></td>
-            <td><button type="submit">Save</button></td>
+
+        <form method="POST"
+              action="{{ url_for('update_horse_inline', hid=h.horse_id) }}">
+
+            <td>
+                <input
+                    class="name-col"
+                    type="text"
+                    name="horse"
+                    value="{{ h.horse }}">
+            </td>
+
+            <td>
+                <input
+                    class="tiny-col"
+                    type="text"
+                    name="orderpdk"
+                    value="{{ h.orderpdk }}">
+            </td>
+
+            <td>
+                <input
+                    class="tiny-col"
+                    type="number"
+                    name="age"
+                    value="{{ h.age }}">
+            </td>
+
+            <td>
+                <input
+                    class="tiny-col"
+                    type="text"
+                    name="sex"
+                    value="{{ h.sex }}">
+            </td>
+
+            <td>
+                <select
+                    class="farrier-col"
+                    name="farrier_id">
+
+                    <option value="">--</option>
+
+                    {% for f in farriers %}
+                    <option
+                        value="{{ f.farrier_id }}"
+                        {% if h.farrier_id == f.farrier_id %}
+                        selected
+                        {% endif %}>
+                        {{ f.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </td>
+
+            <td>
+                <button type="submit">
+                    Save
+                </button>
+            </td>
+
         </form>
 
-<td>
-    <select name="farrier_id">
-        <option value="">-- Select --</option>
-
-        {% for f in farriers %}
-        <option value="{{ f.farrier_id }}"
-            {% if h.farrier_id == f.farrier_id %}selected{% endif %}>
-            {{ f.name }}
-        </option>
-        {% endfor %}
-    </select>
-</td>
-
         <td>
-            <a href="{{ url_for('edit_horse_page', hid=h.horse_id) }}">Edit</a>
+            <a href="{{ url_for('edit_horse_page', hid=h.horse_id) }}">
+                Edit
+            </a>
         </td>
 
         <td>
-            <form method="POST" action="{{ url_for('delete_horse', hid=h.horse_id) }}">
-                <button type="submit" onclick="return confirm('Delete horse?')">Delete</button>
+            <form method="POST"
+                  action="{{ url_for('delete_horse', hid=h.horse_id) }}">
+                <button
+                    type="submit"
+                    onclick="return confirm('Delete horse?')">
+                    Delete
+                </button>
             </form>
         </td>
+
     </tr>
+
     {% endfor %}
+
 </table>
 
 </body>
