@@ -7976,12 +7976,37 @@ def create_app():
     @app.route("/horses/update/<int:hid>", methods=["POST"])
     def update_horse_inline(hid):
         row = db.session.query(Horse).get(hid)
+
         if row:
             row.horse = request.form.get("horse")
-            row.orderpdk = request.form.get("orderpdk")
-            row.age = request.form.get("age")
-            row.sex = request.form.get("sex")
+
+            orderpdk = request.form.get("orderpdk")
+            row.orderpdk = int(orderpdk) if orderpdk else None
+
+            age = request.form.get("age")
+            row.age = int(age) if age else None
+
+            sex = request.form.get("sex")
+            row.sex = sex if sex else None
+
+            row.farrier_id = (
+                request.form.get("farrier_id") or None
+            )
+
+            row.shoeing_type_id = (
+                request.form.get("shoeing_type_id") or None
+            )
+
+            interval = request.form.get(
+                "farrier_interval_days"
+            )
+
+            row.farrier_interval_days = (
+                int(interval) if interval else 42
+            )
+
             db.session.commit()
+
         return redirect(url_for("manage_horses_page"))
 
     @app.route("/horses/edit/<int:hid>")
