@@ -1,34 +1,201 @@
-<h1>Manage Shoeing Types</h1>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-<h2>Add Shoeing Type</h2>
+    <title>Manage Shoeing Types</title>
 
-<form method="POST"
-      action="{{ url_for('add_shoeing_type') }}">
+    <style>
 
-    <input type="text"
-           name="description"
-           placeholder="Shoeing Type"
-           required>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 20px;
+        }
 
-    <button type="submit">
-        Add
-    </button>
+        h1 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 25px;
+        }
 
-</form>
+        .menu-btn {
+            display: inline-block;
+            padding: 14px 22px;
+            background: #dce6ff;
+            border: 3px solid #4a6bff;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #002060;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
 
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
 
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Description</th>
-        <th>Active</th>
-    </tr>
+        .add-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-    {% for st in shoeing_types %}
-    <tr>
-        <td>{{ st.shoeing_type_id }}</td>
-        <td>{{ st.description }}</td>
-        <td>{{ st.active }}</td>
-    </tr>
-    {% endfor %}
-</table>
+        .add-form input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .add-form button,
+        .save-btn {
+            background: #4a6bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn:hover,
+        .add-form button:hover {
+            background: #3555e6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #dce6ff;
+            color: #002060;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .active-cell {
+            text-align: center;
+            width: 100px;
+        }
+
+        .save-cell {
+            width: 120px;
+        }
+
+        @media (max-width: 768px) {
+
+            table,
+            thead,
+            tbody,
+            tr,
+            td,
+            th {
+                font-size: 14px;
+            }
+
+            .add-form {
+                flex-direction: column;
+            }
+
+            .add-form input {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<a href="{{ url_for('admin_dashboard') }}"
+   class="menu-btn">
+    ← Admin Menu
+</a>
+
+<h1>🐴 Manage Shoeing Types</h1>
+
+<div class="card">
+
+    <h2>Add Shoeing Type</h2>
+
+    <form class="add-form"
+          method="POST"
+          action="{{ url_for('add_shoeing_type') }}">
+
+        <input type="text"
+               name="description"
+               placeholder="Enter new shoeing type"
+               required>
+
+        <button type="submit">
+            Add Type
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <table>
+
+        <tr>
+            <th>Description</th>
+            <th class="active-cell">Active</th>
+            <th class="save-cell">Save</th>
+        </tr>
+
+        {% for st in shoeing_types %}
+
+        <tr>
+
+            <form method="POST"
+                  action="{{ url_for('update_shoeing_type',
+                                     sid=st.shoeing_type_id) }}">
+
+                <td>
+                    <input type="text"
+                           name="description"
+                           value="{{ st.description }}">
+                </td>
+
+                <td class="active-cell">
+                    <input type="checkbox"
+                           name="active"
+                           {% if st.active %}checked{% endif %}>
+                </td>
+
+                <td class="save-cell">
+                    <button class="save-btn"
+                            type="submit">
+                        Save
+                    </button>
+                </td>
+
+            </form>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
