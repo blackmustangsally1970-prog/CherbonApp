@@ -7827,8 +7827,19 @@ def create_app():
 
         print(request.form)
 
+        horse_ids = request.form.getlist(
+            "horse_ids"
+        )
+
+        print(horse_ids)
+
         return redirect(
-            url_for("farrier_visit")
+            url_for(
+                "farrier_visit",
+                farrier_id=request.form.get(
+                    "farrier_id"
+                )
+            )
         )
 
     @app.route("/manage_teachers")

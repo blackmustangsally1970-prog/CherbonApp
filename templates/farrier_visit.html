@@ -171,8 +171,10 @@ input[type="date"] {
                     Visit Date
                 </label>
 
-                <input type="date"
-                       value="{{ visit_date }}">
+<input type="date"
+       name="visit_date"
+       value="{{ visit_date }}">
+
 
             </div>
 
@@ -180,89 +182,86 @@ input[type="date"] {
 
     </div>
 
-    {% if horses %}
+{% if horses %}
 
-    <div class="section-box">
+<div class="section-box">
 
-        <h2 class="section-title">
-            Horses Assigned To This Farrier
-        </h2>
+    <h2 class="section-title">
+        Horses Assigned To This Farrier
+    </h2>
+
+    <form method="POST"
+          action="{{ url_for('save_farrier_visit') }}">
+
+        <input type="hidden"
+               name="farrier_id"
+               value="{{ selected_farrier_id }}">
+
+        <input type="hidden"
+               name="visit_date"
+               value="{{ visit_date }}">
+
+        <div style="margin-bottom:15px;">
+
+            <button type="button"
+                    onclick="
+                        document
+                        .querySelectorAll('.horse-check')
+                        .forEach(cb => cb.checked = true);">
+                Select All
+            </button>
+
+            <button type="button"
+                    onclick="
+                        document
+                        .querySelectorAll('.horse-check')
+                        .forEach(cb => cb.checked = false);">
+                Clear All
+            </button>
+
+        </div>
 
         {% for h in horses %}
 
-<form method="POST"
-      action="{{ url_for('save_farrier_visit') }}">
+        <div class="horse-row">
 
-    <input type="hidden"
-           name="farrier_id"
-           value="{{ selected_farrier_id }}">
+            <label style="font-size:18px;">
 
-    <input type="hidden"
-           name="visit_date"
-           value="{{ visit_date }}">
+                <input type="checkbox"
+                       class="horse-check"
+                       name="horse_ids"
+                       value="{{ h.horse_id }}">
 
-    <div style="margin-bottom:15px;">
+                🐴 {{ h.horse }}
 
-        <button type="button"
-                onclick="
-                    document
-                    .querySelectorAll('.horse-check')
-                    .forEach(cb => cb.checked = true);">
-            Select All
-        </button>
+            </label>
 
-        <button type="button"
-                onclick="
-                    document
-                    .querySelectorAll('.horse-check')
-                    .forEach(cb => cb.checked = false);">
-            Clear All
-        </button>
+        </div>
 
-    </div>
-
-    {% for h in horses %}
-
-    <div class="horse-row">
-
-        <label style="font-size:18px;">
-
-            <input type="checkbox"
-                   class="horse-check"
-                   name="horse_ids"
-                   value="{{ h.horse_id }}">
-
-            🐴 {{ h.horse }}
-
-        </label>
-
-    </div>
-
-    {% endfor %}
-
-    <br>
-
-    <button class="nav-btn"
-            type="submit">
-        ✅ Save Visit
-    </button>
-
-</form>
         {% endfor %}
 
-    </div>
+        <br>
 
-    {% elif selected_farrier_id %}
+        <button class="nav-btn"
+                type="submit">
+            ✅ Save Visit
+        </button>
 
-    <div class="section-box">
+    </form>
 
-        <p class="empty-msg">
-            No horses assigned to this farrier.
-        </p>
+</div>
 
-    </div>
+{% elif selected_farrier_id %}
 
-    {% endif %}
+<div class="section-box">
+
+    <p class="empty-msg">
+        No horses assigned to this farrier.
+    </p>
+
+</div>
+
+{% endif %}
 
 </div>
 
