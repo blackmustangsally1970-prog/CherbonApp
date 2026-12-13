@@ -7877,12 +7877,18 @@ def create_app():
 
         message += "."
 
+        # ====================================
+        # SMS DESTINATION
+        # TESTING = MY MOBILE
+        # LIVE = FARRIER MOBILE
+        # ====================================
+
         send_sms_clicksend(
-            to_number="0430151331",
+            to_number="614xxxxxxxx",      # TEMP TEST NUMBER
+            # to_number=farrier.mobile,   # LIVE FARRIER NUMBER
             message=message,
             sender_number=app.config['EQUESTRIAN_SENDER']
         )
-
         return redirect(
             url_for(
                 "farrier_dashboard",
