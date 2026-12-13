@@ -142,15 +142,19 @@ input[type="date"] {
 
     <h1>🐴 Farrier Visit Entry</h1>
 
-    <a href="{{ url_for('dashboard') }}"
-       class="nav-btn">
-        🏠 Main Menu
-    </a>
 
     <a href="{{ url_for('equestrian_dashboard') }}"
        class="nav-btn">
         🐴 Equestrian Menu
     </a>
+
+    <a href="{{ url_for('horse_management_menu') }}"
+       class="nav-btn">
+        🐴 Horse Management
+    </a>
+
+
+
 
     {% if request.args.get('saved') %}
 
