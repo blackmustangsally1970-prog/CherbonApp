@@ -7931,6 +7931,7 @@ def create_app():
 
             log = FarrierSmsLog(
                 farrier_id=farrier_id,
+                farrier_name=farrier.name,
                 mobile="61430151331",
                 horse_list=", ".join(
                     h.horse for h in horses

@@ -123,6 +123,7 @@ class VendorProfile(db.Model):
     )
 
 class FarrierSmsLog(db.Model):
+
     __tablename__ = "farrier_sms_log"
 
     sms_id = db.Column(
@@ -150,6 +151,10 @@ class FarrierSmsLog(db.Model):
 
     sent_at = db.Column(
         db.DateTime
+    )
+
+    farrier = db.relationship(
+        'Farrier'
     )
 
 class FormulaExpenses(db.Model):
