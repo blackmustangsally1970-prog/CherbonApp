@@ -223,6 +223,18 @@ function toggleHistory(id, btn) {
 
     {% if horses %}
 
+{% if not selected_farrier_id %}
+
+<div class="section-box">
+
+    <h2 style="color:darkorange; margin:0;">
+        ⚠ Please select a Farrier before sending SMS.
+    </h2>
+
+</div>
+
+{% endif %}
+
     <div class="section-box">
 
 <form id="farrier-form"
@@ -255,7 +267,8 @@ function toggleHistory(id, btn) {
 <button type="submit"
         formaction="{{ url_for('farrier_sms_preview') }}"
         formmethod="post"
-        class="small-btn">
+        class="small-btn"
+        {% if not selected_farrier_id %}disabled{% endif %}>
     Send To Farrier
 </button>
 
@@ -280,7 +293,8 @@ function toggleHistory(id, btn) {
         <input type="checkbox"
                class="horse-select"
                name="horse_ids"
-               value="{{ h.horse_id }}">
+               value="{{ h.horse_id }}"
+               {% if not selected_farrier_id %}disabled{% endif %}>
 
     </td>
 
