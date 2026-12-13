@@ -7921,7 +7921,8 @@ def create_app():
         return redirect(
             url_for(
                 "farrier_visit",
-                farrier_id=farrier_id
+                farrier_id=farrier_id,
+                saved=1
             )
         )
 

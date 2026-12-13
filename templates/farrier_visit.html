@@ -152,6 +152,21 @@ input[type="date"] {
         🐴 Equestrian Menu
     </a>
 
+    {% if request.args.get('saved') %}
+
+    <div class="section-box"
+         id="success-box">
+
+        <h2 style="color:green;">
+            ✅ Visit Saved Successfully
+        </h2>
+<p>
+    Farrier visit recorded.
+</p>
+
+    </div>
+
+    {% endif %}
 
     <div class="section-box">
 
@@ -261,10 +276,11 @@ input[type="date"] {
 
             <br>
 
-            <button class="nav-btn"
-                    type="submit">
-                ✅ Save Visit
-            </button>
+<button class="nav-btn"
+        type="submit"
+        onclick="return confirmVisit();">
+    ✅ Save Visit
+</button>
 
         </form>
 
@@ -283,6 +299,42 @@ input[type="date"] {
     {% endif %}
 
 </div>
+
+
+{% if request.args.get('saved') %}
+
+<script>
+
+setTimeout(function() {
+
+    window.location =
+        "{{ url_for('farrier_visit',
+                    farrier_id=selected_farrier_id) }}";
+
+}, 3000);
+
+</script>
+
+{% endif %}
+
+
+<script>
+
+function confirmVisit() {
+
+    const visitDate =
+        document.querySelector(
+            'input[name="visit_date"]'
+        ).value;
+
+    return confirm(
+        "Confirm Farrier Visit Date?\n\n" +
+        visitDate +
+        "\n\nContinue?"
+    );
+}
+
+</script>
 
 </body>
 </html>
