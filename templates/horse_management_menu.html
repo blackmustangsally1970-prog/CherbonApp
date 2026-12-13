@@ -73,8 +73,8 @@
     </li>
 
     <li>
-        <a href="{{ url_for('manage_horses_page') }}" class="menu-btn">
-            🐴 Manage Horses
+        <a href="{{ url_for('farrier_dashboard') }}" class="menu-btn">
+            🔨 Farrier Master
         </a>
     </li>
 
@@ -84,9 +84,10 @@
         </a>
     </li>
 
+
     <li>
-        <a href="{{ url_for('farrier_dashboard') }}" class="menu-btn">
-            🔨 Farrier Master
+        <a href="{{ url_for('manage_horses_page') }}" class="menu-btn">
+            🐴 Manage Horses
         </a>
     </li>
 
@@ -95,6 +96,13 @@
             ⚙️ Manage Shoeing Types
         </a>
     </li>
+
+<li>
+<a href="{{ url_for('view_farrier_sms_logs') }}"
+   class="menu-btn">
+    📱 Farrier SMS Logs
+</a>
+</li>
 
 </ul>
 

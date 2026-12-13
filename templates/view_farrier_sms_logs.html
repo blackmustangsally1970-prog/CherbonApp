@@ -1,0 +1,196 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Farrier SMS Logs</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #0d47a1;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 2px solid #dce6ff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #0d47a1;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #dce6ff;
+    border: 3px solid #4a6bff;
+    border-radius: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: #002060;
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+.nav-btn:hover {
+    background: #cddcff;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-table th {
+    background: #dce6ff;
+    color: #002060;
+    padding: 12px;
+    text-align: left;
+}
+
+.dashboard-table td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+select {
+    padding: 10px;
+    min-width: 250px;
+}
+
+.empty-msg {
+    color: #666;
+    font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📱 Farrier SMS Logs</h1>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-btn">
+        🏠 Main Menu
+    </a>
+
+    <a href="{{ url_for('equestrian_dashboard') }}"
+       class="nav-btn">
+        🐴 Equestrian Menu
+    </a>
+
+    <div class="section-box">
+
+        <h2 class="section-title">
+            Filter
+        </h2>
+
+        <form method="GET">
+
+            <select name="farrier"
+                    onchange="this.form.submit()">
+
+                <option value="">
+                    All Farriers
+                </option>
+
+                {% for f in farriers %}
+                <option value="{{ f.name }}"
+                    {% if selected_farrier == f.name %}
+                    selected
+                    {% endif %}>
+                    {{ f.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+    </div>
+
+    <div class="section-box">
+
+        <h2 class="section-title">
+            SMS History
+        </h2>
+
+        {% if logs %}
+
+        <table class="dashboard-table">
+
+            <tr>
+                <th>Date / Time</th>
+                <th>Farrier</th>
+                <th>Mobile</th>
+                <th>Horses</th>
+            </tr>
+
+            {% for log in logs %}
+
+            <tr>
+
+                <td>
+                    {{ log.sent_at.strftime("%d-%b-%Y %H:%M") }}
+                </td>
+
+                <td>
+                    {{ log.farrier_name }}
+                </td>
+
+                <td>
+                    {{ log.mobile }}
+                </td>
+
+                <td>
+                    {{ log.horse_list }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty-msg">
+            No SMS records found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

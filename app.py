@@ -7792,6 +7792,27 @@ def create_app():
     def horse_management_menu():
         return render_template('horse_management_menu.html')
 
+    @app.route('/view_farrier_sms_logs')
+    def view_farrier_sms_logs():
+
+        logs = (
+            SmsLog.query
+            .filter(
+                SmsLog.message_body.like('FARRIER:%')
+            )
+            .order_by(
+                SmsLog.sent_at.desc()
+            )
+            .limit(500)
+            .all()
+        )
+
+        return render_template(
+            'view_farrier_sms_logs.html',
+            logs=logs
+        )
+
+
     @app.route(
         "/farrier_sms_preview",
         methods=["POST"]
