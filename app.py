@@ -7820,14 +7820,16 @@ def create_app():
         )
 
         message = (
-            f"Hi {farrier.name},\n\n"
-            "Please attend to these horses on your next visit:\n\n"
+            f"Hi {farrier.name}. "
+            "Horses due next visit:\n"
         )
 
-        for h in horses:
-            message += f"• {h.horse}\n"
+        message += ", ".join(
+            h.horse
+            for h in horses
+        )
 
-        message += "\nThanks."
+        message += "."
 
         return render_template(
             "farrier_sms_preview.html",
