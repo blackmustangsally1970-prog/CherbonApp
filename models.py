@@ -122,6 +122,36 @@ class VendorProfile(db.Model):
         default=datetime.utcnow
     )
 
+class FarrierSmsLog(db.Model):
+    __tablename__ = "farrier_sms_log"
+
+    sms_id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    farrier_id = db.Column(
+        db.Integer,
+        db.ForeignKey('farriers.farrier_id'),
+        nullable=False
+    )
+
+    mobile = db.Column(
+        db.String(50)
+    )
+
+    horse_list = db.Column(
+        db.Text
+    )
+
+    message_body = db.Column(
+        db.Text
+    )
+
+    sent_at = db.Column(
+        db.DateTime
+    )
+
 class FormulaExpenses(db.Model):
     __tablename__ = "formula_expenses"
 

@@ -43,6 +43,7 @@ from models import (
     DailyEvent,
     Farrier,
     FarrierService,
+    FarrierSmsLog,
     GeneralEnquirySubmission,
     GroupPricing,
     Horse,
@@ -7800,30 +7801,22 @@ def create_app():
         ).all()
 
         selected_farrier = request.args.get(
-            'farrier'
+            'farrier_id',
+            type=int
         )
 
-        query = (
-            SmsLog.query
-            .filter(
-                SmsLog.message_body.like(
-                    'FARRIER:%'
-                )
-            )
-        )
+        query = FarrierSmsLog.query
 
         if selected_farrier:
 
-            query = query.filter(
-                SmsLog.message_body.like(
-                    f'FARRIER: {selected_farrier}%'
-                )
+            query = query.filter_by(
+                farrier_id=selected_farrier
             )
 
         logs = (
             query
             .order_by(
-                SmsLog.sent_at.desc()
+                FarrierSmsLog.sent_at.desc()
             )
             .limit(500)
             .all()
