@@ -7804,8 +7804,6 @@ def create_app():
             type=int
         )
 
-        horses = []
-
         if farrier_id:
 
             horses = (
@@ -7817,6 +7815,13 @@ def create_app():
                 .all()
             )
 
+        else:
+
+            horses = (
+                Horse.query
+                .order_by(Horse.horse)
+                .all()
+            )
             for horse in horses:
 
                 if horse.last_farrier_visit:

@@ -199,9 +199,12 @@ function toggleHistory(id, btn) {
             <select name="farrier_id"
                     onchange="this.form.submit()">
 
-                <option value="">
-                    -- Select Farrier --
-                </option>
+<option value=""
+    {% if not selected_farrier_id %}
+    selected
+    {% endif %}>
+    All Farriers
+</option>
 
                 {% for f in farriers %}
                 <option value="{{ f.farrier_id }}"
