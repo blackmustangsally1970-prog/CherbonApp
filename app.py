@@ -7795,11 +7795,33 @@ def create_app():
     @app.route('/view_farrier_sms_logs')
     def view_farrier_sms_logs():
 
-        logs = (
+        farriers = Farrier.query.order_by(
+            Farrier.name
+        ).all()
+
+        selected_farrier = request.args.get(
+            'farrier'
+        )
+
+        query = (
             SmsLog.query
             .filter(
-                SmsLog.message_body.like('FARRIER:%')
+                SmsLog.message_body.like(
+                    'FARRIER:%'
+                )
             )
+        )
+
+        if selected_farrier:
+
+            query = query.filter(
+                SmsLog.message_body.like(
+                    f'FARRIER: {selected_farrier}%'
+                )
+            )
+
+        logs = (
+            query
             .order_by(
                 SmsLog.sent_at.desc()
             )
@@ -7809,9 +7831,10 @@ def create_app():
 
         return render_template(
             'view_farrier_sms_logs.html',
-            logs=logs
+            logs=logs,
+            farriers=farriers,
+            selected_farrier=selected_farrier
         )
-
 
     @app.route(
         "/farrier_sms_preview",
@@ -7904,12 +7927,31 @@ def create_app():
         # LIVE = FARRIER MOBILE
         # ====================================
 
-        send_sms_clicksend(
-            to_number="61430151331",      # TEMP TEST NUMBER
-            # to_number=farrier.mobile,   # LIVE FARRIER NUMBER
+        success = send_sms_clicksend(
+            to_number="61430151331",
+            # to_number=farrier.mobile,
             message=message,
             sender_number=app.config['EQUESTRIAN_SENDER']
         )
+
+        if success:
+
+            log = SmsLog(
+                client_id=None,
+                guardian=None,
+                mobile="61430151331",
+                message_body=
+                (
+                    f"FARRIER: {farrier.name}\n"
+                    f"HORSES: {', '.join(h.horse for h in horses)}\n\n"
+                    f"{message}"
+                ),
+                sent_at=datetime.now()
+            )
+
+            db.session.add(log)
+            db.session.commit()
+
         return redirect(
             url_for(
                 "farrier_dashboard",
