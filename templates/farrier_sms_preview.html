@@ -10,5 +10,24 @@
 
 <pre>{{ message }}</pre>
 
+<form method="POST"
+      action="{{ url_for('farrier_sms_send') }}">
+
+    <input type="hidden"
+           name="farrier_id"
+           value="{{ farrier.farrier_id }}">
+
+    {% for h in horses %}
+    <input type="hidden"
+           name="horse_ids"
+           value="{{ h.horse_id }}">
+    {% endfor %}
+
+    <button type="submit">
+        📱 Send SMS
+    </button>
+
+</form>
+
 </body>
 </html>

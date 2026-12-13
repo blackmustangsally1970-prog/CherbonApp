@@ -7838,6 +7838,58 @@ def create_app():
             message=message
         )
 
+    @app.route(
+        "/farrier_sms_send",
+        methods=["POST"]
+    )
+    def farrier_sms_send():
+
+        farrier_id = int(
+            request.form.get("farrier_id")
+        )
+
+        horse_ids = request.form.getlist(
+            "horse_ids"
+        )
+
+        farrier = Farrier.query.get(
+            farrier_id
+        )
+
+        horses = (
+            Horse.query
+            .filter(
+                Horse.horse_id.in_(horse_ids)
+            )
+            .order_by(Horse.horse)
+            .all()
+        )
+
+        message = (
+            f"Hi {farrier.name}. "
+            "Horses due next visit:\n"
+        )
+
+        message += ", ".join(
+            h.horse
+            for h in horses
+        )
+
+        message += "."
+
+        send_sms_clicksend(
+            to_number="0430151331",
+            message=message,
+            sender_number="Cherbon"
+        )
+
+        return redirect(
+            url_for(
+                "farrier_dashboard",
+                farrier_id=farrier_id
+            )
+        )
+
     @app.route("/farrier_dashboard")
     def farrier_dashboard():
 
