@@ -7880,7 +7880,7 @@ def create_app():
         send_sms_clicksend(
             to_number="0430151331",
             message=message,
-            sender_number="Cherbon"
+            sender_number=app.config['EQUESTRIAN_SENDER']
         )
 
         return redirect(
