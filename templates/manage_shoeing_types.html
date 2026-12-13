@@ -1,206 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Manage Shoeing Types</title>
+<title>Manage Shoeing Types</title>
 
-    <style>
+<style>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            margin: 20px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 15px;
+}
 
-        h1 {
-            text-align: center;
-            color: #0d47a1;
-            margin-bottom: 25px;
-        }
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
 
-        .menu-btn {
-            display: inline-block;
-            padding: 14px 22px;
-            background: #dce6ff;
-            border: 3px solid #4a6bff;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #002060;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
+h1 {
+    color: #0d47a1;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
+.section-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 2px solid #dce6ff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
 
-        .add-form {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+.section-title {
+    color: #0d47a1;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
 
-        .add-form input[type="text"] {
-            flex: 1;
-            min-width: 250px;
-            padding: 10px;
-            font-size: 16px;
-        }
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #dce6ff;
+    border: 3px solid #4a6bff;
+    border-radius: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: #002060;
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
 
-        .add-form button,
-        .save-btn {
-            background: #4a6bff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 16px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.nav-btn:hover {
+    background: #cddcff;
+}
 
-        .save-btn:hover,
-        .add-form button:hover {
-            background: #3555e6;
-        }
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
+.dashboard-table th {
+    background: #dce6ff;
+    color: #002060;
+    padding: 12px;
+    text-align: left;
+}
 
-        th {
-            background: #dce6ff;
-            color: #002060;
-            text-align: left;
-        }
+.dashboard-table td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
 
-        th,
-        td {
-            padding: 10px;
-            border-bottom: 1px solid #ddd;
-        }
+.active-cell {
+    width: 100px;
+    text-align: center;
+}
 
-        .active-cell {
-            text-align: center;
-            width: 100px;
-        }
+.save-cell {
+    width: 120px;
+}
 
-        .save-cell {
-            width: 120px;
-        }
+.add-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
-        @media (max-width: 768px) {
+.add-form input[type="text"] {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #dce6ff;
+    border-radius: 10px;
+}
 
-            table,
-            thead,
-            tbody,
-            tr,
-            td,
-            th {
-                font-size: 14px;
-            }
+.save-btn,
+.add-btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 2px solid #4a6bff;
+    background: #dce6ff;
+    color: #002060;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-            .add-form {
-                flex-direction: column;
-            }
+.save-btn:hover,
+.add-btn:hover {
+    background: #cddcff;
+}
 
-            .add-form input {
-                width: 100%;
-            }
-        }
+.description-input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #dce6ff;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
 
-    </style>
+@media (max-width:768px) {
+
+    .dashboard-table {
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        font-size: 24px;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .add-form input[type="text"] {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+</style>
+
 </head>
 
 <body>
 
+<div class="container">
 
-<a href="{{ url_for('dashboard') }}" class="menu-btn">
-    ← Main Menu
-</a>
+    <h1>🐴 Manage Shoeing Types</h1>
 
-<a href="{{ url_for('equestrian_dashboard') }}" class="menu-btn">
-    ← Equestrian Menu
-</a>
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-btn">
+        🏠 Main Menu
+    </a>
 
+    <a href="{{ url_for('equestrian_dashboard') }}"
+       class="nav-btn">
+        🐴 Equestrian Menu
+    </a>
 
+    <div class="section-box">
 
+        <h2 class="section-title">
+            Add Shoeing Type
+        </h2>
 
-<h1>🐴 Manage Shoeing Types</h1>
+        <form class="add-form"
+              method="POST"
+              action="{{ url_for('add_shoeing_type') }}">
 
-<div class="card">
+            <input type="text"
+                   name="description"
+                   placeholder="Enter new shoeing type"
+                   required>
 
-    <h2>Add Shoeing Type</h2>
+            <button type="submit"
+                    class="add-btn">
+                Add Type
+            </button>
 
-    <form class="add-form"
-          method="POST"
-          action="{{ url_for('add_shoeing_type') }}">
+        </form>
 
-        <input type="text"
-               name="description"
-               placeholder="Enter new shoeing type"
-               required>
+    </div>
 
-        <button type="submit">
-            Add Type
-        </button>
+    <div class="section-box">
 
-    </form>
+        <h2 class="section-title">
+            Existing Shoeing Types
+        </h2>
 
-</div>
+        <table class="dashboard-table">
 
-<div class="card">
+            <tr>
+                <th>Description</th>
+                <th class="active-cell">Active</th>
+                <th class="save-cell">Save</th>
+            </tr>
 
-    <table>
+            {% for st in shoeing_types %}
 
-        <tr>
-            <th>Description</th>
-            <th class="active-cell">Active</th>
-            <th class="save-cell">Save</th>
-        </tr>
+            <tr>
 
-        {% for st in shoeing_types %}
+                <form method="POST"
+                      action="{{ url_for('update_shoeing_type',
+                                         sid=st.shoeing_type_id) }}">
 
-        <tr>
+                    <td>
+                        <input type="text"
+                               class="description-input"
+                               name="description"
+                               value="{{ st.description }}">
+                    </td>
 
-            <form method="POST"
-                  action="{{ url_for('update_shoeing_type',
-                                     sid=st.shoeing_type_id) }}">
+                    <td class="active-cell">
 
-                <td>
-                    <input type="text"
-                           name="description"
-                           value="{{ st.description }}">
-                </td>
+                        <input type="checkbox"
+                               name="active"
+                               {% if st.active %}checked{% endif %}>
 
-                <td class="active-cell">
-                    <input type="checkbox"
-                           name="active"
-                           {% if st.active %}checked{% endif %}>
-                </td>
+                    </td>
 
-                <td class="save-cell">
-                    <button class="save-btn"
-                            type="submit">
-                        Save
-                    </button>
-                </td>
+                    <td class="save-cell">
 
-            </form>
+                        <button type="submit"
+                                class="save-btn">
+                            Save
+                        </button>
 
-        </tr>
+                    </td>
 
-        {% endfor %}
+                </form>
 
-    </table>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
 
 </div>
 

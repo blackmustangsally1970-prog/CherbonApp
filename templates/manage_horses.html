@@ -1,226 +1,350 @@
 <!doctype html>
 <html>
 <head>
-    <meta charset="utf-8">
-    <title>Manage Horses</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-        body {
-            font-family: sans-serif;
-            margin: 20px;
-        }
+<title>Manage Horses</title>
 
-        .action-btn {
-            display: inline-block;
-            padding: 12px 20px;
-            margin: 0 8px 12px 0;
-            background: linear-gradient(135deg, #2a7ae2, #1f5fc4);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: 700;
-            border: none;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-            transition: all 0.15s ease;
-        }
+<style>
 
-        .action-btn:hover {
-            background: linear-gradient(135deg, #3a89ef, #2a7ae2);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(0,0,0,0.20);
-            color: #fff;
-            text-decoration: none;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 15px;
+}
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin-top: 20px;
-        }
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
 
-        th,
-        td {
-            border: 1px solid #ccc;
-            padding: 6px;
-            font-size: 14px;
-            vertical-align: middle;
-        }
+h1 {
+    color: #0d47a1;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-        th {
-            background: #f2f2f2;
-            text-align: left;
-        }
+.section-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 2px solid #dce6ff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
 
-        .horse-col {
-            width: 180px;
-        }
+.section-title {
+    color: #0d47a1;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
 
-        .farrier-col {
-            width: 100px;
-        }
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #dce6ff;
+    border: 3px solid #4a6bff;
+    border-radius: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: #002060;
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
 
-        .shoeing-col {
-            width: 180px;
-        }
+.nav-btn:hover {
+    background: #cddcff;
+}
 
-        .interval-col {
-            width: 60px;
-        }
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        .tiny-col {
-            width: 50px;
-        }
+.dashboard-table th {
+    background: #dce6ff;
+    color: #002060;
+    padding: 12px;
+    text-align: left;
+}
 
-        .save-btn {
-            padding: 4px 10px;
-        }
+.dashboard-table td {
+    padding: 10px;
+    border-top: 1px solid #eee;
+    vertical-align: middle;
+}
 
-        select,
-        input {
-            padding: 4px;
-        }
+form {
+    margin: 0;
+}
 
-        form {
-            margin: 0;
-        }
-    </style>
+input,
+select {
+    padding: 6px;
+    border: 2px solid #dce6ff;
+    border-radius: 6px;
+}
+
+.horse-col {
+    width: 90px;
+}
+
+.farrier-col {
+    width: 110px;
+}
+
+.shoeing-col {
+    width: 160px;
+}
+
+.interval-col {
+    width: 55px;
+}
+
+.age-col {
+    width: 35px;
+}
+
+.sex-col {
+    width: 35px;
+}
+
+.pdk-col {
+    width: 50px;
+}
+
+.small-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #4a6bff;
+    background: #dce6ff;
+    color: #002060;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.small-btn:hover {
+    background: #cddcff;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.add-form input[type="text"] {
+    min-width: 250px;
+}
+
+@media (max-width:768px) {
+
+    .dashboard-table {
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        font-size: 24px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-<a href="{{ url_for('dashboard') }}" class="action-btn">
-    ← Main Menu
-</a>
+<div class="container">
 
-<a href="{{ url_for('equestrian_dashboard') }}" class="action-btn">
-    ← Equestrian Menu
-</a>
+    <h1>🐴 Manage Horses</h1>
 
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-btn">
+        🏠 Main Menu
+    </a>
 
-<h1>Manage Horses</h1>
+    <a href="{{ url_for('equestrian_dashboard') }}"
+       class="nav-btn">
+        🐴 Equestrian Menu
+    </a>
 
-<form method="POST" action="{{ url_for('add_horse') }}">
-    <input type="text" name="horse" placeholder="Horse Name" required>
-    <button type="submit">Add Horse</button>
-</form>
+    <div class="section-box">
 
-<table>
-
-    <tr>
-        <th>Horse</th>
-        <th>Farrier</th>
-        <th>Shoeing Type</th>
-        <th>Interval</th>
-        <th>Save</th>
-        <th>Age</th>
-        <th>Sex</th>
-        <th>PDK</th>
-        <th>Delete</th>
-    </tr>
-
-    {% for h in horses %}
-    <tr>
+        <h2 class="section-title">
+            Add Horse
+        </h2>
 
         <form method="POST"
-              action="{{ url_for('update_horse_inline', hid=h.horse_id) }}">
+              action="{{ url_for('add_horse') }}"
+              class="add-form">
 
-            <td>
-                <input class="horse-col"
-                       type="text"
-                       name="horse"
-                       value="{{ h.horse }}">
-            </td>
+            <input type="text"
+                   name="horse"
+                   placeholder="Horse Name"
+                   required>
 
-            <td>
-                <select class="farrier-col"
-                        name="farrier_id">
-
-                    <option value="">--</option>
-
-                    {% for f in farriers %}
-                    <option value="{{ f.farrier_id }}"
-                        {% if h.farrier_id == f.farrier_id %}
-                        selected
-                        {% endif %}>
-                        {{ f.name }}
-                    </option>
-                    {% endfor %}
-
-                </select>
-            </td>
-
-            <td>
-                <select class="shoeing-col"
-                        name="shoeing_type_id">
-
-                    <option value="">-- Select --</option>
-
-
-{% for st in shoeing_types %}
-<option value="{{ st.shoeing_type_id }}"
-    {% if h.shoeing_type_id == st.shoeing_type_id %}
-    selected
-    {% endif %}>
-    {{ st.description }}
-</option>
-
-{% endfor %}               
-</select>
-
-            </td>
-
-            <td>
-                <input class="interval-col"
-                       type="number"
-                       name="farrier_interval_days"
-                       value="{{ h.farrier_interval_days or 42 }}">
-            </td>
-
-            <td>
-                <button class="save-btn"
-                        type="submit">
-                    Save
-                </button>
-            </td>
-
-            <td>
-                <input class="tiny-col"
-                       type="number"
-                       name="age"
-                       value="{{ h.age or '' }}">
-            </td>
-
-            <td>
-                <input class="tiny-col"
-                       type="text"
-                       name="sex"
-                       value="{{ h.sex or '' }}">
-            </td>
-
-            <td>
-                <input class="tiny-col"
-                       type="text"
-                       name="orderpdk"
-                       value="{{ h.orderpdk or '' }}">
-            </td>
+            <button type="submit"
+                    class="small-btn">
+                Add Horse
+            </button>
 
         </form>
 
-        <td>
-            <form method="POST"
-                  action="{{ url_for('delete_horse', hid=h.horse_id) }}">
-                <button type="submit"
-                        onclick="return confirm('Delete horse?')">
-                    Delete
-                </button>
-            </form>
-        </td>
+    </div>
 
-    </tr>
-    {% endfor %}
+    <div class="section-box">
 
-</table>
+        <h2 class="section-title">
+            Horse Maintenance
+        </h2>
+
+        <table class="dashboard-table">
+
+            <tr>
+                <th>Horse</th>
+                <th>Farrier</th>
+                <th>Shoeing Type</th>
+                <th>Int</th>
+                <th>Save</th>
+                <th>Age</th>
+                <th>Sex</th>
+                <th>PDK</th>
+                <th>Delete</th>
+            </tr>
+
+            {% for h in horses %}
+
+            <tr>
+
+                <form method="POST"
+                      action="{{ url_for('update_horse_inline',
+                                         hid=h.horse_id) }}">
+
+                    <td>
+                        <input class="horse-col"
+                               type="text"
+                               name="horse"
+                               value="{{ h.horse }}">
+                    </td>
+
+                    <td>
+
+                        <select class="farrier-col"
+                                name="farrier_id">
+
+                            <option value="">--</option>
+
+                            {% for f in farriers %}
+                            <option value="{{ f.farrier_id }}"
+                                {% if h.farrier_id == f.farrier_id %}
+                                selected
+                                {% endif %}>
+                                {{ f.name }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </td>
+
+                    <td>
+
+                        <select class="shoeing-col"
+                                name="shoeing_type_id">
+
+                            <option value="">
+                                -- Select --
+                            </option>
+
+                            {% for st in shoeing_types %}
+                            <option value="{{ st.shoeing_type_id }}"
+                                {% if h.shoeing_type_id == st.shoeing_type_id %}
+                                selected
+                                {% endif %}>
+                                {{ st.description }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </td>
+
+                    <td>
+
+                        <input class="interval-col"
+                               type="number"
+                               name="farrier_interval_days"
+                               value="{{ h.farrier_interval_days or 42 }}">
+
+                    </td>
+
+                    <td>
+
+                        <button type="submit"
+                                class="small-btn">
+                            Save
+                        </button>
+
+                    </td>
+
+                    <td>
+
+                        <input class="age-col"
+                               type="number"
+                               name="age"
+                               value="{{ h.age or '' }}">
+
+                    </td>
+
+                    <td>
+
+                        <input class="sex-col"
+                               type="text"
+                               name="sex"
+                               value="{{ h.sex or '' }}">
+
+                    </td>
+
+                    <td>
+
+                        <input class="pdk-col"
+                               type="text"
+                               name="orderpdk"
+                               value="{{ h.orderpdk or '' }}">
+
+                    </td>
+
+                </form>
+
+                <td>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_horse',
+                                             hid=h.horse_id) }}">
+
+                        <button type="submit"
+                                class="small-btn"
+                                onclick="return confirm('Delete horse?')">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
 
 </body>
 </html>
