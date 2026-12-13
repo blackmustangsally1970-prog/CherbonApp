@@ -7787,6 +7787,10 @@ def create_app():
         
         return render_template("minus_balances.html", rows=final_output, date=date)
 
+    @hub_bp.route('/horse-management')   
+    @login_required
+    def horse_management_menu():
+        return render_template('horse_management_menu.html')
 
     @app.route("/farrier_dashboard")
     def farrier_dashboard():
