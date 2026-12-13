@@ -7792,6 +7792,50 @@ def create_app():
     def horse_management_menu():
         return render_template('horse_management_menu.html')
 
+    @app.route(
+        "/farrier_sms_preview",
+        methods=["POST"]
+    )
+    def farrier_sms_preview():
+
+        farrier_id = int(
+            request.form.get("farrier_id")
+        )
+
+        horse_ids = request.form.getlist(
+            "horse_ids"
+        )
+
+        farrier = Farrier.query.get(
+            farrier_id
+        )
+
+        horses = (
+            Horse.query
+            .filter(
+                Horse.horse_id.in_(horse_ids)
+            )
+            .order_by(Horse.horse)
+            .all()
+        )
+
+        message = (
+            f"Hi {farrier.name},\n\n"
+            "Please attend to these horses on your next visit:\n\n"
+        )
+
+        for h in horses:
+            message += f"• {h.horse}\n"
+
+        message += "\nThanks."
+
+        return render_template(
+            "farrier_sms_preview.html",
+            farrier=farrier,
+            horses=horses,
+            message=message
+        )
+
     @app.route("/farrier_dashboard")
     def farrier_dashboard():
 
