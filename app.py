@@ -7884,7 +7884,7 @@ def create_app():
         # ====================================
 
         send_sms_clicksend(
-            to_number="614xxxxxxxx",      # TEMP TEST NUMBER
+            to_number="61430151331",      # TEMP TEST NUMBER
             # to_number=farrier.mobile,   # LIVE FARRIER NUMBER
             message=message,
             sender_number=app.config['EQUESTRIAN_SENDER']
