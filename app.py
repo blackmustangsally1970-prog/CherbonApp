@@ -7929,16 +7929,13 @@ def create_app():
 
         if success:
 
-            log = SmsLog(
-                client_id=None,
-                guardian=None,
+            log = FarrierSmsLog(
+                farrier_id=farrier_id,
                 mobile="61430151331",
-                message_body=
-                (
-                    f"FARRIER: {farrier.name}\n"
-                    f"HORSES: {', '.join(h.horse for h in horses)}\n\n"
-                    f"{message}"
+                horse_list=", ".join(
+                    h.horse for h in horses
                 ),
+                message_body=message,
                 sent_at=datetime.now()
             )
 
