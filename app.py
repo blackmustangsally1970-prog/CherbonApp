@@ -5387,6 +5387,16 @@ def create_app():
             for tb in teacher_blocks
         ]
 
+        print("LESSON COUNT:", len(ctx["lesson_rows"]))
+
+        for l in ctx["lesson_rows"][:10]:
+            print(
+                l.lesson_id,
+                l.client,
+                l.time_frame,
+                l.lesson_type
+            )
+
         return render_template(
             "lesson_scheduler.html",
             selected_date=selected_date_str,
@@ -5395,7 +5405,6 @@ def create_app():
             lesson_rows=ctx["lesson_rows"],
             times=ctx["times"]
         )
-
 
     @app.route('/lessons_by_date', methods=['GET', 'POST'])
     def lessons_by_date():
