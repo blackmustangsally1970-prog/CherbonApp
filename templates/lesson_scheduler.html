@@ -2,14 +2,21 @@
 
 <form method="GET">
 
-    <strong>Date:</strong>
-
-    <input
-        type="date"
-        name="selected_date"
-        value="{{ selected_date }}"
-        onchange="this.form.submit();"
-    >
+<strong style="font-size:18px;">
+    Date:
+</strong>
+<input
+    type="date"
+    name="selected_date"
+    value="{{ selected_date }}"
+    onchange="this.form.submit();"
+    style="
+        font-size:20px;
+        padding:10px;
+        border-radius:6px;
+        min-height:44px;
+    "
+>
 
 </form>
 
