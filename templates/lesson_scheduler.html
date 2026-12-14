@@ -14,7 +14,7 @@
 
     <tr style="background:#f0f0f0;">
 
-        <th style="width:120px;">
+        <th style="width:50px;">
             Time
         </th>
 
@@ -74,9 +74,16 @@
 
     <tr>
 
-        <td valign="top">
-            <strong>{{ time }}</strong>
-        </td>
+<td
+    valign="top"
+    style="
+        text-align:center;
+        font-weight:bold;
+        width:60px;
+    "
+>
+    {{ time }}
+</td>
 
         {% for slot in range(1,6) %}
 
