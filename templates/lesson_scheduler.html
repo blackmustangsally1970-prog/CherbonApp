@@ -1,5 +1,38 @@
 <h2>📅 Lesson Scheduler</h2>
 
+<h3>Lesson Count: {{ lesson_rows|length }}</h3>
+
+{% for lesson in lesson_rows[:5] %}
+    <p>
+        {{ lesson.lesson_id }}
+        |
+        {{ lesson.client }}
+        |
+        {{ lesson.time_frame }}
+        |
+        {{ lesson.lesson_type }}
+    </p>
+{% endfor %}
+
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Time</th>
+        <th>Type</th>
+    </tr>
+
+    {% for lesson in lesson_rows[:10] %}
+    <tr>
+        <td>{{ lesson.lesson_id }}</td>
+        <td>{{ lesson.client }}</td>
+        <td>{{ lesson.time_frame }}</td>
+        <td>{{ lesson.lesson_type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
 <p>Date: {{ selected_date }}</p>
 
 <table border="1" cellpadding="8" cellspacing="0">
