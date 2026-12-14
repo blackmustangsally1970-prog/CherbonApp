@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <h2>📅 Lesson Scheduler</h2>
+
+    <p>Date: {{ selected_date }}</p>
+
+    <hr>
+
+    <h4>Teachers</h4>
+
+    <ul>
+        {% for teacher in teacher_names %}
+            <li>{{ teacher }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h4>Time Slots</h4>
+
+    <ul>
+        {% for time in times %}
+            <li>{{ time }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endblock %}
