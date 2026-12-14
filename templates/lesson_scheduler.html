@@ -1,25 +1,58 @@
 <h2>📅 Lesson Scheduler</h2>
 
-<form method="GET">
+<form method="GET" style="display:flex;align-items:center;gap:8px;">
 
-<strong style="font-size:18px;">
-    Date:
-</strong>
-<input
-    type="date"
-    name="selected_date"
-    value="{{ selected_date }}"
-    onchange="this.form.submit();"
-    style="
-        font-size:20px;
-        padding:10px;
-        border-radius:6px;
-        min-height:44px;
-    "
->
+    <button type="button" id="prev-day">
+        ←
+    </button>
+
+    <input
+        type="date"
+        id="scheduler-date"
+        name="selected_date"
+        value="{{ selected_date }}"
+        onchange="this.form.submit();"
+        style="
+            font-size:20px;
+            padding:10px;
+            border-radius:6px;
+            min-height:44px;
+        "
+    >
+
+    <button type="button" id="next-day">
+        →
+    </button>
 
 </form>
 
+<script>
+
+document.getElementById('prev-day').onclick = function() {
+
+    const d = document.getElementById('scheduler-date');
+
+    let date = new Date(d.value);
+    date.setDate(date.getDate() - 1);
+
+    d.value = date.toISOString().split('T')[0];
+
+    d.form.submit();
+};
+
+document.getElementById('next-day').onclick = function() {
+
+    const d = document.getElementById('scheduler-date');
+
+    let date = new Date(d.value);
+    date.setDate(date.getDate() + 1);
+
+    d.value = date.toISOString().split('T')[0];
+
+    d.form.submit();
+};
+
+</script>
 <p>
     <strong>Lessons:</strong> {{ lesson_rows|length }}
 </p>
