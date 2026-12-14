@@ -5400,8 +5400,9 @@ def create_app():
         # Build unique start times only
 
         scheduler_times = sorted({
-            t.split(" - ")[0].strip()
-            for t in ctx["times"]
+            lesson.time_frame.split(" - ")[0].strip()
+            for lesson in ctx["lesson_rows"]
+            if lesson.time_frame
         })
 
         return render_template(
