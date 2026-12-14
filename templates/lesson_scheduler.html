@@ -1,6 +1,61 @@
 <h2>📅 Lesson Scheduler</h2>
 
-<form method="GET" style="display:flex;align-items:center;gap:8px;">
+<style>
+
+.scheduler-table {
+    border-collapse: collapse;
+}
+
+.scheduler-table th,
+.scheduler-table td {
+    border: 1px solid #ccc;
+}
+
+.time-col {
+    width: 60px;
+    text-align: center;
+    font-weight: bold;
+    vertical-align: top;
+}
+
+.teacher-cell {
+    width: 110px;
+    vertical-align: top;
+    background: #fafafa;
+    padding: 3px;
+}
+
+.lesson-card {
+    background: #cfe2ff;
+    border: 1px solid #0d6efd;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin-bottom: 1px;
+    line-height: 1.1;
+    font-size: 12px;
+}
+
+.lesson-card.cancelled {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+}
+
+.teacher-select {
+    width: 90px;
+}
+
+.lesson-details {
+    display: none;
+}
+
+.summary-card {
+    cursor: pointer;
+}
+
+</style>
+
+
+<form method="GET" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
 
     <button type="button" id="prev-day">
         ←
@@ -26,50 +81,24 @@
 
 </form>
 
-<script>
 
-document.getElementById('prev-day').onclick = function() {
-
-    const d = document.getElementById('scheduler-date');
-
-    let date = new Date(d.value);
-    date.setDate(date.getDate() - 1);
-
-    d.value = date.toISOString().split('T')[0];
-
-    d.form.submit();
-};
-
-document.getElementById('next-day').onclick = function() {
-
-    const d = document.getElementById('scheduler-date');
-
-    let date = new Date(d.value);
-    date.setDate(date.getDate() + 1);
-
-    d.value = date.toISOString().split('T')[0];
-
-    d.form.submit();
-};
-
-</script>
 <p>
     <strong>Lessons:</strong> {{ lesson_rows|length }}
 </p>
 
 <hr>
 
-<table border="1" cellpadding="4" cellspacing="0">
+<table class="scheduler-table" cellpadding="4" cellspacing="0">
 
     <tr style="background:#f0f0f0;">
 
-        <th style="width:50px;">
+        <th class="time-col">
             Time
         </th>
 
         <th>
             T1<br>
-            <select style="width:90px;">
+            <select class="teacher-select">
                 <option selected>Penne</option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -79,7 +108,7 @@ document.getElementById('next-day').onclick = function() {
 
         <th>
             T2<br>
-            <select>
+            <select class="teacher-select">
                 <option selected>Tamara</option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -89,7 +118,7 @@ document.getElementById('next-day').onclick = function() {
 
         <th>
             T3<br>
-            <select style="width:90px;">
+            <select class="teacher-select">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -99,7 +128,7 @@ document.getElementById('next-day').onclick = function() {
 
         <th>
             T4<br>
-            <select style="width:90px;">
+            <select class="teacher-select">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -109,7 +138,7 @@ document.getElementById('next-day').onclick = function() {
 
         <th>
             T5<br>
-            <select style="width:90px;">
+            <select class="teacher-select">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -123,29 +152,13 @@ document.getElementById('next-day').onclick = function() {
 
     <tr>
 
-<td
-    valign="top"
-    style="
-        text-align:center;
-        font-weight:bold;
-        width:60px;
-    "
->
-    {{ time }}
-</td>
+        <td class="time-col">
+            {{ time }}
+        </td>
 
         {% for slot in range(1,6) %}
 
-<td
-    style="
-        width:110px;
-        vertical-align:top;
-        background:#fafafa;
-        padding:3px;
-    "
->
-
-            {% set found = false %}
+        <td class="teacher-cell">
 
             {% for lesson in lesson_rows %}
 
@@ -159,33 +172,16 @@ document.getElementById('next-day').onclick = function() {
 
                     {% if lesson_slot == slot %}
 
-<div
-    style="
-        {% if lesson.attendance == 'C' %}
-            background:#f8d7da;
-            border:1px solid #dc3545;
-        {% else %}
-            background:#cfe2ff;
-            border:1px solid #0d6efd;
-        {% endif %}
+                        <div class="lesson-card{% if lesson.attendance == 'C' %} cancelled{% endif %}">
 
-        border-radius:4px;
-        padding:2px 4px;
-        margin-bottom:1px;
-        line-height:1.1;
-        font-size:12px;
-    "
->
-<strong>{{ lesson.client }}</strong>
+                            <strong>{{ lesson.client }}</strong>
 
-{% if lesson.attendance != 'C' %}
-    <br>
-    {{ lesson.time_frame }}
-{% endif %}
+                            {% if lesson.attendance != 'C' %}
+                                <br>
+                                {{ lesson.time_frame }}
+                            {% endif %}
 
                         </div>
-
-                        {% set found = true %}
 
                     {% endif %}
 
@@ -202,3 +198,34 @@ document.getElementById('next-day').onclick = function() {
     {% endfor %}
 
 </table>
+
+
+<script>
+
+document.getElementById('prev-day').onclick = function() {
+
+    const d = document.getElementById('scheduler-date');
+
+    let date = new Date(d.value);
+
+    date.setDate(date.getDate() - 1);
+
+    d.value = date.toISOString().split('T')[0];
+
+    d.form.submit();
+};
+
+document.getElementById('next-day').onclick = function() {
+
+    const d = document.getElementById('scheduler-date');
+
+    let date = new Date(d.value);
+
+    date.setDate(date.getDate() + 1);
+
+    d.value = date.toISOString().split('T')[0];
+
+    d.form.submit();
+};
+
+</script>
