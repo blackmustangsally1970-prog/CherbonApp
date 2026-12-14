@@ -5354,6 +5354,49 @@ def create_app():
         }
 
 
+    @app.route('/lesson_scheduler')
+    def lesson_scheduler():
+
+        selected_date, selected_date_str = parse_selected_date()
+
+        if not selected_date:
+            selected_date = datetime.now(
+                ZoneInfo("Australia/Brisbane")
+            ).date()
+
+            selected_date_str = selected_date.strftime('%Y-%m-%d')
+
+        ctx = build_lessons_context(
+            selected_date,
+            selected_date_str
+        )
+
+        teacher_blocks = TeacherBlock.query.filter_by(
+            date=selected_date_str
+        ).all()
+
+        teacher_blocks_json = [
+            {
+                "id": tb.id,
+                "date": tb.date,
+                "block_key": tb.block_key,
+                "horse": tb.horse,
+                "teacher_name": tb.teacher_name,
+                "notes": tb.notes
+            }
+            for tb in teacher_blocks
+        ]
+
+        return render_template(
+            "lesson_scheduler.html",
+            selected_date=selected_date_str,
+            teacher_blocks=teacher_blocks_json,
+            teacher_names=ctx["teacher_names"],
+            lesson_rows=ctx["lesson_rows"],
+            times=ctx["times"]
+        )
+
+
     @app.route('/lessons_by_date', methods=['GET', 'POST'])
     def lessons_by_date():
         db.session.rollback()
