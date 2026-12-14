@@ -121,15 +121,22 @@
 
 <div
     style="
-        background:#cfe2ff;
-        border:1px solid #0d6efd;
+        {% if lesson.attendance == 'C' %}
+            background:#f8d7da;
+            border:1px solid #dc3545;
+        {% else %}
+            background:#cfe2ff;
+            border:1px solid #0d6efd;
+        {% endif %}
+
         border-radius:4px;
         padding:2px 4px;
         margin-bottom:1px;
         line-height:1.1;
         font-size:12px;
     "
->                            <strong>{{ lesson.client }}</strong><br>
+>
+  <strong>{{ lesson.client }}</strong><br>
 
                             {{ lesson.time_frame }}<br>
 
