@@ -2,43 +2,30 @@
 
 <h3>Lesson Count: {{ lesson_rows|length }}</h3>
 
+<hr>
+
+<h4>Sample Lessons</h4>
+
 {% for lesson in lesson_rows[:5] %}
-    <p>
-        {{ lesson.lesson_id }}
-        |
-        {{ lesson.client }}
-        |
-        {{ lesson.time_frame }}
-        |
-        {{ lesson.lesson_type }}
-    </p>
+<p>
+    {{ lesson.lesson_id }}
+    |
+    {{ lesson.client }}
+    |
+    {{ lesson.time_frame }}
+    |
+    {{ lesson.lesson_type }}
+</p>
 {% endfor %}
 
+<hr>
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>Client</th>
-        <th>Time</th>
-        <th>Type</th>
-    </tr>
+<p><strong>Date:</strong> {{ selected_date }}</p>
 
-    {% for lesson in lesson_rows[:10] %}
-    <tr>
-        <td>{{ lesson.lesson_id }}</td>
-        <td>{{ lesson.client }}</td>
-        <td>{{ lesson.time_frame }}</td>
-        <td>{{ lesson.lesson_type }}</td>
-    </tr>
-    {% endfor %}
-</table>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
 
-<p>Date: {{ selected_date }}</p>
-
-<table border="1" cellpadding="8" cellspacing="0">
-
-    <tr>
-        <th>Time</th>
+    <tr style="background:#f0f0f0;">
+        <th style="width:140px;">Time</th>
 
         {% for teacher in teacher_names %}
             <th>{{ teacher }}</th>
@@ -48,14 +35,59 @@
     {% for time in times %}
     <tr>
 
-        <td>
+        <td valign="top">
             <strong>{{ time }}</strong>
         </td>
 
         {% for teacher in teacher_names %}
-            <td style="min-width:150px;height:80px;">
-                Available
-            </td>
+
+        <td
+            style="
+                min-width:180px;
+                height:100px;
+                vertical-align:top;
+                background:#fafafa;
+            "
+        >
+
+            {% set found = false %}
+
+            {% for lesson in lesson_rows %}
+
+                {% if lesson.time_frame == time %}
+
+                    <div
+                        style="
+                            background:#cfe2ff;
+                            border:1px solid #0d6efd;
+                            border-radius:6px;
+                            padding:6px;
+                            margin-bottom:4px;
+                        "
+                    >
+                        <strong>{{ lesson.client }}</strong><br>
+
+                        {{ lesson.lesson_type }}<br>
+
+                        {% if lesson.horse %}
+                            🐴 {{ lesson.horse }}
+                        {% endif %}
+                    </div>
+
+                    {% set found = true %}
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if not found %}
+                <div style="color:#999;">
+                    Available
+                </div>
+            {% endif %}
+
+        </td>
+
         {% endfor %}
 
     </tr>
