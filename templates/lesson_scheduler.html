@@ -1,8 +1,17 @@
 <h2>📅 Lesson Scheduler</h2>
 
-<p>
-    <strong>Date:</strong> {{ selected_date }}
-</p>
+<form method="GET">
+
+    <strong>Date:</strong>
+
+    <input
+        type="date"
+        name="selected_date"
+        value="{{ selected_date }}"
+        onchange="this.form.submit();"
+    >
+
+</form>
 
 <p>
     <strong>Lessons:</strong> {{ lesson_rows|length }}
