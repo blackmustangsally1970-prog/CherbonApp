@@ -1,49 +1,88 @@
 <h2>📅 Lesson Scheduler</h2>
 
-<h3>Lesson Count: {{ lesson_rows|length }}</h3>
-
-<hr>
-
-<h4>Sample Lessons</h4>
-
-{% for lesson in lesson_rows[:5] %}
 <p>
-    {{ lesson.lesson_id }}
-    |
-    {{ lesson.client }}
-    |
-    {{ lesson.time_frame }}
-    |
-    {{ lesson.lesson_type }}
+    <strong>Date:</strong> {{ selected_date }}
 </p>
-{% endfor %}
+
+<p>
+    <strong>Lessons:</strong> {{ lesson_rows|length }}
+</p>
 
 <hr>
-
-<p><strong>Date:</strong> {{ selected_date }}</p>
 
 <table border="1" cellpadding="8" cellspacing="0" width="100%">
 
     <tr style="background:#f0f0f0;">
-        <th style="width:140px;">Time</th>
 
-        {% for teacher in teacher_names %}
-            <th>{{ teacher }}</th>
-        {% endfor %}
+        <th style="width:120px;">
+            Time
+        </th>
+
+        <th>
+            T1<br>
+            <select>
+                <option selected>Penne</option>
+                {% for teacher in teacher_names %}
+                    <option>{{ teacher }}</option>
+                {% endfor %}
+            </select>
+        </th>
+
+        <th>
+            T2<br>
+            <select>
+                <option selected>Tamara</option>
+                {% for teacher in teacher_names %}
+                    <option>{{ teacher }}</option>
+                {% endfor %}
+            </select>
+        </th>
+
+        <th>
+            T3<br>
+            <select>
+                <option></option>
+                {% for teacher in teacher_names %}
+                    <option>{{ teacher }}</option>
+                {% endfor %}
+            </select>
+        </th>
+
+        <th>
+            T4<br>
+            <select>
+                <option></option>
+                {% for teacher in teacher_names %}
+                    <option>{{ teacher }}</option>
+                {% endfor %}
+            </select>
+        </th>
+
+        <th>
+            T5<br>
+            <select>
+                <option></option>
+                {% for teacher in teacher_names %}
+                    <option>{{ teacher }}</option>
+                {% endfor %}
+            </select>
+        </th>
+
     </tr>
 
     {% for time in times %}
+
     <tr>
 
         <td valign="top">
             <strong>{{ time }}</strong>
         </td>
 
-        {% for teacher in teacher_names %}
+        {% for slot in range(1,6) %}
 
         <td
             style="
-                min-width:180px;
+                min-width:220px;
                 height:100px;
                 vertical-align:top;
                 background:#fafafa;
@@ -56,27 +95,39 @@
 
                 {% if lesson.time_frame.split(' - ')[0] == time %}
 
-                    <div
-                        style="
-                            background:#cfe2ff;
-                            border:1px solid #0d6efd;
-                            border-radius:6px;
-                            padding:6px;
-                            margin-bottom:4px;
-                        "
-                    >
-<strong>{{ lesson.client }}</strong><br>
+                    {% set lesson_slot = 2 %}
 
-{{ lesson.time_frame }}<br>
+                    {% if lesson.lesson_type == 'Arena' %}
+                        {% set lesson_slot = 1 %}
+                    {% endif %}
 
-{{ lesson.lesson_type }}
+                    {% if lesson_slot == slot %}
 
-                        {% if lesson.horse %}
-                            🐴 {{ lesson.horse }}
-                        {% endif %}
-                    </div>
+                        <div
+                            style="
+                                background:#cfe2ff;
+                                border:1px solid #0d6efd;
+                                border-radius:6px;
+                                padding:6px;
+                                margin-bottom:4px;
+                            "
+                        >
 
-                    {% set found = true %}
+                            <strong>{{ lesson.client }}</strong><br>
+
+                            {{ lesson.time_frame }}<br>
+
+                            {{ lesson.lesson_type }}
+
+                            {% if lesson.horse %}
+                                <br>🐴 {{ lesson.horse }}
+                            {% endif %}
+
+                        </div>
+
+                        {% set found = true %}
+
+                    {% endif %}
 
                 {% endif %}
 
@@ -93,6 +144,7 @@
         {% endfor %}
 
     </tr>
+
     {% endfor %}
 
 </table>
