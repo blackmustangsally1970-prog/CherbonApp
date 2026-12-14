@@ -1,3 +1,6 @@
+from datetime import datetime
+from extensions import db
+
 class WeddingTimelineEvent(db.Model):
     __tablename__ = 'wedding_timeline_events'
 
