@@ -5397,13 +5397,20 @@ def create_app():
                 l.lesson_type
             )
 
+        # Build unique start times only
+
+        scheduler_times = sorted({
+            t.split(" - ")[0].strip()
+            for t in ctx["times"]
+        })
+
         return render_template(
             "lesson_scheduler.html",
             selected_date=selected_date_str,
             teacher_blocks=teacher_blocks_json,
             teacher_names=ctx["teacher_names"],
             lesson_rows=ctx["lesson_rows"],
-            times=ctx["times"]
+            times=scheduler_times
         )
 
     @app.route('/lessons_by_date', methods=['GET', 'POST'])

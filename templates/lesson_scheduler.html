@@ -54,7 +54,7 @@
 
             {% for lesson in lesson_rows %}
 
-                {% if lesson.time_frame == time %}
+                {% if lesson.time_frame.split(' - ')[0] == time %}
 
                     <div
                         style="
@@ -65,9 +65,11 @@
                             margin-bottom:4px;
                         "
                     >
-                        <strong>{{ lesson.client }}</strong><br>
+<strong>{{ lesson.client }}</strong><br>
 
-                        {{ lesson.lesson_type }}<br>
+{{ lesson.time_frame }}<br>
+
+{{ lesson.lesson_type }}
 
                         {% if lesson.horse %}
                             🐴 {{ lesson.horse }}
