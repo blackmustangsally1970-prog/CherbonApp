@@ -18,6 +18,9 @@ from weddings.models import (
     InspirationItem,
     InspirationPhoto
 )
+from weddings.models.wedding_planning_form import WeddingPlanningForm
+from weddings.models.wedding_timeline_event import WeddingTimelineEvent
+
 
 from weddings.models.wedding_terms_acceptance import (
     WeddingTermsAcceptance
@@ -71,6 +74,32 @@ def wedding_hub(wedding_id):
         abort(403)
 
     return render_template('weddings/hub.html', wedding=w)
+
+@hub_bp.route('/<int:wedding_id>/planning')
+@login_required
+def wedding_planning_form(wedding_id):
+
+    wedding = Wedding.query.get_or_404(wedding_id)
+
+    planning = WeddingPlanningForm.query.filter_by(
+        wedding_id=wedding.id
+    ).first()
+
+    if not planning:
+
+        planning = WeddingPlanningForm(
+            wedding_id=wedding.id
+        )
+
+        db.session.add(planning)
+        db.session.commit()
+
+    return render_template(
+        'weddings/wedding_planning_form.html',
+        wedding=wedding,
+        planning=planning
+    )
+
 
 
 @hub_bp.route('/postponed')
@@ -1413,6 +1442,8 @@ Date: {appointment_date.strftime('%d/%m/%Y')}
 Time: {appointment_time}
 """
 
+        print("REACHED EMAIL SECTION")
+
         try:
 
             send_email(
@@ -1421,12 +1452,13 @@ Time: {appointment_time}
                 admin_body
             )
 
+            print("EMAIL SENT")
+
         except Exception as e:
 
             print(
                 f"ADMIN EMAIL FAILED: {e}"
             )
-
         try:
 
             h, m = map(

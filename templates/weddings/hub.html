@@ -99,6 +99,22 @@
         </div>
         {% endif %}
 
+
+<div class="hub-card">
+    <h4 class="section-title">📋 Wedding Planning</h4>
+
+    <p>
+        Guest numbers, menus, ceremony setup,
+        reception setup and timeline information.
+    </p>
+
+    <a href="{{ url_for('hub.wedding_planning_form',
+                        wedding_id=wedding.id) }}"
+       class="btn btn-success">
+        Open Wedding Planning Form
+    </a>
+</div>
+
         <!-- VENDOR STATUS BANNER -->
         {% set vendor_confirmed = (
             wedding.caterer_confirmed_at and
