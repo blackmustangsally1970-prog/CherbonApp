@@ -1402,6 +1402,31 @@ def book_viewing_v2():
 
         db.session.commit()
 
+        admin_body = f"""
+New Viewing Appointment Booked
+
+Name: {appt.name}
+Email: {appt.email}
+Phone: {appt.phone}
+
+Date: {appointment_date.strftime('%d/%m/%Y')}
+Time: {appointment_time}
+"""
+
+        try:
+
+            send_email(
+                "weddings@cherbonwaters.com.au",
+                f"New Viewing Appointment - {appt.name}",
+                admin_body
+            )
+
+        except Exception as e:
+
+            print(
+                f"ADMIN EMAIL FAILED: {e}"
+            )
+
         try:
 
             h, m = map(

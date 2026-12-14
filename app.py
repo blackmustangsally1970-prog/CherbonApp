@@ -7921,8 +7921,8 @@ def create_app():
         # ====================================
 
         success = send_sms_clicksend(
-            to_number="61430151331",
-            # to_number=farrier.mobile,
+            # to_number="61430151331",
+            to_number=farrier.mobile,
             message=message,
             sender_number=app.config['EQUESTRIAN_SENDER']
         )
