@@ -25,12 +25,45 @@
     padding: 3px;
 }
 
+.teacher-select {
+    width: 90px;
+}
+
+.summary-card {
+    border-radius: 4px;
+    padding: 4px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.summary-green {
+    background: #d4edda;
+    border: 1px solid #28a745;
+}
+
+.summary-amber {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+}
+
+.summary-red {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+}
+
+.lesson-details {
+    display: none;
+    margin-top: 4px;
+}
+
 .lesson-card {
     background: #cfe2ff;
     border: 1px solid #0d6efd;
     border-radius: 4px;
     padding: 2px 4px;
-    margin-bottom: 1px;
+    margin-bottom: 2px;
     line-height: 1.1;
     font-size: 12px;
 }
@@ -38,18 +71,6 @@
 .lesson-card.cancelled {
     background: #f8d7da;
     border: 1px solid #dc3545;
-}
-
-.teacher-select {
-    width: 90px;
-}
-
-.lesson-details {
-    display: none;
-}
-
-.summary-card {
-    cursor: pointer;
 }
 
 </style>
@@ -160,30 +181,73 @@
 
         <td class="teacher-cell">
 
+            {% set rider_count = namespace(value=0) %}
+            {% set cancel_count = namespace(value=0) %}
+
+            {# Count lessons in this teacher/time slot #}
+
             {% for lesson in lesson_rows %}
 
                 {% if lesson.time_frame.split(' - ')[0] == time %}
 
-{% set lesson_tags = merged_tags.get(lesson.lesson_id, []) %}
+                    {% set lesson_tags = merged_tags.get(lesson.lesson_id, []) %}
 
-{% if ('T' ~ slot) in lesson_tags %}
+                    {% if ('T' ~ slot) in lesson_tags %}
 
-                        <div class="lesson-card{% if lesson.attendance == 'C' %} cancelled{% endif %}">
-
-                            <strong>{{ lesson.client }}</strong>
-
-                            {% if lesson.attendance != 'C' %}
-                                <br>
-                                {{ lesson.time_frame }}
-                            {% endif %}
-
-                        </div>
+                        {% if lesson.attendance == 'C' %}
+                            {% set cancel_count.value = cancel_count.value + 1 %}
+                        {% else %}
+                            {% set rider_count.value = rider_count.value + 1 %}
+                        {% endif %}
 
                     {% endif %}
 
                 {% endif %}
 
             {% endfor %}
+
+            {% if rider_count.value > 0 or cancel_count.value > 0 %}
+
+                {% if rider_count.value > 0 and cancel_count.value == 0 %}
+                    {% set summary_class = "summary-green" %}
+                {% elif rider_count.value > 0 and cancel_count.value > 0 %}
+                    {% set summary_class = "summary-amber" %}
+                {% else %}
+                    {% set summary_class = "summary-red" %}
+                {% endif %}
+
+                <div
+                    class="summary-card {{ summary_class }}"
+                    onclick="toggleDetails(this)"
+                >
+                    {{ rider_count.value }}R {{ cancel_count.value }}C
+                </div>
+
+                <div class="lesson-details">
+
+                    {% for lesson in lesson_rows %}
+
+                        {% if lesson.time_frame.split(' - ')[0] == time %}
+
+                            {% set lesson_tags = merged_tags.get(lesson.lesson_id, []) %}
+
+                            {% if ('T' ~ slot) in lesson_tags %}
+
+                                <div class="lesson-card{% if lesson.attendance == 'C' %} cancelled{% endif %}">
+
+                                    <strong>{{ lesson.client }}</strong>
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
 
         </td>
 
@@ -223,5 +287,19 @@ document.getElementById('next-day').onclick = function() {
 
     d.form.submit();
 };
+
+function toggleDetails(card) {
+
+    const details = card.nextElementSibling;
+
+    if (!details) return;
+
+    if (details.style.display === 'block') {
+        details.style.display = 'none';
+    } else {
+        details.style.display = 'block';
+    }
+
+}
 
 </script>
