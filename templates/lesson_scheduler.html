@@ -10,7 +10,7 @@
 
 <hr>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<table border="1" cellpadding="4" cellspacing="0">
 
     <tr style="background:#f0f0f0;">
 
@@ -20,7 +20,7 @@
 
         <th>
             T1<br>
-            <select>
+            <select style="width:90px;">
                 <option selected>Penne</option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -40,7 +40,7 @@
 
         <th>
             T3<br>
-            <select>
+            <select style="width:90px;">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -50,7 +50,7 @@
 
         <th>
             T4<br>
-            <select>
+            <select style="width:90px;">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -60,7 +60,7 @@
 
         <th>
             T5<br>
-            <select>
+            <select style="width:90px;">
                 <option></option>
                 {% for teacher in teacher_names %}
                     <option>{{ teacher }}</option>
@@ -82,8 +82,8 @@
 
         <td
             style="
-                min-width:100px;
-                height:100px;
+                width:110px;
+                height:80px;
                 vertical-align:top;
                 background:#fafafa;
             "
