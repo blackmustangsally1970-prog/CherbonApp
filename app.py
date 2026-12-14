@@ -5405,12 +5405,19 @@ def create_app():
             if lesson.time_frame
         })
 
+
+        print("MERGED TAGS SAMPLE")
+
+        for lesson_id, tags in list(ctx["merged_tags"].items())[:10]:
+            print(lesson_id, tags)
+
         return render_template(
             "lesson_scheduler.html",
             selected_date=selected_date_str,
             teacher_blocks=teacher_blocks_json,
             teacher_names=ctx["teacher_names"],
             lesson_rows=ctx["lesson_rows"],
+            merged_tags=ctx["merged_tags"],
             times=scheduler_times
         )
 
