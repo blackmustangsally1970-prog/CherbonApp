@@ -164,13 +164,9 @@
 
                 {% if lesson.time_frame.split(' - ')[0] == time %}
 
-                    {% set lesson_slot = 2 %}
+{% set lesson_tags = merged_tags.get(lesson.lesson_id, []) %}
 
-                    {% if lesson.lesson_type == 'Arena' %}
-                        {% set lesson_slot = 1 %}
-                    {% endif %}
-
-                    {% if lesson_slot == slot %}
+{% if ('T' ~ slot) in lesson_tags %}
 
                         <div class="lesson-card{% if lesson.attendance == 'C' %} cancelled{% endif %}">
 
