@@ -5406,10 +5406,12 @@ def create_app():
         })
 
 
-        print("MERGED TAGS SAMPLE")
 
-        for lesson_id, tags in list(ctx["merged_tags"].items())[:10]:
-            print(lesson_id, tags)
+        print("MERGED TAGS EXISTS")
+
+        print(type(ctx.get("merged_tags")))
+
+        print(ctx.get("merged_tags"))
 
         return render_template(
             "lesson_scheduler.html",
