@@ -136,9 +136,12 @@
         font-size:12px;
     "
 >
-  <strong>{{ lesson.client }}</strong><br>
+<strong>{{ lesson.client }}</strong>
 
-                            {{ lesson.time_frame }}<br>
+{% if lesson.attendance != 'C' %}
+    <br>
+    {{ lesson.time_frame }}
+{% endif %}
 
                         </div>
 
