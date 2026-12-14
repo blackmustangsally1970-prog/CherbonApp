@@ -2,22 +2,30 @@
 
 <p>Date: {{ selected_date }}</p>
 
-<hr>
+<table border="1" cellpadding="8" cellspacing="0">
 
-<h4>Teachers</h4>
+    <tr>
+        <th>Time</th>
 
-<ul>
-{% for teacher in teacher_names %}
-    <li>{{ teacher }}</li>
-{% endfor %}
-</ul>
+        {% for teacher in teacher_names %}
+            <th>{{ teacher }}</th>
+        {% endfor %}
+    </tr>
 
-<hr>
+    {% for time in times %}
+    <tr>
 
-<h4>Time Slots</h4>
+        <td>
+            <strong>{{ time }}</strong>
+        </td>
 
-<ul>
-{% for time in times %}
-    <li>{{ time }}</li>
-{% endfor %}
-</ul>
+        {% for teacher in teacher_names %}
+            <td style="min-width:150px;height:80px;">
+                Available
+            </td>
+        {% endfor %}
+
+    </tr>
+    {% endfor %}
+
+</table>
