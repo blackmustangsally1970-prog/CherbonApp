@@ -97,12 +97,39 @@ def wedding_planning_form(wedding_id):
         db.session.add(planning)
         db.session.commit()
 
+    if request.method == 'POST':
+
+        planning.guest_adults = (
+            request.form.get('guest_adults') or 0
+        )
+
+        planning.guest_children = (
+            request.form.get('guest_children') or 0
+        )
+
+        planning.vendor_meals = (
+            request.form.get('vendor_meals') or 0
+        )
+
+        db.session.commit()
+
+        flash(
+            'Guest numbers saved.',
+            'success'
+        )
+
+        return redirect(
+            url_for(
+                'hub.wedding_planning_form',
+                wedding_id=wedding.id
+            )
+        )
+
     return render_template(
         'weddings/wedding_planning_form.html',
         wedding=wedding,
         planning=planning
     )
-
 
 
 @hub_bp.route('/postponed')
