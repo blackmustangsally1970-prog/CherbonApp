@@ -20,6 +20,7 @@ from services.disclaimers.name_tools import (
 )
 from equestrian.services import build_lessons_context
 
+
 from receipt_parsers.generic import parse_receipt
 from receipt_parsers.dispatcher import parse_by_vendor
 
@@ -1594,6 +1595,8 @@ def create_app():
     from weddings.routes.public import public_bp
     app.register_blueprint(public_bp, url_prefix="/weddings")
 
+    from equestrian.routes import equestrian_bp
+    app.register_blueprint(equestrian_bp)
 
     # ⭐ THEN import models
     from weddings.models.wedding import Wedding
