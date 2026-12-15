@@ -52,6 +52,70 @@
 
     </div>
 
+<div class="card mb-4">
+
+    <div class="card-header">
+        Guest Numbers
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Adults
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="guest_adults"
+                    value="{{ planning.guest_adults or '' }}">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Children
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="guest_children"
+                    value="{{ planning.guest_children or '' }}">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Vendor Meals
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="vendor_meals"
+                    value="{{ planning.vendor_meals or '' }}">
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-success">
+            Save Progress
+        </button>
+
+    </div>
+
+</div>
+
 </div>
 
 </form>
