@@ -1419,8 +1419,12 @@ def book_viewing_v2():
 
             return redirect(request.url)
 
+        clean_name = " ".join(
+            request.form['name'].split()
+        ).title()
+
         appt = Appointment(
-            name=request.form['name'],
+            name=clean_name,
             email=request.form['email'],
             phone=request.form['phone'],
             day=appointment_date,
@@ -1506,11 +1510,15 @@ def appointment_exceptions():
     if current_user.role not in ['admin', 'management']:
         abort(403)
 
-    date_blockouts = AppointmentBlockout.query.order_by(
+    date_blockouts = AppointmentBlockout.query.filter(
+        AppointmentBlockout.end_date >= date.today()
+    ).order_by(
         AppointmentBlockout.start_date.asc()
     ).all()
 
-    time_blockouts = AppointmentSlotBlockout.query.order_by(
+    time_blockouts = AppointmentSlotBlockout.query.filter(
+        AppointmentSlotBlockout.appointment_date >= date.today()
+    ).order_by(
         AppointmentSlotBlockout.appointment_date.asc(),
         AppointmentSlotBlockout.appointment_time.asc()
     ).all()
