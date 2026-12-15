@@ -2402,6 +2402,14 @@ def approve_tc_submission(submission_id):
 
     db.session.flush()
 
+    planning = WeddingPlanningForm(
+        wedding_id=wedding.id,
+        guest_adults=submission.guest_count or 0,
+        planning_status='Draft'
+    )
+
+    db.session.add(planning)
+
     submission.status = 'approved'
 
     submission.approved_wedding_id = (
