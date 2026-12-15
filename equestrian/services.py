@@ -5,6 +5,12 @@ from datetime import datetime, time
 
 from extensions import db
 
+from equestrian.helpers import (
+    norm,
+    norm_timerange_key,
+    to_proper_case
+)
+
 from models import (
     Lesson,
     Client,
@@ -29,23 +35,6 @@ def build_lessons_context(selected_date, selected_date_str):
         get_static_teachers
     )
 
-    def norm(s):
-        return (s or "").strip().lower()
-
-    def norm_timerange_key(timerange):
-        return (
-            (timerange or "")
-            .replace(" ", "")
-            .lower()
-        )
-
-    def to_proper_case(s):
-        if not s:
-            return ""
-        return " ".join(
-            word.capitalize()
-            for word in str(s).split()
-        )
     grouped_lessons = {}
 
     horse_list = [
