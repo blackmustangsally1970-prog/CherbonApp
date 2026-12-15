@@ -91,7 +91,8 @@ def wedding_planning_form(wedding_id):
     if not planning:
 
         planning = WeddingPlanningForm(
-            wedding_id=wedding.id
+            wedding_id=wedding.id,
+            guest_adults=wedding.est_guests
         )
 
         db.session.add(planning)
