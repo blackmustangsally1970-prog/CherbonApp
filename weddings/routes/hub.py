@@ -55,13 +55,37 @@ def weddings_master():
         abort(403)
 
     weddings = Wedding.query.filter(
-        Wedding.booking_status.notin_(["archived", "cancelled", "postponed"])
+        Wedding.booking_status.notin_([
+            "archived",
+            "cancelled",
+            "postponed"
+        ])
     ).order_by(
         Wedding.wedding_date.asc(),
         Wedding.start_time.asc()
     ).all()
 
-    return render_template('weddings/master.html', weddings=weddings)
+    for w in weddings:
+
+        planning = WeddingPlanningForm.query.filter_by(
+            wedding_id=w.id
+        ).first()
+
+        if planning:
+
+            adults = planning.guest_adults or 0
+            children = planning.guest_children or 0
+
+            w.display_pax = adults + children
+
+        else:
+
+            w.display_pax = w.est_guests
+
+    return render_template(
+        'weddings/master.html',
+        weddings=weddings
+    )
 
 @hub_bp.route('/<int:wedding_id>/hub')
 @login_required
