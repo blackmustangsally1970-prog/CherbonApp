@@ -75,7 +75,10 @@ def wedding_hub(wedding_id):
 
     return render_template('weddings/hub.html', wedding=w)
 
-@hub_bp.route('/<int:wedding_id>/planning')
+@hub_bp.route(
+    '/<int:wedding_id>/planning',
+    methods=['GET', 'POST']
+)
 @login_required
 def wedding_planning_form(wedding_id):
 
