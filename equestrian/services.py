@@ -24,14 +24,28 @@ def build_lessons_context(selected_date, selected_date_str):
     """
 
     from app import (
-        norm,
-        norm_timerange_key,
         normalize_name_for_lookup,
-        to_proper_case,
         get_static_horses,
         get_static_teachers
     )
 
+    def norm(s):
+        return (s or "").strip().lower()
+
+    def norm_timerange_key(timerange):
+        return (
+            (timerange or "")
+            .replace(" ", "")
+            .lower()
+        )
+
+    def to_proper_case(s):
+        if not s:
+            return ""
+        return " ".join(
+            word.capitalize()
+            for word in str(s).split()
+        )
     grouped_lessons = {}
 
     horse_list = [
