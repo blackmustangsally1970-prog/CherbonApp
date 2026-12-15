@@ -3,9 +3,9 @@
 from collections import defaultdict
 from datetime import datetime, time
 
-from app import db
+from extensions import db
 
-from app import (
+from models import (
     Lesson,
     Client,
     Time,
@@ -16,21 +16,21 @@ from app import (
     TeacherSlot
 )
 
-from app import (
-    norm,
-    norm_timerange_key,
-    normalize_name_for_lookup,
-    to_proper_case,
-    get_static_horses,
-    get_static_teachers
-)
-
 
 def build_lessons_context(selected_date, selected_date_str):
     """
     Takes a date + its string form and returns the full context
     needed by lessons_by_date.html.
     """
+
+    from app import (
+        norm,
+        norm_timerange_key,
+        normalize_name_for_lookup,
+        to_proper_case,
+        get_static_horses,
+        get_static_teachers
+    )
 
     grouped_lessons = {}
 
