@@ -41,3 +41,8 @@ class WeddingPlanningForm(db.Model):
             uselist=False
         )
     )
+
+    planning_status = db.Column(
+        db.String(20),
+        default='Draft'
+    )
