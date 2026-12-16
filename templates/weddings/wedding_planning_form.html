@@ -156,6 +156,172 @@
             name="additional_information">{{ planning.additional_information or '' }}</textarea>
 
     </div>
+
+<div class="card mb-4">
+
+    <div class="card-header">
+        Ceremony Preferences
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Ceremony at Cherbon Waters?
+            </label>
+
+            <select
+                class="form-control"
+                name="ceremony_at_cherbon">
+
+                <option value="yes"
+                    {% if planning.ceremony_at_cherbon %}selected{% endif %}>
+                    Yes
+                </option>
+
+                <option value="no"
+                    {% if not planning.ceremony_at_cherbon %}selected{% endif %}>
+                    No
+                </option>
+
+            </select>
+
+            <small class="text-muted">
+                Select No if your ceremony is taking place
+                at a church or another location before
+                arriving at Cherbon Waters.
+            </small>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Ceremony Location
+            </label>
+
+            <select
+                class="form-control"
+                name="ceremony_location">
+
+                <option value="">-- Select --</option>
+
+                <option value="Gazebo"
+                    {% if planning.ceremony_location == 'Gazebo' %}selected{% endif %}>
+                    Gazebo
+                </option>
+
+                <option value="Lawn"
+                    {% if planning.ceremony_location == 'Lawn' %}selected{% endif %}>
+                    Lawn
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Additional Americana Chairs Required
+            </label>
+
+            <input
+                type="number"
+                class="form-control"
+                name="americana_extra_chairs"
+                value="{{ planning.americana_extra_chairs or 0 }}">
+
+            <small class="text-muted">
+                22 Americana chairs are included.
+                Additional chairs are available at $7 each.
+            </small>
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                value="yes"
+                name="sound_system_required"
+                {% if planning.sound_system_required %}checked{% endif %}>
+
+            <label class="form-check-label">
+                Cherbon Waters Sound System & Microphone
+            </label>
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                value="yes"
+                name="registry_table_required"
+                {% if planning.registry_table_required %}checked{% endif %}>
+
+            <label class="form-check-label">
+                Registry Table Required
+            </label>
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                value="yes"
+                name="tiffany_chairs_required"
+                {% if planning.tiffany_chairs_required %}checked{% endif %}>
+
+            <label class="form-check-label">
+                Upgrade to Tiffany Chairs ($12 each)
+            </label>
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                value="yes"
+                name="fresh_petal_confetti"
+                {% if planning.fresh_petal_confetti %}checked{% endif %}>
+
+            <label class="form-check-label">
+                Fresh Petal Confetti
+            </label>
+
+        </div>
+
+        <div class="alert alert-warning">
+
+            <strong>Important:</strong>
+
+            Only fresh flower petals are permitted.
+
+            Dried petals, treated petals and other forms
+            of confetti are not permitted as they are not
+            wildlife friendly.
+
+            <hr>
+
+            If you have cultural traditions or special
+            ceremony requirements, please include them
+            in the Additional Information section.
+
+        </div>
+
+    </div>
+
+</div>
+
         <button
             type="submit"
             class="btn btn-success">
