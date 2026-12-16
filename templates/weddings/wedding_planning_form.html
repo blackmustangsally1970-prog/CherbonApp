@@ -165,9 +165,12 @@
         <textarea
             class="form-control"
             rows="6"
-            name="additional_information">{{ planning.additional_information or '' }}</textarea>
+            name="additional_information">{{ planning.additional_information or '' }}
+</textarea>
 
     </div>
+</div> <!-- End Additional Information card -->
+
 
 <div class="card mb-4">
 
@@ -183,9 +186,10 @@
                 Ceremony at Cherbon Waters?
             </label>
 
-            <select
-                class="form-control"
-                name="ceremony_at_cherbon">
+<select
+    class="form-control"
+    id="ceremony_at_cherbon"
+    name="ceremony_at_cherbon">
 
                 <option value="yes"
                     {% if planning.ceremony_at_cherbon %}selected{% endif %}>
@@ -207,11 +211,13 @@
 
         </div>
 
-        <div class="mb-3">
+<div id="ceremony-details">
 
-            <label class="form-label">
-                Ceremony Location
-            </label>
+    <div class="mb-3">
+
+        <label class="form-label">
+            Ceremony Location
+        </label>
 
             <select
                 class="form-control"
@@ -300,52 +306,81 @@
     </small>
 
 </div>
+</div> <!-- End ceremony-details -->
 
-        <div class="form-check mb-3">
+<div class="mb-3">
 
-            <input
-                class="form-check-input"
-                type="checkbox"
-                value="yes"
-                name="sound_system_required"
-                {% if planning.sound_system_required %}checked{% endif %}>
+    <label class="form-label">
+        Cherbon Waters Sound System & Microphone
+    </label>
 
-            <label class="form-check-label">
-                Cherbon Waters Sound System & Microphone
-            </label>
+    <select
+        class="form-control"
+        name="sound_system_required">
 
-        </div>
+        <option value="no"
+            {% if not planning.sound_system_required %}selected{% endif %}>
+            No
+        </option>
 
-        <div class="form-check mb-3">
+        <option value="yes"
+            {% if planning.sound_system_required %}selected{% endif %}>
+            Yes
+        </option>
 
-            <input
-                class="form-check-input"
-                type="checkbox"
-                value="yes"
-                name="registry_table_required"
-                {% if planning.registry_table_required %}checked{% endif %}>
+    </select>
 
-            <label class="form-check-label">
-                Registry Table Required
-            </label>
+</div>
 
-        </div>
+<div id="ceremony-extras">
 
+    <div class="mb-3">
 
-        <div class="form-check mb-3">
+        <label class="form-label">
+            Registry Table Required?
+        </label>
 
-            <input
-                class="form-check-input"
-                type="checkbox"
-                value="yes"
-                name="fresh_petal_confetti"
-                {% if planning.fresh_petal_confetti %}checked{% endif %}>
+    <select
+        class="form-control"
+        name="registry_table_required">
 
-            <label class="form-check-label">
-                Fresh Petal Confetti
-            </label>
+        <option value="yes"
+            {% if planning.registry_table_required != false %}selected{% endif %}>
+            Yes
+        </option>
 
-        </div>
+        <option value="no"
+            {% if planning.registry_table_required == false %}selected{% endif %}>
+            No
+        </option>
+
+    </select>
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Fresh Petal Confetti?
+    </label>
+
+    <select
+        class="form-control"
+        name="fresh_petal_confetti">
+
+        <option value="no"
+            {% if not planning.fresh_petal_confetti %}selected{% endif %}>
+            No
+        </option>
+
+        <option value="yes"
+            {% if planning.fresh_petal_confetti %}selected{% endif %}>
+            Yes
+        </option>
+
+    </select>
+
+</div>
 
         <div class="alert alert-warning">
 
@@ -364,7 +399,7 @@
             in the Additional Information section.
 
         </div>
-
+</div> <!-- End ceremony-extras -->
     </div>
 
 </div>
@@ -375,11 +410,9 @@
             Save Progress
         </button>
 
-</div>
-
-</div>
-
 </form>
+
+</div> <!-- End main container -->
 
 <script>
 
@@ -432,6 +465,46 @@ document.addEventListener(
 
 </script>
 
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const ceremonySelect =
+        document.getElementById('ceremony_at_cherbon');
+
+    const ceremonyDetails =
+        document.getElementById('ceremony-details');
+
+    const ceremonyExtras =
+        document.getElementById('ceremony-extras');
+
+    function toggleCeremonySections() {
+
+        const ceremonyAtCherbon =
+            ceremonySelect.value === 'yes';
+
+        ceremonyDetails.style.display =
+            ceremonyAtCherbon ? 'block' : 'none';
+
+        ceremonyExtras.style.display =
+            ceremonyAtCherbon ? 'block' : 'none';
+
+    }
+
+    if (ceremonySelect && ceremonyDetails && ceremonyExtras) {
+
+        toggleCeremonySections();
+
+        ceremonySelect.addEventListener(
+            'change',
+            toggleCeremonySections
+        );
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
