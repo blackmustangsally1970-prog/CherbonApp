@@ -20,6 +20,36 @@ class WeddingPlanningForm(db.Model):
     ceremony_location = db.Column(db.String(100))
     ceremony_notes = db.Column(db.Text)
 
+    ceremony_at_cherbon = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    americana_extra_chairs = db.Column(
+        db.Integer,
+        default=0
+    )
+
+    sound_system_required = db.Column(
+        db.Boolean,
+        default=False
+    )
+
+    registry_table_required = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    tiffany_chairs_required = db.Column(
+        db.Boolean,
+        default=False
+    )
+
+    fresh_petal_confetti = db.Column(
+        db.Boolean,
+        default=False
+    )
+    
     reception_style = db.Column(db.String(100))
     reception_notes = db.Column(db.Text)
 

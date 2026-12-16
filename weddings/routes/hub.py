@@ -144,6 +144,37 @@ def wedding_planning_form(wedding_id):
             ) or ''
         )
 
+        planning.ceremony_at_cherbon = (
+            request.form.get(
+                'ceremony_at_cherbon'
+            ) == 'yes'
+        )
+
+        planning.ceremony_location = (
+            request.form.get(
+                'ceremony_location'
+            ) or ''
+        )
+
+        planning.americana_extra_chairs = (
+            request.form.get(
+                'americana_extra_chairs'
+            ) or 0
+        )
+
+        planning.sound_system_required = (
+            request.form.get(
+                'sound_system_required'
+            ) == 'yes'
+        )
+
+        planning.registry_table_required = (
+            request.form.get(
+                'registry_table_required'
+            ) == 'yes'
+        )
+
+        
         db.session.commit()
 
         flash(
