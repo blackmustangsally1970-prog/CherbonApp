@@ -221,6 +221,74 @@
 
         </div>
 
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Ceremony Chair Type
+    </label>
+
+<select
+    class="form-control"
+    id="ceremony_chair_type"
+    name="ceremony_chair_type">
+
+        <option value="Americana"
+            {% if planning.ceremony_chair_type == 'Americana' %}selected{% endif %}>
+            Americana Chairs (22 included)
+        </option>
+
+        <option value="Tiffany"
+            {% if planning.ceremony_chair_type == 'Tiffany' %}selected{% endif %}>
+            Tiffany Chairs ($12 each)
+        </option>
+
+    </select>
+
+</div>
+
+<div
+    id="americana-section"
+    class="mb-3">
+
+    <label class="form-label">
+        Additional Americana Chairs Required
+    </label>
+
+    <input
+        type="number"
+        class="form-control"
+        name="americana_extra_chairs"
+        value="{{ planning.americana_extra_chairs or 0 }}">
+
+    <small class="text-muted">
+        Applies only when Americana Chairs are selected.
+        22 chairs are included. Additional chairs are $7 each.
+    </small>
+
+</div>
+
+<div
+    id="tiffany-section"
+    class="mb-3">
+
+    <label class="form-label">
+        Total Tiffany Chairs Required
+    </label>
+
+    <input
+        type="number"
+        class="form-control"
+        name="tiffany_chair_count"
+        value="{{ planning.tiffany_chair_count or 0 }}">
+
+    <small class="text-muted">
+        Applies only when Tiffany Chairs are selected.
+        Tiffany Chairs are charged at $12 per chair.
+    </small>
+
+</div>
+
         <div class="form-check mb-3">
 
             <input
@@ -251,67 +319,6 @@
 
         </div>
 
-<div class="mb-3">
-
-    <label class="form-label">
-        Ceremony Chair Type
-    </label>
-
-    <select
-        class="form-control"
-        name="ceremony_chair_type">
-
-        <option value="Americana"
-            {% if planning.ceremony_chair_type == 'Americana' %}selected{% endif %}>
-            Americana Chairs (22 included)
-        </option>
-
-        <option value="Tiffany"
-            {% if planning.ceremony_chair_type == 'Tiffany' %}selected{% endif %}>
-            Tiffany Chairs ($12 each)
-        </option>
-
-    </select>
-
-</div>
-
-<div class="mb-3">
-
-    <label class="form-label">
-        Additional Americana Chairs Required
-    </label>
-
-    <input
-        type="number"
-        class="form-control"
-        name="americana_extra_chairs"
-        value="{{ planning.americana_extra_chairs or 0 }}">
-
-    <small class="text-muted">
-        Applies only when Americana Chairs are selected.
-        22 chairs are included. Extras are $7 each.
-    </small>
-
-</div>
-
-<div class="mb-3">
-
-    <label class="form-label">
-        Total Tiffany Chairs Required
-    </label>
-
-    <input
-        type="number"
-        class="form-control"
-        name="tiffany_chair_count"
-        value="{{ planning.tiffany_chair_count or 0 }}">
-
-    <small class="text-muted">
-        Applies only when Tiffany Chairs are selected.
-        Tiffany Chairs are $12 each.
-    </small>
-
-</div>
 
         <div class="form-check mb-3">
 
@@ -361,6 +368,58 @@
 </div>
 
 </form>
+
+<script>
+
+function toggleChairSections() {
+
+    const chairType =
+        document.getElementById(
+            'ceremony_chair_type'
+        ).value;
+
+    const americana =
+        document.getElementById(
+            'americana-section'
+        );
+
+    const tiffany =
+        document.getElementById(
+            'tiffany-section'
+        );
+
+    if (chairType === 'Tiffany') {
+
+        americana.style.display = 'none';
+        tiffany.style.display = 'block';
+
+    } else {
+
+        americana.style.display = 'block';
+        tiffany.style.display = 'none';
+
+    }
+}
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function () {
+
+        toggleChairSections();
+
+        document
+            .getElementById(
+                'ceremony_chair_type'
+            )
+            .addEventListener(
+                'change',
+                toggleChairSections
+            );
+    }
+);
+
+</script>
+
 
 </body>
 </html>
