@@ -136,6 +136,14 @@ def wedding_planning_form(wedding_id):
             request.form.get('vendor_meals') or 0
         )
 
+        # ADD THIS HERE
+
+        planning.additional_information = (
+            request.form.get(
+                'additional_information'
+            ) or ''
+        )
+
         db.session.commit()
 
         flash(
