@@ -40,9 +40,14 @@ class WeddingPlanningForm(db.Model):
         default=True
     )
 
-    tiffany_chairs_required = db.Column(
-        db.Boolean,
-        default=False
+    ceremony_chair_type = db.Column(
+        db.String(20),
+        default='Americana'
+    )
+
+    tiffany_chair_count = db.Column(
+        db.Integer,
+        default=0
     )
 
     fresh_petal_confetti = db.Column(

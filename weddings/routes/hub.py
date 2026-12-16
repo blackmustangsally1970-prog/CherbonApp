@@ -174,7 +174,24 @@ def wedding_planning_form(wedding_id):
             ) == 'yes'
         )
 
-        
+        planning.ceremony_chair_type = (
+            request.form.get(
+                'ceremony_chair_type'
+            ) or 'Americana'
+        )
+
+        planning.tiffany_chair_count = (
+            request.form.get(
+                'tiffany_chair_count'
+            ) or 0
+        )
+
+        planning.fresh_petal_confetti = (
+            request.form.get(
+                'fresh_petal_confetti'
+            ) == 'yes'
+        )
+
         db.session.commit()
 
         flash(

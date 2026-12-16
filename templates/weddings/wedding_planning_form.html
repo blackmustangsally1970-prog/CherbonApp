@@ -221,25 +221,6 @@
 
         </div>
 
-        <div class="mb-3">
-
-            <label class="form-label">
-                Additional Americana Chairs Required
-            </label>
-
-            <input
-                type="number"
-                class="form-control"
-                name="americana_extra_chairs"
-                value="{{ planning.americana_extra_chairs or 0 }}">
-
-            <small class="text-muted">
-                22 Americana chairs are included.
-                Additional chairs are available at $7 each.
-            </small>
-
-        </div>
-
         <div class="form-check mb-3">
 
             <input
@@ -270,20 +251,67 @@
 
         </div>
 
-        <div class="form-check mb-3">
+<div class="mb-3">
 
-            <input
-                class="form-check-input"
-                type="checkbox"
-                value="yes"
-                name="tiffany_chairs_required"
-                {% if planning.tiffany_chairs_required %}checked{% endif %}>
+    <label class="form-label">
+        Ceremony Chair Type
+    </label>
 
-            <label class="form-check-label">
-                Upgrade to Tiffany Chairs ($12 each)
-            </label>
+    <select
+        class="form-control"
+        name="ceremony_chair_type">
 
-        </div>
+        <option value="Americana"
+            {% if planning.ceremony_chair_type == 'Americana' %}selected{% endif %}>
+            Americana Chairs (22 included)
+        </option>
+
+        <option value="Tiffany"
+            {% if planning.ceremony_chair_type == 'Tiffany' %}selected{% endif %}>
+            Tiffany Chairs ($12 each)
+        </option>
+
+    </select>
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Additional Americana Chairs Required
+    </label>
+
+    <input
+        type="number"
+        class="form-control"
+        name="americana_extra_chairs"
+        value="{{ planning.americana_extra_chairs or 0 }}">
+
+    <small class="text-muted">
+        Applies only when Americana Chairs are selected.
+        22 chairs are included. Extras are $7 each.
+    </small>
+
+</div>
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Total Tiffany Chairs Required
+    </label>
+
+    <input
+        type="number"
+        class="form-control"
+        name="tiffany_chair_count"
+        value="{{ planning.tiffany_chair_count or 0 }}">
+
+    <small class="text-muted">
+        Applies only when Tiffany Chairs are selected.
+        Tiffany Chairs are $12 each.
+    </small>
+
+</div>
 
         <div class="form-check mb-3">
 
