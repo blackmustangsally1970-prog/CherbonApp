@@ -147,7 +147,7 @@ def wedding_planning_form(wedding_id):
         db.session.commit()
 
         flash(
-            'Guest numbers saved.',
+            'Wedding planning information updated successfully.',
             'success'
         )
 
