@@ -191,6 +191,134 @@
             padding-top: 20px;
         }
 
+/* =========================================
+   V2 TEACHER ALLOCATION POPUP
+   ========================================= */
+
+.teacher-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 35, 55, 0.55);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.teacher-modal-overlay.visible {
+    display: flex;
+}
+
+.teacher-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+.teacher-modal-header {
+    background: #e6effd;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.teacher-modal-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #17447b;
+}
+
+.teacher-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.teacher-modal-body {
+    padding: 18px;
+}
+
+.teacher-modal-meta {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.teacher-button-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.teacher-select-btn {
+    padding: 12px 4px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.teacher-select-btn.selected {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.teacher-select-btn.busy:not(.selected) {
+    background: #fff7ed;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.teacher-modal-warning {
+    padding: 10px;
+    margin-top: 12px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 7px;
+    color: #92400e;
+    font-size: 12px;
+}
+
+.teacher-modal-warning.safe {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.teacher-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.teacher-modal-actions button {
+    padding: 9px 14px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.teacher-modal-apply {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb !important;
+}
+
+.teacher-modal-cancel {
+    background: white;
+    color: #334155;
+}
+
 </style>
 
 </head>
@@ -292,6 +420,8 @@
 
 <div class="lesson-time">
     {{ timerange }}
+</div>
+
 <div class="overlap-label"
      onclick="event.stopPropagation(); toggleOverlapPanel(this);">
 
@@ -354,12 +484,193 @@
 
 </div>
 
-<script>
-function toggleLessonCard(card) {
-    card.classList.toggle("expanded");
-}
-</script>
+<!-- =========================================
+     V2 TEACHER ALLOCATION POPUP
+     ========================================= -->
 
+<div id="teacher-modal-overlay"
+     class="teacher-modal-overlay">
+
+    <div class="teacher-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="teacher-modal-title">
+
+        <div class="teacher-modal-header">
+
+            <div id="teacher-modal-title"
+                 class="teacher-modal-title">
+                Manage Lesson
+            </div>
+
+            <button type="button"
+                    class="teacher-modal-close"
+                    id="teacher-modal-close">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="teacher-modal-body">
+
+            <div id="teacher-modal-meta"
+                 class="teacher-modal-meta">
+            </div>
+
+            <strong>Assign Teachers</strong>
+
+            <div id="teacher-button-grid"
+                 class="teacher-button-grid">
+            </div>
+
+            <div id="teacher-modal-warning"
+                 class="teacher-modal-warning">
+            </div>
+
+            <div class="teacher-modal-actions">
+
+                <button type="button"
+                        id="teacher-modal-apply"
+                        class="teacher-modal-apply">
+                    Apply Changes
+                </button>
+
+                <button type="button"
+                        id="teacher-modal-cancel"
+                        class="teacher-modal-cancel">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let selectedLessonCard = null;
+let draftTeacherTags = [];
+
+function toggleLessonCard(card) {
+
+    selectedLessonCard = card;
+
+    const title = card.querySelector(".lesson-title")
+                      .textContent.trim();
+
+    const start = card.dataset.start;
+    const end = card.dataset.end;
+
+    const teacher = card.dataset.teacher;
+
+    document.getElementById("teacher-modal-title")
+        .textContent = title;
+
+    document.getElementById("teacher-modal-meta")
+        .textContent =
+            start + " - " + end +
+            " | Currently: " + teacher;
+
+    draftTeacherTags = [teacher];
+
+    renderTeacherButtons();
+
+    document.getElementById("teacher-modal-overlay")
+        .classList.add("visible");
+}
+
+
+function renderTeacherButtons() {
+
+    const grid = document.getElementById(
+        "teacher-button-grid"
+    );
+
+    grid.innerHTML = "";
+
+    for (let i = 1; i <= 5; i++) {
+
+        const tag = "T" + i;
+
+        const btn = document.createElement("button");
+
+        btn.type = "button";
+        btn.className = "teacher-select-btn";
+        btn.textContent = tag;
+
+        if (draftTeacherTags.includes(tag)) {
+            btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", function () {
+
+            if (draftTeacherTags.includes(tag)) {
+
+                draftTeacherTags =
+                    draftTeacherTags.filter(t => t !== tag);
+
+            } else {
+
+                draftTeacherTags.push(tag);
+
+            }
+
+            renderTeacherButtons();
+
+        });
+
+        grid.appendChild(btn);
+    }
+
+    const warning = document.getElementById(
+        "teacher-modal-warning"
+    );
+
+    warning.classList.add("safe");
+    warning.textContent =
+        "Preview mode. No changes will be saved.";
+}
+
+
+function closeTeacherModal() {
+
+    document.getElementById("teacher-modal-overlay")
+        .classList.remove("visible");
+
+    selectedLessonCard = null;
+}
+
+
+document.getElementById("teacher-modal-close")
+    .addEventListener("click", closeTeacherModal);
+
+document.getElementById("teacher-modal-cancel")
+    .addEventListener("click", closeTeacherModal);
+
+
+document.getElementById("teacher-modal-apply")
+    .addEventListener("click", function () {
+
+        if (draftTeacherTags.length === 0) {
+
+            alert("Select at least one teacher.");
+            return;
+        }
+
+        alert(
+            "Preview assignment: " +
+            draftTeacherTags.join(", ") +
+            "\n\nNothing has been saved."
+        );
+
+        closeTeacherModal();
+
+    });
+
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
