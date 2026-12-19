@@ -254,24 +254,14 @@
      data-end="{{ timerange.split('-')[1].strip() }}"
      data-teacher="{{ teacher_tag }}"
      onclick="toggleLessonCard(this)">
-    <div class="lesson-title">
-        {{ lesson_type }}
-        {{ group_priv }}
 
-    </div>
+<div class="lesson-title">
+    {{ lesson_type }} {{ group_priv }} ({{ assigned.count }})
+</div>
 
-    <div class="lesson-time">
-        {{ timerange }}
-    </div>
-
-    <div class="lesson-count">
-        {{ assigned.count }} rider(s)
-    </div>
-
-    <div class="lesson-expand">
-        ▼ View riders
-    </div>
-<div class="overlap-label">
+<div class="lesson-time">
+    {{ timerange }}
+</div><div class="overlap-label">
     ⚠ Teacher overlap detected
 </div>
 
@@ -329,17 +319,7 @@
 
 <script>
 function toggleLessonCard(card) {
-
     card.classList.toggle("expanded");
-
-    const label = card.querySelector(".lesson-expand");
-
-    if (card.classList.contains("expanded")) {
-        label.textContent = "▲ Hide riders";
-    } else {
-        label.textContent = "▼ View riders";
-    }
-
 }
 </script>
 
