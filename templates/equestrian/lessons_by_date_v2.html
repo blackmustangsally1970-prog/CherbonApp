@@ -135,6 +135,27 @@
     margin-top: 6px;
 }
 
+.lesson-card.overlap-warning {
+    border: 2px solid #dc2626;
+    border-left: 5px solid #dc2626;
+    background: #fff1f2;
+}
+
+.overlap-label {
+    display: none;
+    margin-top: 8px;
+    padding: 5px 7px;
+    background: #dc2626;
+    color: white;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.lesson-card.overlap-warning .overlap-label {
+    display: block;
+}
+
         .empty-slot {
             color: #cbd5e1;
             text-align: center;
@@ -229,11 +250,14 @@
                         {% if assigned.count > 0 %}
 
 <div class="lesson-card"
+     data-start="{{ timerange.split('-')[0].strip() }}"
+     data-end="{{ timerange.split('-')[1].strip() }}"
+     data-teacher="{{ teacher_tag }}"
      onclick="toggleLessonCard(this)">
-
     <div class="lesson-title">
         {{ lesson_type }}
         {{ group_priv }}
+
     </div>
 
     <div class="lesson-time">
@@ -247,6 +271,9 @@
     <div class="lesson-expand">
         ▼ View riders
     </div>
+<div class="overlap-label">
+    ⚠ Teacher overlap detected
+</div>
 
     <div class="lesson-riders">
 
@@ -299,6 +326,7 @@
 </table>
 
 </div>
+
 <script>
 function toggleLessonCard(card) {
 
@@ -314,5 +342,63 @@ function toggleLessonCard(card) {
 
 }
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = Array.from(
+        document.querySelectorAll(".lesson-card")
+    );
+
+    function toMinutes(value) {
+
+        const parts = value.split(":").map(Number);
+
+        if (parts.length !== 2) {
+            return null;
+        }
+
+        return parts[0] * 60 + parts[1];
+    }
+
+    for (let i = 0; i < cards.length; i++) {
+
+        const a = cards[i];
+
+        const aStart = toMinutes(a.dataset.start);
+        const aEnd = toMinutes(a.dataset.end);
+
+        if (aStart === null || aEnd === null) {
+            continue;
+        }
+
+        for (let j = i + 1; j < cards.length; j++) {
+
+            const b = cards[j];
+
+            if (a.dataset.teacher !== b.dataset.teacher) {
+                continue;
+            }
+
+            const bStart = toMinutes(b.dataset.start);
+            const bEnd = toMinutes(b.dataset.end);
+
+            if (bStart === null || bEnd === null) {
+                continue;
+            }
+
+            if (aStart < bEnd && bStart < aEnd) {
+
+                a.classList.add("overlap-warning");
+                b.classList.add("overlap-warning");
+
+            }
+        }
+    }
+
+});
+</script>
+
+
 </body>
 </html>
