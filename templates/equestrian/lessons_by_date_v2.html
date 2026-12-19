@@ -92,6 +92,49 @@
             font-weight: bold;
         }
 
+.lesson-card {
+    cursor: pointer;
+}
+
+.lesson-card:hover {
+    background: #dbeafe;
+}
+
+.lesson-riders {
+    display: none;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #bfdbfe;
+}
+
+.lesson-card.expanded .lesson-riders {
+    display: block;
+}
+
+.rider-row {
+    padding: 6px;
+    margin-bottom: 4px;
+    background: white;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.rider-row.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.rider-horse {
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.lesson-expand {
+    font-size: 10px;
+    color: #2563eb;
+    margin-top: 6px;
+}
+
         .empty-slot {
             color: #cbd5e1;
             text-align: center;
@@ -185,23 +228,58 @@
 
                         {% if assigned.count > 0 %}
 
-                            <div class="lesson-card">
+<div class="lesson-card"
+     onclick="toggleLessonCard(this)">
 
-                                <div class="lesson-title">
-                                    {{ lesson_type }}
-                                    {{ group_priv }}
-                                </div>
+    <div class="lesson-title">
+        {{ lesson_type }}
+        {{ group_priv }}
+    </div>
 
-                                <div class="lesson-time">
-                                    {{ timerange }}
-                                </div>
+    <div class="lesson-time">
+        {{ timerange }}
+    </div>
 
-                                <div class="lesson-count">
-                                    {{ assigned.count }} rider(s)
-                                </div>
+    <div class="lesson-count">
+        {{ assigned.count }} rider(s)
+    </div>
 
-                            </div>
+    <div class="lesson-expand">
+        ▼ View riders
+    </div>
 
+    <div class="lesson-riders">
+
+        {% for lesson, client in lesson_group %}
+
+            {% if teacher_tag in merged_tags.get(lesson.lesson_id, []) %}
+
+                {% set cancelled = lesson.attendance == 'C' %}
+
+                <div class="rider-row{% if cancelled %} cancelled{% endif %}">
+
+                    <strong>
+                        {{ client.full_name if client else lesson.client }}
+                    </strong>
+
+                    <div class="rider-horse">
+                        Horse: {{ lesson.horse or 'Not assigned' }}
+                    </div>
+
+                    <div>
+                        Attendance:
+                        {{ lesson.attendance or '-' }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</div>
                         {% endif %}
 
                     {% endif %}
@@ -221,6 +299,20 @@
 </table>
 
 </div>
+<script>
+function toggleLessonCard(card) {
 
+    card.classList.toggle("expanded");
+
+    const label = card.querySelector(".lesson-expand");
+
+    if (card.classList.contains("expanded")) {
+        label.textContent = "▲ Hide riders";
+    } else {
+        label.textContent = "▼ View riders";
+    }
+
+}
+</script>
 </body>
 </html>
