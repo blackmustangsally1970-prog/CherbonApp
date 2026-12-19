@@ -601,14 +601,36 @@ draftTeacherTags = [...teachers];
         .classList.add("visible");
 }
 
-
 function renderTeacherButtons() {
 
     const grid = document.getElementById(
         "teacher-button-grid"
     );
 
+    const warning = document.getElementById(
+        "teacher-modal-warning"
+    );
+
     grid.innerHTML = "";
+
+    if (!selectedLessonCard) {
+        return;
+    }
+
+    const start = selectedLessonCard.dataset.start;
+    const end = selectedLessonCard.dataset.end;
+
+    function toMinutes(value) {
+
+        const parts = value.split(":").map(Number);
+
+        return parts[0] * 60 + parts[1];
+    }
+
+    const selectedStart = toMinutes(start);
+    const selectedEnd = toMinutes(end);
+
+    let conflictMessages = [];
 
     for (let i = 1; i <= 5; i++) {
 
@@ -620,8 +642,55 @@ function renderTeacherButtons() {
         btn.className = "teacher-select-btn";
         btn.textContent = tag;
 
-        if (draftTeacherTags.includes(tag)) {
+        const assigned = draftTeacherTags.includes(tag);
+
+        if (assigned) {
             btn.classList.add("selected");
+        }
+
+        // Check other lessons assigned to this teacher
+        const otherCards = Array.from(
+            document.querySelectorAll(
+                '.lesson-card[data-teacher="' + tag + '"]'
+            )
+        );
+
+        let hasConflict = false;
+
+        otherCards.forEach(other => {
+
+            if (other === selectedLessonCard) {
+                return;
+            }
+
+            const otherStart = toMinutes(
+                other.dataset.start
+            );
+
+            const otherEnd = toMinutes(
+                other.dataset.end
+            );
+
+            if (
+                selectedStart < otherEnd &&
+                otherStart < selectedEnd
+            ) {
+                hasConflict = true;
+            }
+
+        });
+
+        if (hasConflict) {
+
+            btn.classList.add("busy");
+
+            if (assigned) {
+
+                conflictMessages.push(
+                    tag + " already has an overlapping lesson."
+                );
+
+            }
         }
 
         btn.addEventListener("click", function () {
@@ -644,15 +713,22 @@ function renderTeacherButtons() {
         grid.appendChild(btn);
     }
 
-    const warning = document.getElementById(
-        "teacher-modal-warning"
-    );
+    warning.classList.remove("safe");
 
-    warning.classList.add("safe");
-    warning.textContent =
-        "Preview mode. No changes will be saved.";
+    if (conflictMessages.length > 0) {
+
+        warning.textContent =
+            "⚠ " + conflictMessages.join(" ");
+
+    } else {
+
+        warning.classList.add("safe");
+
+        warning.textContent =
+            "No overlaps detected for selected teachers.";
+    }
+
 }
-
 
 function closeTeacherModal() {
 
