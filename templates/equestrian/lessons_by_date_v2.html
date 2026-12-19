@@ -1,5 +1,226 @@
-<h1>Lessons By Date V2</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherbon Teacher Scheduler V2</title>
 
-<p>Date: {{ selected_date }}</p>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 20px;
+            color: #24364b;
+        }
 
-<p>Lessons: {{ lesson_rows|length }}</p>
+        h1 {
+            color: #183454;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .scheduler-wrapper {
+            overflow-x: auto;
+            background: white;
+            border: 1px solid #dbe4ee;
+            border-radius: 12px;
+        }
+
+        .scheduler {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .scheduler th {
+            background: #e6effd;
+            color: #17447b;
+            padding: 14px 8px;
+            border: 1px solid #dbe4ee;
+        }
+
+        .scheduler td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            vertical-align: top;
+            height: 75px;
+        }
+
+        .time-column {
+            width: 90px;
+            background: #f8fafc;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .teacher-name {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            margin-top: 5px;
+            color: #64748b;
+        }
+
+        .lesson-card {
+            background: #eff6ff;
+            border: 1px solid #bfd5f8;
+            border-left: 4px solid #2563eb;
+            border-radius: 7px;
+            padding: 9px;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .lesson-time {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .lesson-count {
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .empty-slot {
+            color: #cbd5e1;
+            text-align: center;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Teacher Appointment Scheduler</h1>
+
+<p class="subtitle">
+    Cherbon Waters Equestrian |
+    {{ selected_date }} |
+    {{ lesson_rows|length }} lessons
+</p>
+
+{% set ns = namespace(start_times=[]) %}
+
+{% for group_key, lesson_group in grouped_lessons.items() %}
+
+    {% set timerange = group_key[0] %}
+    {% set start_time = timerange.split('-')[0].strip() %}
+
+    {% if start_time not in ns.start_times %}
+        {% set ns.start_times = ns.start_times + [start_time] %}
+    {% endif %}
+
+{% endfor %}
+
+{% set sorted_times = ns.start_times|sort %}
+
+<div class="scheduler-wrapper">
+
+<table class="scheduler">
+
+    <thead>
+        <tr>
+            <th class="time-column">Time</th>
+
+            {% for i in range(1, 6) %}
+                <th>
+                    T{{ i }}
+
+                    <span class="teacher-name">
+                        {{ slot_map.get(i, 'Unassigned') }}
+                    </span>
+                </th>
+            {% endfor %}
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for start_time in sorted_times %}
+
+        <tr>
+
+            <td class="time-column">
+                {{ start_time }}
+            </td>
+
+            {% for i in range(1, 6) %}
+
+                {% set teacher_tag = 'T' ~ i %}
+
+                <td>
+
+                {% for group_key, lesson_group in grouped_lessons.items() %}
+
+                    {% set timerange = group_key[0] %}
+                    {% set lesson_type = group_key[1] %}
+                    {% set group_priv = group_key[2] %}
+
+                    {% set group_start = timerange.split('-')[0].strip() %}
+
+                    {% if group_start == start_time %}
+
+                        {% set assigned = namespace(count=0) %}
+
+                        {% for lesson, client in lesson_group %}
+
+                            {% if teacher_tag in merged_tags.get(lesson.lesson_id, []) %}
+
+                                {% set assigned.count = assigned.count + 1 %}
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                        {% if assigned.count > 0 %}
+
+                            <div class="lesson-card">
+
+                                <div class="lesson-title">
+                                    {{ lesson_type }}
+                                    {{ group_priv }}
+                                </div>
+
+                                <div class="lesson-time">
+                                    {{ timerange }}
+                                </div>
+
+                                <div class="lesson-count">
+                                    {{ assigned.count }} rider(s)
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+                </td>
+
+            {% endfor %}
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
