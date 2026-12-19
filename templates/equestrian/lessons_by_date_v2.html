@@ -66,15 +66,16 @@
             color: #64748b;
         }
 
-        .lesson-card {
-            background: #eff6ff;
-            border: 1px solid #bfd5f8;
-            border-left: 4px solid #2563eb;
-            border-radius: 7px;
-            padding: 9px;
-            margin-bottom: 6px;
-            font-size: 12px;
-        }
+.lesson-card {
+    background: #eff6ff;
+    border: 1px solid #bfd5f8;
+    border-left: 4px solid #2563eb;
+    border-radius: 7px;
+    padding: 9px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
 
         .lesson-title {
             font-weight: bold;
@@ -85,16 +86,6 @@
             font-size: 11px;
             color: #64748b;
         }
-
-        .lesson-count {
-            margin-top: 5px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-.lesson-card {
-    cursor: pointer;
-}
 
 .lesson-card:hover {
     background: #dbeafe;
@@ -129,12 +120,6 @@
     margin-top: 3px;
 }
 
-.lesson-expand {
-    font-size: 10px;
-    color: #2563eb;
-    margin-top: 6px;
-}
-
 .lesson-card.overlap-warning {
     border: 2px solid #dc2626;
     border-left: 5px solid #dc2626;
@@ -150,6 +135,50 @@
     border-radius: 5px;
     font-size: 11px;
     font-weight: bold;
+    cursor: pointer;
+}
+.overlap-label:hover {
+    background: #991b1b;
+}
+
+.overlap-panel {
+    display: none;
+    background: #ffffff;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+    color: #24364b;
+    font-size: 11px;
+}
+
+.overlap-panel.visible {
+    display: block;
+}
+
+.overlap-panel-title {
+    font-weight: bold;
+    color: #991b1b;
+    margin-bottom: 8px;
+}
+
+.overlap-item {
+    padding: 7px;
+    margin-bottom: 6px;
+    background: #fff1f2;
+    border-radius: 5px;
+    border-left: 3px solid #dc2626;
+}
+
+.overlap-item strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.overlap-period {
+    margin-top: 5px;
+    font-weight: bold;
+    color: #991b1b;
 }
 
 .lesson-card.overlap-warning .overlap-label {
@@ -161,7 +190,9 @@
             text-align: center;
             padding-top: 20px;
         }
-    </style>
+
+</style>
+
 </head>
 
 <body>
@@ -261,10 +292,16 @@
 
 <div class="lesson-time">
     {{ timerange }}
-</div><div class="overlap-label">
+<div class="overlap-label"
+     onclick="event.stopPropagation(); toggleOverlapPanel(this);">
+
     ⚠ Teacher overlap detected
+
 </div>
 
+<div class="overlap-panel"
+     onclick="event.stopPropagation();">
+</div>
     <div class="lesson-riders">
 
         {% for lesson, client in lesson_group %}
@@ -334,12 +371,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const parts = value.split(":").map(Number);
 
-        if (parts.length !== 2) {
+        if (
+            parts.length !== 2 ||
+            !Number.isInteger(parts[0]) ||
+            !Number.isInteger(parts[1])
+        ) {
             return null;
         }
 
         return parts[0] * 60 + parts[1];
     }
+
+    function formatTime(minutes) {
+
+        const hours = Math.floor(minutes / 60);
+        const mins = minutes % 60;
+
+        return (
+            String(hours).padStart(2, "0") +
+            ":" +
+            String(mins).padStart(2, "0")
+        );
+    }
+
+    cards.forEach(card => {
+
+        card.overlapConflicts = [];
+
+    });
 
     for (let i = 0; i < cards.length; i++) {
 
@@ -372,13 +431,110 @@ document.addEventListener("DOMContentLoaded", function () {
                 a.classList.add("overlap-warning");
                 b.classList.add("overlap-warning");
 
+                const overlapStart = Math.max(
+                    aStart,
+                    bStart
+                );
+
+                const overlapEnd = Math.min(
+                    aEnd,
+                    bEnd
+                );
+
+                a.overlapConflicts.push({
+                    card: b,
+                    start: overlapStart,
+                    end: overlapEnd
+                });
+
+                b.overlapConflicts.push({
+                    card: a,
+                    start: overlapStart,
+                    end: overlapEnd
+                });
+
             }
         }
     }
 
-});
-</script>
+    window.formatOverlapTime = formatTime;
 
+});
+
+
+function toggleOverlapPanel(label) {
+
+    const card = label.closest(".lesson-card");
+
+    const panel = card.querySelector(".overlap-panel");
+
+    if (!panel) {
+        return;
+    }
+
+    if (panel.classList.contains("visible")) {
+
+        panel.classList.remove("visible");
+        return;
+
+    }
+
+    panel.innerHTML = "";
+
+    const title = document.createElement("div");
+
+    title.className = "overlap-panel-title";
+
+    title.textContent =
+        "Conflicts for " +
+        card.dataset.teacher;
+
+    panel.appendChild(title);
+
+    const conflicts = card.overlapConflicts || [];
+
+    conflicts.forEach(conflict => {
+
+        const other = conflict.card;
+
+        const item = document.createElement("div");
+
+        item.className = "overlap-item";
+
+        const lessonTitle = document.createElement("strong");
+
+        lessonTitle.textContent =
+            other.querySelector(".lesson-title").textContent.trim();
+
+        const lessonTime = document.createElement("div");
+
+        lessonTime.textContent =
+            other.dataset.start +
+            " - " +
+            other.dataset.end;
+
+        const overlapPeriod = document.createElement("div");
+
+        overlapPeriod.className = "overlap-period";
+
+        overlapPeriod.textContent =
+            "Overlap: " +
+            window.formatOverlapTime(conflict.start) +
+            " - " +
+            window.formatOverlapTime(conflict.end);
+
+        item.appendChild(lessonTitle);
+        item.appendChild(lessonTime);
+        item.appendChild(overlapPeriod);
+
+        panel.appendChild(item);
+
+    });
+
+    panel.classList.add("visible");
+
+}
+</script>
 
 </body>
 </html>
