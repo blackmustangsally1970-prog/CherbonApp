@@ -581,18 +581,20 @@ function toggleLessonCard(card) {
     const start = card.dataset.start;
     const end = card.dataset.end;
 
-    const teacher = card.dataset.teacher;
+const teachers = (card.dataset.teachers || card.dataset.teacher || "")
+    .split(",")
+    .map(t => t.trim())
+    .filter(Boolean);
 
     document.getElementById("teacher-modal-title")
         .textContent = title;
 
-    document.getElementById("teacher-modal-meta")
-        .textContent =
-            start + " - " + end +
-            " | Currently: " + teacher;
+document.getElementById("teacher-modal-meta")
+    .textContent =
+        start + " - " + end +
+        " | Currently: " + teachers.join(" + ");
 
-    draftTeacherTags = [teacher];
-
+draftTeacherTags = [...teachers];
     renderTeacherButtons();
 
     document.getElementById("teacher-modal-overlay")
