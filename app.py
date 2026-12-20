@@ -3554,79 +3554,79 @@ def create_app():
         db.session.commit()
         return redirect(request.referrer)
 
-@app.route('/bulk_approve_course_submissions', methods=['POST'])
-def bulk_approve_course_submissions():
+    @app.route('/bulk_approve_course_submissions', methods=['POST'])
+    def bulk_approve_course_submissions():
 
-    ids = request.get_json(silent=True) or {}
-    ids = ids.get("ids", [])
+        data = request.get_json(silent=True) or {}
+        ids = data.get("ids", [])
 
-    if not isinstance(ids, list) or not ids:
-        return jsonify(success=False, error="No riders selected"), 400
+        if not isinstance(ids, list) or not ids:
+            return jsonify(success=False, error="No riders selected"), 400
 
-    # Retrieve selected submissions
-    submissions = CourseFormSubmission.query.filter(
-        CourseFormSubmission.id.in_(ids)
-    ).all()
-
-    if not submissions:
-        return jsonify(success=False, error="No submissions found"), 404
-
-    # Track affected course/year/term combinations
-    affected_courses = set()
-
-    # Approve selected riders
-    for r in submissions:
-
-        if not r.start_week:
-            r.start_week = "W1"
-
-        r.status = "approved"
-
-        affected_courses.add((
-            r.current_course,
-            r.term_year,
-            r.term_number
-        ))
-
-    # Recalculate pricing once per affected course
-    for course_code, year, term in affected_courses:
-
-        approved = CourseFormSubmission.query.filter_by(
-            status="approved",
-            current_course=course_code,
-            term_year=year,
-            term_number=term
+        # Retrieve selected submissions
+        submissions = CourseFormSubmission.query.filter(
+            CourseFormSubmission.id.in_(ids)
         ).all()
 
-        course = CourseReference.query.filter_by(
-            course_code=course_code
-        ).first()
+        if not submissions:
+            return jsonify(success=False, error="No submissions found"), 404
 
-        if not course:
-            continue
+        # Track affected course/year/term combinations
+        affected_courses = set()
 
-        for sub in approved:
+        # Approve selected riders
+        for r in submissions:
 
-            if sub.price_locked:
+            if not r.start_week:
+                r.start_week = "W1"
+
+            r.status = "approved"
+
+            affected_courses.add((
+                r.current_course,
+                r.term_year,
+                r.term_number
+            ))
+
+        # Recalculate pricing once per affected course
+        for course_code, year, term in affected_courses:
+
+            approved = CourseFormSubmission.query.filter_by(
+                status="approved",
+                current_course=course_code,
+                term_year=year,
+                term_number=term
+            ).all()
+
+            course = CourseReference.query.filter_by(
+                course_code=course_code
+            ).first()
+
+            if not course:
                 continue
 
-            new_price = calculate_price(
-                group_priv=course.group_priv,
-                ftor=sub.ftor,
-                frequency=sub.frequency,
-                rider_name=sub.rider_name,
-                approved_submissions=approved
-            )
+            for sub in approved:
 
-            if new_price is not None:
-                sub.price = new_price
+                if sub.price_locked:
+                    continue
 
-    db.session.commit()
+                new_price = calculate_price(
+                    group_priv=course.group_priv,
+                    ftor=sub.ftor,
+                    frequency=sub.frequency,
+                    rider_name=sub.rider_name,
+                    approved_submissions=approved
+                )
 
-    return jsonify(
-        success=True,
-        approved=len(submissions)
-    )
+                if new_price is not None:
+                    sub.price = new_price
+
+        db.session.commit()
+
+        return jsonify(
+            success=True,
+            approved=len(submissions)
+        )
 
     @app.route('/unapprove_course_submission/<int:id>')
     def unapprove_course_submission(id):
