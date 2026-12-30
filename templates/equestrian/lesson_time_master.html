@@ -106,6 +106,13 @@
     Select which lesson times are available each weekday
 </p>
 
+<form method="POST"
+      action="{{ url_for('equestrian.lesson_time_master') }}">
+
+<input type="hidden"
+       name="csrf_token"
+       value="{{ csrf_token_value }}">
+
 <div class="master-wrapper">
 
     <table class="master-table">
@@ -134,14 +141,15 @@
                 {% for day in range(7) %}
 
                     <td>
-                        <input
-                            type="checkbox"
-                            data-time-id="{{ t.time_id }}"
-                            data-weekday="{{ day }}"
-                            {% if (t.time_id, day) in selected %}
-                                checked
-                            {% endif %}
-                        >
+<input
+    type="checkbox"
+    name="selected_times"
+    value="{{ t.time_id }}_{{ day }}"
+    aria-label="{{ t.timerange }} day {{ day }}"
+    {% if (t.time_id, day) in selected %}
+        checked
+    {% endif %}
+>
                     </td>
 
                 {% endfor %}
@@ -156,11 +164,25 @@
 
 </div>
 
-<div class="notice">
-    <strong>Preview mode:</strong>
-    You can tick and untick lesson times, but selections
-    are not saved yet.
+<div style="margin-top: 20px;">
+
+    <button type="submit"
+            style="
+                background: #2563eb;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                padding: 12px 20px;
+                font-weight: bold;
+                cursor: pointer;
+            ">
+        Save Timetable
+    </button>
+
 </div>
+
+</form>
+
 
 </body>
 </html>

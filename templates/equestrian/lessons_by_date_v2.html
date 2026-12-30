@@ -370,6 +370,21 @@
 
 </form>
 
+<a href="{{ url_for('equestrian.lesson_time_master') }}"
+   style="
+       display: inline-block;
+       padding: 9px 14px;
+       margin-bottom: 20px;
+       background: #2563eb;
+       color: white;
+       text-decoration: none;
+       border-radius: 7px;
+       font-size: 13px;
+       font-weight: bold;
+   ">
+    ⚙ Weekly Times
+</a>
+
 {% set ns = namespace(start_times=[]) %}
 
 {% for group_key, lesson_group in grouped_lessons.items() %}
