@@ -329,10 +329,31 @@
 
 <p class="subtitle">
     Cherbon Waters Equestrian |
-    {{ selected_date }} |
     {{ lesson_rows|length }} lessons
 </p>
 
+<form method="GET"
+      action="{{ url_for('equestrian.lessons_by_date_v2') }}"
+      style="margin-bottom: 20px;">
+
+    <label for="lesson-date">
+        <strong>Select Date:</strong>
+    </label>
+
+    <input type="date"
+           id="lesson-date"
+           name="date"
+           value="{{ selected_date }}"
+           onchange="this.form.submit()"
+           style="
+               padding: 8px 12px;
+               border: 1px solid #cbd5e1;
+               border-radius: 7px;
+               font-size: 14px;
+               margin-left: 8px;
+           ">
+
+</form>
 {% set ns = namespace(start_times=[]) %}
 
 {% for group_key, lesson_group in grouped_lessons.items() %}
