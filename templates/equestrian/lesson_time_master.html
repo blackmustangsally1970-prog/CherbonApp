@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Lesson Time Master</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #24364b;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #183454;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .master-wrapper {
+            background: white;
+            border: 1px solid #dbe4ee;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .master-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        .master-table th {
+            background: #e6effd;
+            color: #17447b;
+            padding: 12px;
+            border: 1px solid #dbe4ee;
+            text-align: center;
+        }
+
+        .master-table td {
+            padding: 9px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .master-table td:first-child {
+            text-align: left;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .master-table tbody tr:hover {
+            background: #f1f5f9;
+        }
+
+        .master-table input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2563eb;
+        }
+
+        .notice {
+            margin-top: 15px;
+            padding: 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            color: #1e40af;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 9px 14px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="{{ url_for('equestrian.lessons_by_date_v2') }}"
+   class="back-btn">
+    ← Back to Scheduler
+</a>
+
+<h1>Weekly Lesson Time Master</h1>
+
+<p class="subtitle">
+    Cherbon Waters Equestrian |
+    Select which lesson times are available each weekday
+</p>
+
+<div class="master-wrapper">
+
+    <table class="master-table">
+
+        <thead>
+            <tr>
+                <th>Lesson Time</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+                <th>Sun</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for t in times %}
+
+            <tr>
+
+                <td>{{ t.timerange }}</td>
+
+                {% for day in range(7) %}
+
+                    <td>
+                        <input
+                            type="checkbox"
+                            data-time-id="{{ t.time_id }}"
+                            data-weekday="{{ day }}"
+                            {% if (t.time_id, day) in selected %}
+                                checked
+                            {% endif %}
+                        >
+                    </td>
+
+                {% endfor %}
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="notice">
+    <strong>Preview mode:</strong>
+    You can tick and untick lesson times, but selections
+    are not saved yet.
+</div>
+
+</body>
+</html>

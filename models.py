@@ -927,6 +927,30 @@ class Time(db.Model):
     timerange = db.Column(db.Text, unique=True)   # ✅ enforce one row per timerange
     length = db.Column(db.Text)
 
+class LessonTimeMaster(db.Model):
+    __tablename__ = 'lesson_time_master'
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    time_id = db.Column(
+        db.Integer,
+        db.ForeignKey('times.time_id'),
+        nullable=False
+    )
+
+    weekday = db.Column(
+        db.Integer,
+        nullable=False
+    )
+
+    __table_args__ = (
+        db.UniqueConstraint(
+            'time_id',
+            'weekday',
+            name='uq_lesson_time_weekday'
+        ),
+    )
+
 class BlockoutDate(db.Model):
     __tablename__ = 'blockout_dates'
     id = db.Column(db.Integer, primary_key=True)

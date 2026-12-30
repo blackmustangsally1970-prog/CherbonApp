@@ -5,6 +5,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .services import build_lessons_context
+from extensions import db
+from models import Time, LessonTimeMaster
 
 equestrian_bp = Blueprint(
     "equestrian",
@@ -45,3 +47,29 @@ def lessons_by_date_v2():
         selected_date=selected_date_str,
         **ctx
     )
+
+@equestrian_bp.route("/lesson_time_master")
+def lesson_time_master():
+
+    times = (
+        db.session.query(Time)
+        .order_by(Time.timerange)
+        .all()
+    )
+
+    selected_rows = (
+        db.session.query(LessonTimeMaster)
+        .all()
+    )
+
+    selected = {
+        (row.time_id, row.weekday)
+        for row in selected_rows
+    }
+
+    return render_template(
+        "equestrian/lesson_time_master.html",
+        times=times,
+        selected=selected
+    )
+
