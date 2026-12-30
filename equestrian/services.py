@@ -15,13 +15,13 @@ from models import (
     Lesson,
     Client,
     Time,
+    LessonTimeMaster,
     LessonTeacherTag,
     LessonBlockTag,
     TeacherHorse,
     TeacherBlock,
     TeacherSlot
 )
-
 
 def build_lessons_context(selected_date, selected_date_str):
     """
@@ -51,6 +51,34 @@ def build_lessons_context(selected_date, selected_date_str):
         .order_by(Time.timerange)
         .all()
     ]
+
+    #
+    # V2 Weekly Master Timetable
+    #
+
+    master_times = []
+
+    if selected_date:
+
+        weekday = selected_date.weekday()
+
+        master_rows = (
+            db.session.query(Time)
+            .join(
+                LessonTimeMaster,
+                Time.time_id == LessonTimeMaster.time_id
+            )
+            .filter(
+                LessonTimeMaster.weekday == weekday
+            )
+            .order_by(Time.timerange)
+            .all()
+        )
+
+        master_times = [
+            row.timerange
+            for row in master_rows
+        ]
 
     teacher_names = [
         t.teacher
@@ -449,6 +477,7 @@ def build_lessons_context(selected_date, selected_date_str):
         "horse_schedule": horse_schedule,
         "client_horse_history": client_horse_history,
         "times": times,
+        "master_times": master_times,
         "teacher_names": teacher_names,
         "block_tag_lookup": block_tag_lookup,
         "invoice_clients": invoice_clients,

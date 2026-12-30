@@ -387,6 +387,20 @@
 
 {% set ns = namespace(start_times=[]) %}
 
+{# Add configured master timetable start times #}
+
+{% for timerange in master_times %}
+
+    {% set start_time = timerange.split('-')[0].strip() %}
+
+    {% if start_time not in ns.start_times %}
+        {% set ns.start_times = ns.start_times + [start_time] %}
+    {% endif %}
+
+{% endfor %}
+
+{# Add existing booking start times, even if not in master #}
+
 {% for group_key, lesson_group in grouped_lessons.items() %}
 
     {% set timerange = group_key[0] %}
