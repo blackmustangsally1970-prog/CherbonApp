@@ -325,8 +325,6 @@
 
 <body>
 
-<h1>Teacher Appointment Scheduler</h1>
-
 <p class="subtitle">
     Cherbon Waters Equestrian |
     {{ lesson_rows|length }} lessons
@@ -334,26 +332,44 @@
 
 <form method="GET"
       action="{{ url_for('equestrian.lessons_by_date_v2') }}"
-      style="margin-bottom: 20px;">
+      style="display: flex;
+             align-items: center;
+             gap: 10px;
+             flex-wrap: wrap;
+             margin-bottom: 20px;">
 
-    <label for="lesson-date">
-        <strong>Select Date:</strong>
-    </label>
+    <button type="button"
+            onclick="changeLessonDate(-1)"
+            style="padding: 8px 12px;
+                   border: 1px solid #cbd5e1;
+                   border-radius: 7px;
+                   background: white;
+                   cursor: pointer;">
+        ◀
+    </button>
 
     <input type="date"
            id="lesson-date"
            name="date"
            value="{{ selected_date }}"
            onchange="this.form.submit()"
-           style="
-               padding: 8px 12px;
-               border: 1px solid #cbd5e1;
-               border-radius: 7px;
-               font-size: 14px;
-               margin-left: 8px;
-           ">
+           style="padding: 8px 12px;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 7px;
+                  font-size: 14px;">
+
+    <button type="button"
+            onclick="changeLessonDate(1)"
+            style="padding: 8px 12px;
+                   border: 1px solid #cbd5e1;
+                   border-radius: 7px;
+                   background: white;
+                   cursor: pointer;">
+        ▶
+    </button>
 
 </form>
+
 {% set ns = namespace(start_times=[]) %}
 
 {% for group_key, lesson_group in grouped_lessons.items() %}
