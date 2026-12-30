@@ -979,5 +979,28 @@ function toggleOverlapPanel(label) {
 }
 </script>
 
+<script>
+function changeLessonDate(days) {
+
+    const input = document.getElementById("lesson-date");
+
+    if (!input.value) return;
+
+    const [year, month, day] = input.value.split("-").map(Number);
+
+    const date = new Date(year, month - 1, day);
+
+    date.setDate(date.getDate() + days);
+
+    const newYear = date.getFullYear();
+    const newMonth = String(date.getMonth() + 1).padStart(2, "0");
+    const newDay = String(date.getDate()).padStart(2, "0");
+
+    input.value = `${newYear}-${newMonth}-${newDay}`;
+
+    input.form.submit();
+}
+</script>
+
 </body>
 </html>
