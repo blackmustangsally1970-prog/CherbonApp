@@ -3219,8 +3219,21 @@ def create_app():
             if existing_by_id:
                 continue
 
-            # NEW RIDER → CREATE ENTRY (NS allowed)
+            # Find existing client by exact rider name
+            from sqlalchemy import func
+
+            matches = Client.query.filter(
+                func.lower(func.trim(Client.full_name)) == rider_full.strip().lower()
+            ).all()
+
+            # Only link when exactly one client matches
+            matched_client_id = (
+                matches[0].client_id if len(matches) == 1 else None
+            )
+
+            # NEW RIDER - CREATE ENTRY (NS allowed)
             entry = CourseFormSubmission(
+                client_id=matched_client_id,
                 jotform_id=sub_id,
                 rider_name=rider_full,
                 courseno=courseno,
@@ -3894,7 +3907,25 @@ Cherbon Waters Equestrian
         data = request.json
 
         try:
+            from sqlalchemy import func
+
+            rider_name = data["rider_name"].strip()
+
+            # Find the existing client by exact name
+            matches = Client.query.filter(
+                func.lower(func.trim(Client.full_name)) == rider_name.lower()
+            ).all()
+
+            if len(matches) != 1:
+                return jsonify({
+                    "success": False,
+                    "error": f"Expected one client for {rider_name}, found {len(matches)}."
+                }), 400
+
+            client = matches[0]
+
             sub = CourseFormSubmission(
+                client_id=client.client_id,                
                 rider_name=data["rider_name"],
                 courseno=data.get("current_course"),    
                 horse_1=data.get("horse_1"),
