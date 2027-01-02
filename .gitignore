@@ -45,3 +45,5 @@ sms_logs/
 static/receipts/
 missing_receipts.txt
 *.zip
+
+static/pdfs/
