@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import os
 from datetime import timedelta
 
@@ -21,14 +21,22 @@ def render_rider_html(app, submission, course_ref, first_date, last_date):
 
         base_price = submission.price or 0
 
-        # Payment calculation
-        if submission.ftor == "FT":
-            if submission.frequency == "W":
-                calculated_price = base_price * 10
-            elif submission.frequency == "F":
-                calculated_price = base_price * 5
+        # Payment calculation based on active term duration
+        term = get_active_term()
+        term_weeks = term.weeks
+
+        if submission.frequency == "W":
+            lesson_count = term_weeks
+        elif submission.frequency == "F":
+            if submission.start_week == "W2":
+                lesson_count = term_weeks // 2
             else:
-                calculated_price = base_price
+                lesson_count = (term_weeks + 1) // 2
+        else:
+            lesson_count = 1
+
+        if submission.ftor == "FT":
+            calculated_price = base_price * lesson_count
         else:
             calculated_price = base_price
 
@@ -113,11 +121,13 @@ def main():
             if submission.frequency == "F" and submission.start_week == "W2":
                 first_date = first_date + timedelta(weeks=1)
 
-            # Last lesson date
+            # Last lesson date based on active term duration
+            term_weeks = term.weeks
             if submission.frequency == "W":
-                last_date = first_date + timedelta(weeks=9)
+                last_date = first_date + timedelta(weeks=term_weeks - 1)
             elif submission.frequency == "F":
-                last_date = first_date + timedelta(weeks=8)
+                lesson_count = (term_weeks + (1 if submission.start_week == "W1" else 0)) // 2
+                last_date = first_date + timedelta(weeks=(lesson_count - 1) * 2)
             else:
                 last_date = first_date
 
@@ -140,3 +150,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
