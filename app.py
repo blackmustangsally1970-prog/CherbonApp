@@ -3744,6 +3744,145 @@ def create_app():
             "errors": errors
         })
 
+    @app.route('/email_selected_riders/<course_code>', methods=['POST'])
+    def email_selected_riders(course_code):
+        import os
+        from flask import jsonify, request
+        from models import CourseFormSubmission
+        from weddings.emailer import send_email
+
+        data = request.get_json(silent=True) or {}
+        riders = data.get("riders", [])
+
+        if not isinstance(riders, list) or not riders:
+            return jsonify({
+                "success": False,
+                "message": "No riders selected."
+            }), 400
+
+        term = get_active_term()
+
+        if not term:
+            return jsonify({
+                "success": False,
+                "message": "No active term found."
+            }), 400
+
+        pdf_dir = os.path.join(app.static_folder, "pdfs")
+
+        sent = 0
+        errors = []
+        processed_ids = set()
+
+        for rider in riders:
+
+            rider_id = rider.get("rider_id")
+
+            try:
+                rider_id = int(rider_id)
+            except (TypeError, ValueError):
+                errors.append("Invalid rider ID.")
+                continue
+
+            # Prevent duplicate sends within this request
+            if rider_id in processed_ids:
+                continue
+
+            processed_ids.add(rider_id)
+
+            submission = CourseFormSubmission.query.get(rider_id)
+
+            if not submission:
+                errors.append(f"Submission {rider_id} not found.")
+                continue
+
+            # Validate course and active term
+            if (
+                submission.current_course != course_code
+                or submission.term_year != term.year
+                or submission.term_number != term.term_number
+                or submission.status != "approved"
+                or submission.cancelled
+            ):
+                errors.append(
+                    f"{submission.rider_name}: Not eligible for email."
+                )
+                continue
+
+            # Use the linked client record
+            client = submission.client
+
+            if not client:
+                errors.append(
+                    f"{submission.rider_name}: No linked client."
+                )
+                continue
+
+            email = (
+                (client.email_primary or "").strip()
+                or (client.email_secondary or "").strip()
+            )
+
+            if not email:
+                errors.append(
+                    f"{submission.rider_name}: No email address."
+                )
+                continue
+
+            filename = f"{course_code}_{submission.id}.pdf"
+            full_path = os.path.join(pdf_dir, filename)
+
+            if not os.path.isfile(full_path):
+                errors.append(
+                    f"{submission.rider_name}: PDF not generated."
+                )
+                continue
+
+            pdf_link = (
+                f"https://cherbonapp.click/static/pdfs/{filename}"
+            )
+
+            weeks = int(term.weeks)
+            article = "AN" if weeks == 11 or weeks == 8 else "A"
+
+            subject = (
+                "Cherbon Waters Equestrian - Course Details"
+            )
+
+            body = f"""Hi,
+
+Your course details are ready to view.
+
+Please use the link below to access your course information:
+
+{pdf_link}
+
+PLEASE NOTE: THIS IS {article} {weeks} WEEK TERM
+
+Kind regards,
+Cherbon Waters Equestrian
+"""
+
+            try:
+                send_email(email, subject, body)
+                sent += 1
+
+            except Exception as e:
+                app.logger.exception(
+                    "Course PDF email failed for submission %s",
+                    rider_id
+                )
+                errors.append(
+                    f"{submission.rider_name}: Email failed."
+                )
+
+        return jsonify({
+            "success": sent > 0,
+            "message": f"Email sent to {sent} rider(s).",
+            "sent": sent,
+            "errors": errors
+        })
+
     @app.route('/view_sms_logs')
     def view_sms_logs():
         logs = SmsLog.query.order_by(SmsLog.sent_at.desc()).limit(500).all()

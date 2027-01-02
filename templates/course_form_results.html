@@ -542,6 +542,13 @@
     📩 SMS Selected
 </button>
 
+<button type="button"
+        class="email-btn"
+        onclick="event.stopPropagation(); emailCourseRiders('{{ c.course_code }}')"
+        style="padding:6px 10px; border-radius:6px;">
+    📧 Email Selected
+</button>
+
             <button onclick="generateLessons('{{ c.course_code }}')"
                     style="padding:6px 10px; border-radius:6px;">
                 ➕ Add Lessons
@@ -730,6 +737,61 @@ function smsCourseRiders(courseCode) {
         console.error(">>> SMS ERROR:", err);
         alert("SMS failed — check console.");
     });
+}
+
+// Email selected riders for a course
+async function emailCourseRiders(courseCode) {
+    const grid = document.getElementById("grid-" + courseCode);
+
+    if (!grid) {
+        alert("Course grid not found.");
+        return;
+    }
+
+    const riders = [...grid.querySelectorAll(".sms-select:checked")]
+        .map(cb => ({
+            rider_id: cb.dataset.id
+        }));
+
+    if (riders.length === 0) {
+        alert("No riders selected.");
+        return;
+    }
+
+    if (!confirm(`Email course PDFs to ${riders.length} selected rider(s)?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/email_selected_riders/" + encodeURIComponent(courseCode),
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ riders: riders })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert(data.message || data.error || "Email sending failed.");
+            return;
+        }
+
+        alert(
+            data.message +
+            (data.errors && data.errors.length
+                ? "\n\nIssues:\n" + data.errors.join("\n")
+                : "")
+        );
+
+    } catch (err) {
+        console.error("Email error:", err);
+        alert("Email sending failed: " + err.message);
+    }
 }
 
 // Attach master checkbox handlers inside a grid
